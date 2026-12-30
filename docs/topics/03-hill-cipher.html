@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Polyalphabetic Substitution and the Hill Cipher &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/03-hill-cipher';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. The Vigenère Cipher" href="04-vigenere-cipher.html" />
+    <link rel="prev" title="2. Classical Cryptosystems" href="02-classical-ciphers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/03-hill-cipher.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3. Polyalphabetic Substitution and the Hill Cipher</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hill-cipher">The Hill Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cipher-steps">Cipher Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-convert-book-to-a-hill-cipher">Example: Convert ‘book’ to a Hill cipher</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-space-and-inverse">Key Space and Inverse</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-find-the-inverse-of-begin-pmatrix-4-5-3-6-end-pmatrix-pmod-26">Example: Find the inverse of <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix} \pmod{26}\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-encrypt-and-decrypt-go-with-key-begin-pmatrix-4-5-3-6-end-pmatrix">Example: Encrypt and decrypt ‘go’ with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix}\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trigraph-hill-cipher">Trigraph Hill Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-trigraph-hill-cipher-with-key-begin-pmatrix-1-2-3-4-5-6-11-9-8-end-pmatrix">Example: Trigraph Hill cipher with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 11 &amp; 9 &amp; 8 \end{pmatrix}\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remarks">Remarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-hill-ciphers">Seminar: Hill Ciphers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="polyalphabetic-substitution-and-the-hill-cipher">
+<h1>3. Polyalphabetic Substitution and the Hill Cipher<a class="headerlink" href="#polyalphabetic-substitution-and-the-hill-cipher" title="Link to this heading">#</a></h1>
+<p><a href="../slides/03-hill-cipher.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>So far, we have seen monoalphabetic systems where one plaintext letter is always replaced with one ciphertext letter. With polyalphabetic ciphers, a group of <span class="math notranslate nohighlight">\(n\)</span> plaintext letters is replaced by a group of <span class="math notranslate nohighlight">\(n\)</span> ciphertext letters.</p>
+<p>For example, if <span class="math notranslate nohighlight">\(n = 2\)</span>, the letters ‘th’ might be replaced by ‘rk’, while ‘te’ might be replaced by ‘wm’. Interestingly, despite the fact that each plaintext pair has the letter ‘t’, the associated ciphertext pairings have completely different letters. This makes things more difficult.</p>
+<section id="the-hill-cipher">
+<h2>The Hill Cipher<a class="headerlink" href="#the-hill-cipher" title="Link to this heading">#</a></h2>
+<p>Invented by Lester Hill in 1929. Its significance is that it was perhaps the first time that algebraic methods (linear algebra and modular arithmetic) were used in cryptography.</p>
+<section id="cipher-steps">
+<h3>Cipher Steps<a class="headerlink" href="#cipher-steps" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Choose, say, a <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix <span class="math notranslate nohighlight">\(\pmod{26}\)</span> to act as the key (key length of 2).</p></li>
+<li><p>Convert consecutive plaintext pairs to pairs of numbers modulo 26.</p></li>
+<li><p>Write plaintext numberings in a <span class="math notranslate nohighlight">\(2 \times 1\)</span> matrix.</p></li>
+<li><p>Multiply the key and plaintext matrices.</p></li>
+<li><p>Convert resultant values to ciphertext.</p></li>
+</ol>
+</section>
+<section id="example-convert-book-to-a-hill-cipher">
+<h3>Example: Convert ‘book’ to a Hill cipher<a class="headerlink" href="#example-convert-book-to-a-hill-cipher" title="Link to this heading">#</a></h3>
+<p><strong>Pair 1: ‘bo’</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Step 1.</p></td>
+<td class="text-left"><p>Key: <span class="math notranslate nohighlight">\(\begin{pmatrix} 5 &amp; 3 \\ 11 &amp; 8 \end{pmatrix}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Step 2.</p></td>
+<td class="text-left"><p>‘b’ <span class="math notranslate nohighlight">\(= 1\)</span>, ‘o’ <span class="math notranslate nohighlight">\(= 14\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Step 3.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 1 \\ 14 \end{pmatrix}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Step 4.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 5 &amp; 3 \\ 11 &amp; 8 \end{pmatrix} \begin{pmatrix} 1 \\ 14 \end{pmatrix} \equiv \begin{pmatrix} 47 \\ 123 \end{pmatrix} \equiv \begin{pmatrix} 21 \\ 19 \end{pmatrix} \pmod{26}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Step 5.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(21 = \texttt{V}\)</span>, <span class="math notranslate nohighlight">\(19 = \texttt{T}\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Pair 2: ‘ok’</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Step 1.</p></td>
+<td class="text-left"><p>Key: <span class="math notranslate nohighlight">\(\begin{pmatrix} 5 &amp; 3 \\ 11 &amp; 8 \end{pmatrix}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Step 2.</p></td>
+<td class="text-left"><p>‘o’ <span class="math notranslate nohighlight">\(= 14\)</span>, ‘k’ <span class="math notranslate nohighlight">\(= 10\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Step 3.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 14 \\ 10 \end{pmatrix}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Step 4.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 5 &amp; 3 \\ 11 &amp; 8 \end{pmatrix} \begin{pmatrix} 14 \\ 10 \end{pmatrix} \equiv \begin{pmatrix} 100 \\ 234 \end{pmatrix} \equiv \begin{pmatrix} 22 \\ 0 \end{pmatrix} \pmod{26}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Step 5.</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(22 = \texttt{W}\)</span>, <span class="math notranslate nohighlight">\(0 = \texttt{A}\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math notranslate nohighlight">
+\[
+\texttt{book} \;\longmapsto\; \texttt{VTWA}.
+\]</div>
+<p><strong>Notes:</strong> Plaintext blocking into 2 consecutive letters is called a <em>digraph model</em>. For an odd number of letters, add an extra letter, usually an ‘x’.</p>
+</section>
+</section>
+<section id="key-space-and-inverse">
+<h2>Key Space and Inverse<a class="headerlink" href="#key-space-and-inverse" title="Link to this heading">#</a></h2>
+<p>There are <span class="math notranslate nohighlight">\(26^4 = 456{,}976\)</span> potential encryptions for the key <span class="math notranslate nohighlight">\(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span>.</p>
+<p>But to reverse the procedure, we require a matrix inverse, <span class="math notranslate nohighlight">\(\text{key}^{-1}\)</span>, such that</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key}_{\text{mx}} \cdot \text{key}_{\text{mx}}^{-1} \equiv I_n \pmod{26}.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\text{key}_{\text{mx}}^{-1}\)</span> to exist, we need <span class="math notranslate nohighlight">\(\gcd(\det(\text{key}), 26) = 1\)</span>, showing that there is a restriction on the key’s determinant. To count the number of keys, we need the key to be invertible mod 2 and mod 13 (the Chinese Remainder Thm), which gives <span class="math notranslate nohighlight">\(26^4(1-1/2)(1-1/2^2)(1-1/13)(1-1/13^2)\)</span> <span class="math notranslate nohighlight">\(= 157248\)</span> keys.</p>
+<p>For a <span class="math notranslate nohighlight">\(2 \times 2\)</span> key <span class="math notranslate nohighlight">\(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span>, we have the following:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccccccc}
+\text{Determinant } (ad-bc) &amp; 1 &amp; 3 &amp; 5 &amp; 7 &amp; 9 &amp; 11 &amp; 15 &amp; 17 &amp; 19 &amp; 21 &amp; 23 &amp; 25 \\
+\hline
+\text{Inverse determinant}  &amp; 1 &amp; 9 &amp; 21 &amp; 15 &amp; 3 &amp; 19 &amp; 7 &amp; 23 &amp; 11 &amp; 5 &amp; 17 &amp; 25 \\
+\end{array}
+\end{split}\]</div>
+<section id="example-find-the-inverse-of-begin-pmatrix-4-5-3-6-end-pmatrix-pmod-26">
+<h3>Example: Find the inverse of <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix} \pmod{26}\)</span><a class="headerlink" href="#example-find-the-inverse-of-begin-pmatrix-4-5-3-6-end-pmatrix-pmod-26" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(ad - bc = 9\)</span>. Inverse of <span class="math notranslate nohighlight">\(9 \pmod{26}\)</span> is <span class="math notranslate nohighlight">\(3\)</span>.</p></li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}
+    \frac{1}{\det}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}
+        \equiv {\det}^{-1} \begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix}
+        \equiv 3\begin{pmatrix} 6 &amp; -5 \\ -3 &amp; 4 \end{pmatrix}
+        \equiv 3\begin{pmatrix} 6 &amp; 21 \\ 23 &amp; 4 \end{pmatrix} \pmod{26}
+    \end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \equiv \begin{pmatrix} 18 &amp; 63 \\ 69 &amp; 12 \end{pmatrix}
+        \equiv \begin{pmatrix} 18 &amp; 11 \\ 17 &amp; 12 \end{pmatrix} \pmod{26}.
+    \end{split}\]</div>
+</li>
+</ol>
+<p><strong>NB:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix} \begin{pmatrix} 18 &amp; 11 \\ 17 &amp; 12 \end{pmatrix}
+  \equiv \begin{pmatrix} 157 &amp; 104 \\ 156 &amp; 105 \end{pmatrix}
+  \equiv \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} \pmod{26}. \checkmark
+\end{split}\]</div>
+</section>
+<section id="example-encrypt-and-decrypt-go-with-key-begin-pmatrix-4-5-3-6-end-pmatrix">
+<h3>Example: Encrypt and decrypt ‘go’ with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix}\)</span><a class="headerlink" href="#example-encrypt-and-decrypt-go-with-key-begin-pmatrix-4-5-3-6-end-pmatrix" title="Link to this heading">#</a></h3>
+<p><strong>Encipher</strong></p>
+<ol class="arabic simple">
+<li><p>‘g’ <span class="math notranslate nohighlight">\(= 6\)</span>, ‘o’ <span class="math notranslate nohighlight">\(= 14\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix} \begin{pmatrix} 6 \\ 14 \end{pmatrix} \equiv \begin{pmatrix} 94 \\ 102 \end{pmatrix} \equiv \begin{pmatrix} 16 \\ 24 \end{pmatrix} \pmod{26}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(16 = \texttt{Q}\)</span>, <span class="math notranslate nohighlight">\(24 = \texttt{Y}\)</span>.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\texttt{go} \;\longmapsto\; \texttt{QY}.
+\]</div>
+<p><strong>Decipher</strong></p>
+<ol class="arabic simple">
+<li><p>‘Q’ <span class="math notranslate nohighlight">\(= 16\)</span>, ‘Y’ <span class="math notranslate nohighlight">\(= 24\)</span></p></li>
+<li><p>Inverse: <span class="math notranslate nohighlight">\(\begin{pmatrix} 18 &amp; 11 \\ 17 &amp; 12 \end{pmatrix}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 18 &amp; 11 \\ 17 &amp; 12 \end{pmatrix} \begin{pmatrix} 16 \\ 24 \end{pmatrix} \equiv \begin{pmatrix} 552 \\ 560 \end{pmatrix} \equiv \begin{pmatrix} 6 \\ 14 \end{pmatrix}\)</span>; <span class="math notranslate nohighlight">\(6 = \texttt{g}\)</span>, <span class="math notranslate nohighlight">\(14 = \texttt{o}\)</span>.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\texttt{QY} \;\longmapsto\; \texttt{go}.
+\]</div>
+</section>
+</section>
+<section id="trigraph-hill-cipher">
+<h2>Trigraph Hill Cipher<a class="headerlink" href="#trigraph-hill-cipher" title="Link to this heading">#</a></h2>
+<section id="example-trigraph-hill-cipher-with-key-begin-pmatrix-1-2-3-4-5-6-11-9-8-end-pmatrix">
+<h3>Example: Trigraph Hill cipher with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 11 &amp; 9 &amp; 8 \end{pmatrix}\)</span><a class="headerlink" href="#example-trigraph-hill-cipher-with-key-begin-pmatrix-1-2-3-4-5-6-11-9-8-end-pmatrix" title="Link to this heading">#</a></h3>
+<p>Here plaintext is grouped into 3 consecutive letters and then encrypted.</p>
+<p><strong>Encipher</strong></p>
+<ol class="arabic simple">
+<li><p>Message ‘abc’ <span class="math notranslate nohighlight">\(\longmapsto (0,\, 1,\, 2)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 11 &amp; 9 &amp; 8 \end{pmatrix} \begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix} \equiv \begin{pmatrix} 8 \\ 17 \\ 25 \end{pmatrix} \pmod{26}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(8 = \texttt{I}\)</span>, <span class="math notranslate nohighlight">\(17 = \texttt{R}\)</span>, <span class="math notranslate nohighlight">\(25 = \texttt{Z}\)</span>.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\texttt{abc} \;\longmapsto\; \texttt{IRZ}.
+\]</div>
+<p><strong>As a check: Decipher.</strong> We have</p>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(\det\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 11 &amp; 9 &amp; 8 \end{pmatrix} \equiv -3 \equiv 23 \pmod{26}\)</span>.</p></li>
+<li><p>Inverse matrix: <span class="math notranslate nohighlight">\(\dfrac{1}{\det}(\text{Adjoint}) \equiv {\det}^{-1}(\text{Adjoint}) \pmod{26}\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(23^{-1} \equiv 17 \pmod{26}\)</span>, so:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \equiv 17 \begin{pmatrix} -14 &amp; 11 &amp; -3 \\ 34 &amp; -25 &amp; 6 \\ -19 &amp; 13 &amp; -3 \end{pmatrix}
+        \equiv 17 \begin{pmatrix} 12 &amp; 11 &amp; 23 \\ 8 &amp; 1 &amp; 6 \\ 7 &amp; 13 &amp; 23 \end{pmatrix} \pmod{26}
+    \end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \equiv \begin{pmatrix} 22 &amp; 5 &amp; 1 \\ 6 &amp; 17 &amp; 24 \\ 15 &amp; 13 &amp; 1 \end{pmatrix} \pmod{26}.
+    \end{split}\]</div>
+</li>
+<li><p><span class="math notranslate nohighlight">\(\begin{pmatrix} 22 &amp; 5 &amp; 1 \\ 6 &amp; 17 &amp; 24 \\ 15 &amp; 13 &amp; 1 \end{pmatrix} \begin{pmatrix} 8 \\ 17 \\ 25 \end{pmatrix} \equiv \begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix} \pmod{26}\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(0 \equiv \texttt{a}\)</span>, <span class="math notranslate nohighlight">\(1 \equiv \texttt{b}\)</span>, <span class="math notranslate nohighlight">\(2 \equiv \texttt{c}\)</span>.</p>
+</li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\texttt{IRZ} \;\longmapsto\; \texttt{abc}, \quad \text{as expected.}
+\]</div>
+</section>
+</section>
+<section id="remarks">
+<h2>Remarks<a class="headerlink" href="#remarks" title="Link to this heading">#</a></h2>
+<p>If we don’t know the value of the key’s dimensions (explicit value of <span class="math notranslate nohighlight">\(n\)</span>), we try various values until we find the right one. That is, a plaintext candidate that makes sense. This is often done with the help of a ‘crib’. Allies deciphered German messages with help from ‘cribs’, where lots of calculations were performed with little in the way of guaranteed success. Would this be worth the effort?… something for you to decide.</p>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>The Hill cipher examples from above, and a count of all the possible keys.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">gcd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hill</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">K</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">ord</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">97</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">K</span><span class="p">))</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">97</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">((</span><span class="n">K</span> <span class="o">@</span> <span class="n">v</span><span class="p">)</span> <span class="o">%</span> <span class="mi">26</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inverse2</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>                 <span class="c1"># the inverse of a 2 x 2 key, mod 26</span>
+    <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">K</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">d</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">]])</span> <span class="o">%</span> <span class="mi">26</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"book -&gt;"</span><span class="p">,</span> <span class="n">hill</span><span class="p">(</span><span class="s2">"book"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">8</span><span class="p">]]))</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"go   -&gt;"</span><span class="p">,</span> <span class="n">hill</span><span class="p">(</span><span class="s2">"go"</span><span class="p">,</span> <span class="n">K</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"QY   -&gt;"</span><span class="p">,</span> <span class="n">hill</span><span class="p">(</span><span class="s2">"QY"</span><span class="p">,</span> <span class="n">inverse2</span><span class="p">(</span><span class="n">K</span><span class="p">)),</span> <span class="s2">"  using the inverse key"</span><span class="p">,</span> <span class="n">inverse2</span><span class="p">(</span><span class="n">K</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="n">keys</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">26</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"number of 2 x 2 keys:"</span><span class="p">,</span> <span class="n">keys</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>book -&gt; VTWA
+go   -&gt; QY
+QY   -&gt; go   using the inverse key [[18, 11], [17, 12]]
+number of 2 x 2 keys: 157248
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-hill-ciphers">
+<h2>Seminar: Hill Ciphers<a class="headerlink" href="#seminar-hill-ciphers" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<p>Find the inverse of <span class="math notranslate nohighlight">\(\begin{pmatrix} 9 &amp; 4 \\ 5 &amp; 7 \end{pmatrix} \pmod{26}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>The determinant is <span class="math notranslate nohighlight">\(43 \equiv 17 \pmod{26}\)</span>. So:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{1}{17}\begin{pmatrix}7 &amp; -4 \\ -5 &amp; 9\end{pmatrix}
+\equiv 17^{-1}\begin{pmatrix}7 &amp; 22 \\ 21 &amp; 9\end{pmatrix}.
+\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(17^{-1} \equiv 23 \pmod{26}\)</span>, the inverse matrix is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+23\begin{pmatrix}7 &amp; 22 \\ 21 &amp; 9\end{pmatrix}
+= \begin{pmatrix}161 &amp; 506 \\ 483 &amp; 207\end{pmatrix}
+\equiv \begin{pmatrix}5 &amp; 12 \\ 15 &amp; 25\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+</details></section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<p>The ciphertext message that begins with ‘WBVE’ has plaintext value ‘inma’. Find the decryption key (a <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix).</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(\mathtt{WB} \mapsto \mathtt{in}\)</span>, <span class="math notranslate nohighlight">\(\mathtt{VE} \mapsto \mathtt{ma}\)</span>. Setting up the congruences:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}e &amp; f \\ g &amp; h\end{pmatrix}\begin{pmatrix}22 \\ 1\end{pmatrix}
+\equiv \begin{pmatrix}8 \\ 13\end{pmatrix} \pmod{26},
+\qquad
+\begin{pmatrix}e &amp; f \\ g &amp; h\end{pmatrix}\begin{pmatrix}21 \\ 4\end{pmatrix}
+\equiv \begin{pmatrix}12 \\ 0\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+<p>This gives two systems:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+22e + f &amp;\equiv 8 \\
+21e + 4f &amp;\equiv 12 \qquad (1)
+\end{aligned}
+\end{split}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+22g + h &amp;\equiv 13 \\
+21g + 4h &amp;\equiv 0 \qquad (2)
+\end{aligned}
+\end{split}\]</div>
+<p>Solving system (1): the coefficient matrix is <span class="math notranslate nohighlight">\(\begin{pmatrix}22 &amp; 1 \\ 21 &amp; 4\end{pmatrix}\)</span> with inverse:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}22 &amp; 1 \\ 21 &amp; 4\end{pmatrix}^{-1}
+= \frac{1}{15}\begin{pmatrix}4 &amp; -1 \\ -21 &amp; 22\end{pmatrix}
+\equiv 7\begin{pmatrix}4 &amp; -1 \\ -21 &amp; 22\end{pmatrix}
+\equiv \begin{pmatrix}28 &amp; 19 \\ 9 &amp; 24\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+<p>So:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}e \\ f\end{pmatrix}
+\equiv \begin{pmatrix}28 &amp; 19 \\ 9 &amp; 24\end{pmatrix}\begin{pmatrix}8 \\ 12\end{pmatrix}
+= \begin{pmatrix}452 \\ 360\end{pmatrix}
+\equiv \begin{pmatrix}10 \\ 22\end{pmatrix} \pmod{26},
+\quad \Rightarrow e=10,\ f=22.
+\end{split}\]</div>
+<p>Solving system (2) in a similar fashion gives <span class="math notranslate nohighlight">\(g = 0\)</span> and <span class="math notranslate nohighlight">\(h = 13\)</span>.</p>
+<p>Decryption Key matrix:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+K = \begin{pmatrix}10 &amp; 22\\ 0 &amp; 13\end{pmatrix}.
+\end{split}\]</div>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>Suppose the Hill cipher was used to encrypt. You know that ‘trip’ maps to ciphertext ‘TJMP’. Can you determine the encryption key? If so, find the key (<span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix).</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(\mathtt{trip} \mapsto 19, 17, 8, 15\)</span> and <span class="math notranslate nohighlight">\(\mathtt{TJMP} \mapsto 19, 9, 12, 15\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}19 \\ 17\end{pmatrix}
+\equiv \begin{pmatrix}19 \\ 9\end{pmatrix}
+\quad \text{and} \quad
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}8 \\ 15\end{pmatrix}
+\equiv \begin{pmatrix}12 \\ 15\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+<p>This gives:</p>
+<div class="math notranslate nohighlight">
+\[
+19a + 17b \equiv 19, \quad 8a + 15b \equiv 12
+\quad \text{and} \quad
+19c + 17d \equiv 9, \quad 8c + 15d \equiv 15.
+\]</div>
+<p>Multiplying the top congruences by 15 and the bottom by 17 (then subtracting):</p>
+<div class="math notranslate nohighlight">
+\[
+149a \equiv 81 \Rightarrow 19a \equiv 3 \pmod{26},
+\qquad
+149c \equiv -120 \Rightarrow 19c \equiv 10 \pmod{26}.
+\]</div>
+<p>Finding <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(c\)</span>: since <span class="math notranslate nohighlight">\(19^{-1} \equiv 11 \pmod{26}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+11 \cdot 19a \equiv 11 \cdot 3 \Rightarrow a \equiv 33 \equiv 7 \pmod{26},
+\qquad
+11 \cdot 19c \equiv 11 \cdot 10 \Rightarrow c \equiv 110 \equiv 6 \pmod{26}.
+\]</div>
+<p>Back-substituting:</p>
+<div class="math notranslate nohighlight">
+\[
+19(7) + 17b \equiv 19 \Rightarrow 17b \equiv -114 \equiv 16 \pmod{26}.
+\]</div>
+<p>With <span class="math notranslate nohighlight">\(17^{-1} \equiv 23 \pmod{26}\)</span>: <span class="math notranslate nohighlight">\(b \equiv 16 \cdot 23 \equiv 4 \pmod{26}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+19(6) + 17d \equiv 9 \Rightarrow 17d \equiv 9 - 114 \equiv -105 \equiv 25 \pmod{26},
+\]</div>
+<p><span class="math notranslate nohighlight">\(d \equiv 23 \cdot 25 \equiv 3 \pmod{26}\)</span>.</p>
+<p>Key matrix:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+K = \begin{pmatrix}7 &amp; 4 \\ 6 &amp; 3\end{pmatrix}.
+\end{split}\]</div>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(M = \begin{pmatrix} 17 &amp; 11 \\ 7 &amp; 14 \end{pmatrix}\)</span> be the encryption key for the Hill cipher. What is the decryption key?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Matrix inversion (mod 26).</p>
+<p>Determinant: <span class="math notranslate nohighlight">\(17 \cdot 14 - 11 \cdot 7 \equiv 5 \pmod{26}\)</span>. Since <span class="math notranslate nohighlight">\(5^{-1} \equiv 21 \pmod{26}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathrm{Det}^{-1}(\mathrm{Adjoint}) \equiv 21\begin{pmatrix}14 &amp; -11 \\ -7 &amp; 17\end{pmatrix}
+= \begin{pmatrix}294 &amp; -231 \\ -147 &amp; 357\end{pmatrix}
+\equiv \begin{pmatrix}8 &amp; 3 \\ 9 &amp; 19\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Encrypt the message “meet me at the usual place at ten rather than eight oclock”, using the Hill cipher with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 9 &amp; 4 \\ 5 &amp; 7 \end{pmatrix}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Convert plaintext to integers (mod 26):</p>
+<p><code class="docutils literal notranslate"><span class="pre">meetmeattheusual</span></code><br />
+<span class="math notranslate nohighlight">\(12\ 4\ 4\ 19\ 12\ 4\ 0\ 19\ 19\ 7\ 4\ 20\ 18\ 20\ 0\ 11\)</span></p>
+<p><code class="docutils literal notranslate"><span class="pre">placeattenrather</span></code><br />
+<span class="math notranslate nohighlight">\(15\ 11\ 0\ 2\ 4\ 0\ 19\ 19\ 4\ 13\ 17\ 0\ 19\ 7\ 4\ 17\)</span></p>
+<p><code class="docutils literal notranslate"><span class="pre">thaneightoclockx</span></code><br />
+<span class="math notranslate nohighlight">\(19\ 7\ 0\ 13\ 4\ 8\ 6\ 7\ 19\ 14\ 2\ 11\ 14\ 2\ 10\ 23\)</span></p>
+<p>First block:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}9 &amp; 4 \\ 5 &amp; 7\end{pmatrix}\begin{pmatrix}12 \\ 4\end{pmatrix}
+\equiv \begin{pmatrix}20 \\ 10\end{pmatrix} \to \mathtt{UK}.
+\end{split}\]</div>
+<p>Encryption follows in a similar fashion.</p>
+</details></section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(M = \begin{pmatrix} 8 &amp; 17 \\ 7 &amp; 9 \end{pmatrix}\)</span>. Determine <span class="math notranslate nohighlight">\(M^{-1} \pmod{26}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Determinant <span class="math notranslate nohighlight">\(= -47 \equiv 5 \pmod{26}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathrm{Det}^{-1}(\mathrm{Adjoint}) := 5^{-1}\begin{pmatrix}9 &amp; -17 \\ -7 &amp; 8\end{pmatrix}
+\equiv 21\begin{pmatrix}9 &amp; 9 \\ 19 &amp; 8\end{pmatrix}
+= \begin{pmatrix}189 &amp; 189 \\ 399 &amp; 168\end{pmatrix}
+\equiv \begin{pmatrix}7 &amp; 7 \\ 9 &amp; 12\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+</details></section>
+<section id="question-7">
+<h3>Question 7<a class="headerlink" href="#question-7" title="Link to this heading">#</a></h3>
+<p>Encrypt ‘computers’ using the Hill cipher key</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix} 4 &amp; 1 &amp; 3 \\ 5 &amp; 9 &amp; 7 \\ 15 &amp; 1 &amp; 2 \end{pmatrix}.
+\end{split}\]</div>
+<details>
+<summary><b>Show solution</b></summary>
+<p><code class="docutils literal notranslate"><span class="pre">computers</span></code>: <span class="math notranslate nohighlight">\(2, 14, 12;\ 15, 20, 19;\ 4, 17, 18\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Key <span class="math notranslate nohighlight">\(\cdot \begin{pmatrix}2\\14\\12\end{pmatrix} \equiv \begin{pmatrix}6\\12\\16\end{pmatrix} \to \mathtt{GMQ}\)</span>.</p></li>
+<li><p>Key <span class="math notranslate nohighlight">\(\cdot \begin{pmatrix}15\\20\\19\end{pmatrix} \equiv \begin{pmatrix}7\\24\\23\end{pmatrix} \to \mathtt{HYX}\)</span>.</p></li>
+<li><p>Key <span class="math notranslate nohighlight">\(\cdot \begin{pmatrix}4\\17\\18\end{pmatrix} \equiv \begin{pmatrix}9\\13\\9\end{pmatrix} \to \mathtt{JNJ}\)</span>.</p></li>
+</ol>
+<p>Ciphertext: <code class="docutils literal notranslate"><span class="pre">GMQHYXJNJ</span></code>.</p>
+</details></section>
+<section id="question-8">
+<h3>Question 8<a class="headerlink" href="#question-8" title="Link to this heading">#</a></h3>
+<p>Breaking the Hill Cipher. Suppose ‘ma’ encrypts to ‘KU’, and that ‘th’ encrypts to ‘MT’. How would one go about finding the key <span class="math notranslate nohighlight">\(\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span>?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(\mathtt{ma} \to 12, 0 \to (10, 20) \leftarrow \mathtt{KU}\)</span> and <span class="math notranslate nohighlight">\(\mathtt{th} \to 19, 7 \to (12, 19) \leftarrow \mathtt{MT}\)</span>.</p>
+<p>Congruences:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}12 \\ 0\end{pmatrix}
+\equiv \begin{pmatrix}10 \\ 20\end{pmatrix} \pmod{26}
+\quad \text{and} \quad
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}19 \\ 7\end{pmatrix}
+\equiv \begin{pmatrix}12 \\ 19\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+<p>This gives:</p>
+<div class="math notranslate nohighlight">
+\[
+12a \equiv 10, \quad 12c \equiv 20 \quad \Rightarrow \quad 6a \equiv 5 \pmod{13}, \quad 6c \equiv 10 \pmod{13}.
+\]</div>
+<p>(Note: <span class="math notranslate nohighlight">\(\gcd(12, 26) \neq 1\)</span>.)</p>
+<p><span class="math notranslate nohighlight">\(6^{-1} \pmod{13} \equiv 11\)</span>, so <span class="math notranslate nohighlight">\(11 \cdot 6a \equiv 11 \cdot 5 \pmod{13}\)</span>, giving <span class="math notranslate nohighlight">\(a \equiv 55 \equiv 3 \pmod{13}\)</span>. Thus <span class="math notranslate nohighlight">\(a\)</span> could be 3 or 16 (mod 26). Similarly <span class="math notranslate nohighlight">\(c \equiv 110 \equiv 6 \pmod{13}\)</span>, so <span class="math notranslate nohighlight">\(c\)</span> could be 6 or 19 (mod 26).</p>
+<p>Using <span class="math notranslate nohighlight">\(a = 3\)</span>: <span class="math notranslate nohighlight">\(19(3) + 7b \equiv 12 \Rightarrow 7b \equiv -45 \equiv 7 \pmod{26} \Rightarrow b \equiv 1 \pmod{26}\)</span>.</p>
+<p>Using <span class="math notranslate nohighlight">\(c = 6\)</span>: <span class="math notranslate nohighlight">\(19(6) + 7d \equiv 19 \Rightarrow 7d \equiv -95 \equiv 9 \pmod{26}\)</span>. With <span class="math notranslate nohighlight">\(7^{-1} \equiv 15\)</span>: <span class="math notranslate nohighlight">\(d \equiv 15 \cdot 9 = 135 \equiv 5 \pmod{26}\)</span>.</p>
+<p>Plugging in <span class="math notranslate nohighlight">\(a = 16\)</span> yields <span class="math notranslate nohighlight">\(b \equiv 14 \pmod{26}\)</span>. Similarly, plugging in <span class="math notranslate nohighlight">\(c \equiv 19\)</span> yields <span class="math notranslate nohighlight">\(d \equiv 18 \pmod{26}\)</span>.</p>
+<p>Possible keys:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}3 &amp; 1 \\ 6 &amp; 5\end{pmatrix},\quad
+\begin{pmatrix}3 &amp; 1 \\ 19 &amp; 18\end{pmatrix},\quad
+\begin{pmatrix}16 &amp; 14 \\ 6 &amp; 5\end{pmatrix},\quad
+\begin{pmatrix}16 &amp; 14 \\ 19 &amp; 18\end{pmatrix}.
+\end{split}\]</div>
+<p>The last two have even determinant, so they are not invertible <span class="math notranslate nohighlight">\(\pmod{26}\)</span> and cannot be Hill keys. That leaves the first two. Trying out each on the rest of the ciphertext would lead to the correct one. (Technically, you’d have to first invert, then apply that to the rest of the ciphertext.)</p>
+</details></section>
+<section id="question-9">
+<h3>Question 9<a class="headerlink" href="#question-9" title="Link to this heading">#</a></h3>
+<p>Using the Hill cipher, and with a <span class="math notranslate nohighlight">\(2 \times 2\)</span> key, the plaintext ‘fort’ encrypts to ciphertext ‘FMRB’. What are the possible encryption keys?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>We have the following two matrix equations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}5 \\ 14\end{pmatrix}
+\equiv \begin{pmatrix}5 \\ 12\end{pmatrix}
+\quad \text{and} \quad
+\begin{pmatrix}a &amp; b \\ c &amp; d\end{pmatrix}\begin{pmatrix}17 \\ 19\end{pmatrix}
+\equiv \begin{pmatrix}17 \\ 1\end{pmatrix} \pmod{26}.
+\end{split}\]</div>
+<p>So:</p>
+<div class="math notranslate nohighlight">
+\[
+5a + 14b \equiv 5, \quad 17a + 19b \equiv 17
+\qquad \text{and} \qquad
+5c + 14d \equiv 12, \quad 17c + 19d \equiv 1.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(19 \equiv -7 \pmod{26}\)</span>, substitute:</p>
+<div class="math notranslate nohighlight">
+\[
+5a + 14b \equiv 5, \quad 17a - 7b \equiv 17
+\qquad \text{and} \qquad
+5c + 14d \equiv 12, \quad 17c - 7d \equiv 1.
+\]</div>
+<p>Multiply the second congruences by 2:</p>
+<div class="math notranslate nohighlight">
+\[
+5a + 14b \equiv 5 \qquad\qquad\qquad\quad 5c + 14d \equiv 12
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\underline{34a - 14b \equiv 34} \qquad\qquad\qquad \underline{34c - 14d \equiv 2}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+39a \equiv 39 \qquad\qquad\qquad\quad 39c \equiv 14
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow 13a \equiv 13 \pmod{26} \qquad\qquad \Rightarrow 13c \equiv 14 \pmod{26}.
+\]</div>
+<p>This is interesting: <span class="math notranslate nohighlight">\(13c \equiv 14\)</span> has no solutions! <span class="math notranslate nohighlight">\(13c\)</span> must always be either 0 or 13 (mod 26). If the second congruence has no solutions, then the system has <strong>no solutions</strong>.</p>
+</details></section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-classical-ciphers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">2. Classical Cryptosystems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-vigenere-cipher.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4. The Vigenère Cipher</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-hill-cipher">The Hill Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cipher-steps">Cipher Steps</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-convert-book-to-a-hill-cipher">Example: Convert ‘book’ to a Hill cipher</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-space-and-inverse">Key Space and Inverse</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-find-the-inverse-of-begin-pmatrix-4-5-3-6-end-pmatrix-pmod-26">Example: Find the inverse of <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix} \pmod{26}\)</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-encrypt-and-decrypt-go-with-key-begin-pmatrix-4-5-3-6-end-pmatrix">Example: Encrypt and decrypt ‘go’ with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 4 &amp; 5 \\ 3 &amp; 6 \end{pmatrix}\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trigraph-hill-cipher">Trigraph Hill Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-trigraph-hill-cipher-with-key-begin-pmatrix-1-2-3-4-5-6-11-9-8-end-pmatrix">Example: Trigraph Hill cipher with key <span class="math notranslate nohighlight">\(\begin{pmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 11 &amp; 9 &amp; 8 \end{pmatrix}\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remarks">Remarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-hill-ciphers">Seminar: Hill Ciphers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

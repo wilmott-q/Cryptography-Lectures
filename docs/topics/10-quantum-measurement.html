@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10. Quantum Cryptography: A First Introduction &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/10-quantum-measurement';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="11. Quantum Key Distribution: BB84" href="11-bb84.html" />
+    <link rel="prev" title="9. RSA Done Efficiently" href="09-rsa.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/10-quantum-measurement.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>10. Quantum Cryptography: A First Introduction</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postulate-1">Postulate 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postulate-3">Postulate 3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-rsa-and-quantum-measurement">Seminar: RSA and Quantum Measurement</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="quantum-cryptography-a-first-introduction">
+<h1>10. Quantum Cryptography: A First Introduction<a class="headerlink" href="#quantum-cryptography-a-first-introduction" title="Link to this heading">#</a></h1>
+<p><a href="../slides/10-quantum-measurement.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>Quantum cryptography is one part of a wider topic called quantum computing and information. Quantum computers exploit the laws of quantum mechanics, and in doing so represent a fundamentally new way to perform computationally-intensive calculations.</p>
+<p>Quantum computers implement algorithms in much the same way as happens on conventional classical computers. But there is one big advantage of using quantum computers — their computational power. For instance, consider the following:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p><strong>Problem</strong></p></th>
+<th class="head text-left"><p><strong>Classical Computer</strong></p></th>
+<th class="head text-left"><p><strong>Quantum Computer</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>RSA 2048</p></td>
+<td class="text-left"><p>Exponential resources needed</p></td>
+<td class="text-left"><p>Security broken in minutes</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Discrete Logarithm Problem</p></td>
+<td class="text-left"><p>Exponential resources needed</p></td>
+<td class="text-left"><p>Security broken in minutes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This new form of computing has brought a need for a new form of cryptography. Thus, the theory of quantum cryptography has developed alongside our understanding of quantum computing.</p>
+<p>Quantum mechanics lies at the heart of quantum computing and cryptography. Quantum mechanics was developed as a mathematical framework to explain the workings of the universe. In the last 40 years, we have used this framework to develop new applications (for our own benefit).</p>
+<p>Quantum mechanics consists of four mathematical postulates, which lay the ground rules for our description of the world.</p>
+<p><strong>Structure of Quantum Mechanics:</strong></p>
+<ul class="simple">
+<li><p>Linear Algebra</p></li>
+<li><p>Dirac notation — <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span>, <span class="math notranslate nohighlight">\(\langle \psi \vert \phi\rangle\)</span>, <span class="math notranslate nohighlight">\(\langle \phi\vert\)</span></p></li>
+<li><p>Four postulates:</p>
+<ul>
+<li><p><u>Postulate 1</u> How we describe quantum states of a system.</p></li>
+<li><p><u>Postulate 2</u> How quantum states evolve over time.</p></li>
+<li><p><u>Postulate 3</u> How we obtain information from an experiment.</p></li>
+<li><p><u>Postulate 4</u> How to describe composite quantum states.</p></li>
+</ul>
+</li>
+</ul>
+<p>We interchange</p>
+<div class="math notranslate nohighlight">
+\[
+\text{‘State’} \iff \text{‘Vector’}
+\]</div>
+<p>Consider a 2-dimensional vector space over the complex numbers, <span class="math notranslate nohighlight">\(\mathbb{C}^2\)</span>. We say <span class="math notranslate nohighlight">\(\mathbb{C}^2\)</span> is a Hilbert space, <span class="math notranslate nohighlight">\(\mathcal{H}\)</span>, that is</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal{H} := \mathbb{C}^2.
+\]</div>
+<p>Quantum mechanics provides a mathematical description of the universe in terms of a Hilbert space.</p>
+<p>Elements of <span class="math notranslate nohighlight">\(\mathcal{H}\)</span> are 2-dimensional vectors called <strong>qubits</strong>. The word qubit comes from quantum bit. A qubit is usually denoted by a Greek letter, for example,</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle  \in \mathcal{H}.
+\]</div>
+<p>In order to describe <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span>, we need to define a basis for <span class="math notranslate nohighlight">\(\mathcal{H} = \mathbb{C}^2\)</span>. We typically use the <strong>computational / rectilinear basis</strong>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert 0\rangle  = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad \vert 1\rangle  = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
+\end{split}\]</div>
+<p>In general, the state <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> can be written in terms of <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> and <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle  = \alpha\vert 0\rangle  + \beta\vert 1\rangle
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha, \beta \in \mathbb{C}\)</span> such that <span class="math notranslate nohighlight">\(|\alpha|^2 + |\beta|^2 = 1\)</span>.</p>
+<p>The normalisation condition <span class="math notranslate nohighlight">\(|\alpha|^2 + |\beta|^2 = 1\)</span> (that is, vector length is 1) means we can visualise a qubit on the Bloch sphere:</p>
+<div class="math notranslate nohighlight">
+\[
+\vert \psi\rangle  : \alpha\vert 0\rangle  + \beta\vert 1\rangle .
+\]</div>
+<p><img alt="The Bloch sphere" src="../_images/bloch-sphere.png" /></p>
+<p>(The north pole corresponds to <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> and the south pole to <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span>.)</p>
+<section id="postulate-1">
+<h2>Postulate 1<a class="headerlink" href="#postulate-1" title="Link to this heading">#</a></h2>
+<p>Associated to any quantum system is a complex vector space called a Hilbert space. The state of the Hilbert space is a unit vector called a qubit.</p>
+<p>E.g. <span class="math notranslate nohighlight">\(\tfrac{1}{\sqrt{2}}\vert 0\rangle + \tfrac{1}{\sqrt{2}}\vert 1\rangle = \tfrac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}\)</span> is a valid qubit.</p>
+<p>The other postulate we need to consider is Postulate 3 on quantum measurement.</p>
+<p>Let <span class="math notranslate nohighlight">\(\vert \psi\rangle = \alpha\vert 0\rangle + \beta\vert 1\rangle\)</span>. Quantum mechanics does not allow us to determine <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>! We can however determine limited information about these complex numbers. To do this, we perform a ‘measurement’ on the qubit state.</p>
+<p>Unfortunately, when we measure a qubit we destroy the state, making <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> collapse to either the <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> or <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span>.</p>
+</section>
+<section id="postulate-3">
+<h2>Postulate 3<a class="headerlink" href="#postulate-3" title="Link to this heading">#</a></h2>
+<p>Quantum measurements are described by a collection of measurement operators <span class="math notranslate nohighlight">\(\{P_m\}\)</span>. If the state of the system is <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> before the measurement, then the state after measurement is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_m \vert \psi\rangle }{\sqrt{\langle \psi\vert  P_m^\dagger P_m \vert \psi\rangle }}, \quad m = 0, 1,
+\]</div>
+<p>which happens with probability <span class="math notranslate nohighlight">\(\langle \psi\vert P_m^\dagger P_m \vert \psi\rangle\)</span>.</p>
+<p><strong>Example: Measuring a qubit with the rectilinear basis.</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert \psi\rangle  = \alpha\vert 0\rangle  + \beta\vert 1\rangle  = \alpha\begin{pmatrix}1\\0\end{pmatrix} + \beta\begin{pmatrix}0\\1\end{pmatrix} = \begin{pmatrix}\alpha\\\beta\end{pmatrix}.
+\end{split}\]</div>
+<p>Define <span class="math notranslate nohighlight">\(P_0 := \vert 0\rangle \langle 0\vert\)</span> and <span class="math notranslate nohighlight">\(P_1 := \vert 1\rangle \langle 1\vert\)</span>.</p>
+<p>Here: <span class="math notranslate nohighlight">\(\langle 0\vert\)</span> is the complex conjugate transpose of <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span>, that is <span class="math notranslate nohighlight">\(\langle 0\vert = (1,\, 0)\)</span>.<br />
+<span class="math notranslate nohighlight">\(\langle 1\vert\)</span> is the complex conjugate transpose of <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span>, that is <span class="math notranslate nohighlight">\(\langle 1\vert = (0,\, 1)\)</span>.<br />
+<span class="math notranslate nohighlight">\(P_m^\dagger :=\)</span> complex conjugate transpose of <span class="math notranslate nohighlight">\(P_m\)</span>.</p>
+<p>In the case of the qubit <span class="math notranslate nohighlight">\(\alpha\vert 0\rangle + \beta\vert 1\rangle\)</span>, we have the following measurement outcomes:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_0\vert \psi\rangle }{\sqrt{\langle \psi\vert P_0^\dagger P_0\vert \psi\rangle }} \qquad \text{or} \qquad \frac{P_1\vert \psi\rangle }{\sqrt{\langle \psi\vert P_1^\dagger P_1\vert \psi\rangle }}
+\]</div>
+<p>with probabilities <span class="math notranslate nohighlight">\(\langle \psi\vert P_0^\dagger P_0\vert \psi\rangle\)</span> and <span class="math notranslate nohighlight">\(\langle \psi\vert P_1^\dagger P_1\vert \psi\rangle\)</span> respectively.</p>
+<p><strong>Computing <span class="math notranslate nohighlight">\(P_0\)</span> and <span class="math notranslate nohighlight">\(P_1\)</span>:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P_0 = \vert 0\rangle \langle 0\vert  = \begin{pmatrix}1\\0\end{pmatrix}(1\ \ 0) = \begin{pmatrix}1 &amp; 0\\0 &amp; 0\end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P_1 = \vert 1\rangle \langle 1\vert  = \begin{pmatrix}0\\1\end{pmatrix}(0\ \ 1) = \begin{pmatrix}0 &amp; 0\\0 &amp; 1\end{pmatrix}
+\end{split}\]</div>
+<p><strong>Outcome for <span class="math notranslate nohighlight">\(P_0\)</span>:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix}}{\sqrt{(\alpha^*,\,\beta^*)\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix}}}
+= \frac{\alpha\begin{pmatrix}1\\0\end{pmatrix}}{\sqrt{\alpha^*\alpha}}
+= \frac{\alpha\begin{pmatrix}1\\0\end{pmatrix}}{\sqrt{|\alpha|^2}}
+= \vert 0\rangle  \quad \text{(up to a phase).}
+\end{split}\]</div>
+<p><strong>Outcome for <span class="math notranslate nohighlight">\(P_1\)</span>:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix}}{\sqrt{(\alpha^*,\,\beta^*)\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix}}}
+= \frac{\beta\begin{pmatrix}0\\1\end{pmatrix}}{\sqrt{\beta^*\beta}}
+= \frac{\beta\begin{pmatrix}0\\1\end{pmatrix}}{\sqrt{|\beta|^2}}
+= \vert 1\rangle  \quad \text{(up to a phase).}
+\end{split}\]</div>
+<p>The probability of the <span class="math notranslate nohighlight">\(P_0\)</span> measurement happening is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle \psi\vert P_0^\dagger P_0\vert \psi\rangle  = (\alpha^*,\, \beta^*)\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix} = \alpha^*\alpha = |\alpha|^2
+\end{split}\]</div>
+<p>while the probability of the <span class="math notranslate nohighlight">\(P_1\)</span> measurement happening is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle \psi\vert P_1^\dagger P_1\vert \psi\rangle  = (\alpha^*,\, \beta^*)\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix} = \beta^*\beta = |\beta|^2.
+\end{split}\]</div>
+<p><strong>Summary:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert \psi\rangle  \xrightarrow{\text{Quantum Measurement}}
+\begin{cases}
+\xrightarrow{P_0} \vert 0\rangle  &amp; \text{with prob } |\alpha|^2 \\[6pt]
+\xrightarrow{P_1} \vert 1\rangle  &amp; \text{with prob } |\beta|^2
+\end{cases}
+\quad \textbf{Quantum Collapse!}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_m\vert \psi\rangle }{\sqrt{\langle \psi\vert P_m^\dagger P_m\vert \psi\rangle }} \quad \text{with prob } \langle \psi\vert P_m^\dagger P_m\vert \psi\rangle .
+\]</div>
+<p>Einstein: “God does not play dice!”.</p>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>Measuring the qubit <span class="math notranslate nohighlight">\(0.6\vert 0\rangle + 0.8\vert 1\rangle\)</span> in the rectilinear basis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span>                       <span class="c1"># 0.6|0&gt; + 0.8|1&gt;</span>
+<span class="n">P</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])]</span>
+
+<span class="n">prob</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">psi</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">Pm</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Pm</span> <span class="o">@</span> <span class="n">psi</span><span class="p">)</span> <span class="k">for</span> <span class="n">Pm</span> <span class="ow">in</span> <span class="n">P</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"probabilities:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"outcome </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">: state becomes"</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">@</span> <span class="n">psi</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">prob</span><span class="p">[</span><span class="n">m</span><span class="p">]))</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">prob</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"measured 1 in"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"of 10,000 runs"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>probabilities: [0.36 0.64]
+outcome 0: state becomes [1. 0.]
+outcome 1: state becomes [0. 1.]
+measured 1 in 0.6437 of 10,000 runs
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-rsa-and-quantum-measurement">
+<h2>Seminar: RSA and Quantum Measurement<a class="headerlink" href="#seminar-rsa-and-quantum-measurement" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<p>Suppose your RSA modulus is <span class="math notranslate nohighlight">\(n = 55\)</span>, and that your encryption key is <span class="math notranslate nohighlight">\(e = 3\)</span>. Find the decryption key <span class="math notranslate nohighlight">\(d\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>We have <span class="math notranslate nohighlight">\((p-1)(q-1) = 4 \cdot 10 = 40\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+40 &amp;= 13 \cdot 3 + 1 \\
+3 &amp;= 3 \cdot 1 + 0
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore \gcd(3, 40) = 1\)</span> by EA.</p>
+<p>Using EEA:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 40 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 3 &amp; 1 &amp; 0 \\
+2 &amp; 13 &amp; 1 &amp; -13 &amp; 1 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore -13 \cdot 3 + 1 \cdot 40 = 1\)</span>, so <span class="math notranslate nohighlight">\(-13 \cdot 3 \equiv 1 \pmod{40}\)</span>, hence:</p>
+<div class="math notranslate nohighlight">
+\[
+3^{-1} \equiv -13 \equiv 27 \pmod{40}.
+\]</div>
+</details></section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<p>The ciphertext <span class="math notranslate nohighlight">\(5859\)</span> was obtained from the RSA algorithm using <span class="math notranslate nohighlight">\(n = 11413\)</span> and <span class="math notranslate nohighlight">\(e = 7467\)</span>. Using the factorisation <span class="math notranslate nohighlight">\(11413 = 101 \cdot 113\)</span>, determine the plaintext.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>We have <span class="math notranslate nohighlight">\((p-1)(q-1) = 100 \cdot 112 = 11200\)</span>. We need to find <span class="math notranslate nohighlight">\(d\)</span> such that <span class="math notranslate nohighlight">\(de \equiv 1 \pmod{11200}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+11200 &amp;= 1 \cdot 7467 + 3733 \\
+7467 &amp;= 2 \cdot 3733 + 1 \\
+3733 &amp;= 3733 \cdot 1 + 0.
+\end{aligned}
+\end{split}\]</div>
+<p>EEA table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 11200 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 7467 &amp; 1 &amp; 0 \\
+2 &amp; 1 &amp; 3733 &amp; -1 &amp; 1 \\
+3 &amp; 2 &amp; 1 &amp; 3 &amp; -2 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore 3 \cdot 7467 + (-2)(11200) = 1\)</span>, so <span class="math notranslate nohighlight">\(3 \cdot 7467 \equiv 1 \pmod{11200}\)</span>, hence <span class="math notranslate nohighlight">\(d \equiv 3 \pmod{11200}\)</span>.</p>
+<p>So:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+m \equiv x^d &amp;\equiv 5859^3 \pmod{11413} \\
+&amp;\equiv 5859 \cdot 5859^2 \pmod{11413} \\
+&amp;\equiv 5859 \cdot 8990 \pmod{11413} \\
+&amp;\equiv 1415 \pmod{11413}.
+\end{aligned}
+\end{split}\]</div>
+<p>So the message is <span class="math notranslate nohighlight">\(14\ 15 \to \texttt{no}\)</span>, using <span class="math notranslate nohighlight">\(a = 1, b = 2, \ldots, z = 26\)</span> here.</p>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>The ciphertext <span class="math notranslate nohighlight">\(75\)</span> was obtained using RSA with <span class="math notranslate nohighlight">\(n = 437\)</span> and <span class="math notranslate nohighlight">\(e = 3\)</span>. You know the plaintext is either <span class="math notranslate nohighlight">\(8\)</span> or <span class="math notranslate nohighlight">\(9\)</span>. Determine which it is (without factoring <span class="math notranslate nohighlight">\(n\)</span>).</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Calculate <span class="math notranslate nohighlight">\(8^3 \equiv 512 \equiv 75 \pmod{437}\)</span> and <span class="math notranslate nohighlight">\(9^3 \equiv 729 \equiv 292 \pmod{437}\)</span>. Therefore, the plaintext is <code class="docutils literal notranslate"><span class="pre">‘8’</span></code>.</p>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>The exponents <span class="math notranslate nohighlight">\(e = 1\)</span> and <span class="math notranslate nohighlight">\(e = 2\)</span> should not be used in RSA. Why?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>If <span class="math notranslate nohighlight">\(e = 1\)</span>, then encryption is <span class="math notranslate nohighlight">\(C \equiv x^1 \pmod{n}\)</span>. If <span class="math notranslate nohighlight">\(e = 2\)</span>, then encryption is not possible as <span class="math notranslate nohighlight">\(\gcd(2, (p-1)(q-1)) = 2\)</span> since <span class="math notranslate nohighlight">\(p-1\)</span> and <span class="math notranslate nohighlight">\(q-1\)</span> are both even. Therefore <span class="math notranslate nohighlight">\(\nexists\, d\)</span> such that <span class="math notranslate nohighlight">\(de \equiv 1 \pmod{\phi(n)}\)</span>.</p>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Write down the state of a general qubit.</p>
+<p><em>Solution to follow.</em></p>
+</section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<p>Explain quantum measurement by measuring the following qubit</p>
+<div class="math notranslate nohighlight">
+\[
+\tfrac{1}{\sqrt{2}}\vert 0\rangle  + \tfrac{1}{\sqrt{2}}\vert 1\rangle
+\]</div>
+<p>in the <span class="math notranslate nohighlight">\(\{\vert 0\rangle ,\, \vert 1\rangle \}\)</span> basis.</p>
+<p><em>Solution to follow.</em></p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="09-rsa.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">9. RSA Done Efficiently</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="11-bb84.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">11. Quantum Key Distribution: BB84</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postulate-1">Postulate 1</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postulate-3">Postulate 3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-rsa-and-quantum-measurement">Seminar: RSA and Quantum Measurement</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

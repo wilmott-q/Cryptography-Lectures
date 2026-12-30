@@ -1,0 +1,14 @@
+format: jb-book
+root: intro
+chapters:
+  - file: topics/01-introduction
+  - file: topics/02-classical-ciphers
+  - file: topics/03-hill-cipher
+  - file: topics/04-vigenere-cipher
+  - file: topics/05-playfair-cipher
+  - file: topics/06-breaking-substitution
+  - file: topics/07-one-time-pad
+  - file: topics/08-public-key
+  - file: topics/09-rsa
+  - file: topics/10-quantum-measurement
+  - file: topics/11-bb84

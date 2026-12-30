@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9. RSA Done Efficiently &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/09-rsa';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Quantum Cryptography: A First Introduction" href="10-quantum-measurement.html" />
+    <link rel="prev" title="8. Public Key Cryptography" href="08-public-key.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/09-rsa.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>9. RSA Done Efficiently</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modular-exponentiation">Modular Exponentiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulers-theorem-and-fermats-little-theorem">Euler’s Theorem and Fermat’s Little Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-rsa-works">Why RSA Works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-rsa-secure">Why is RSA Secure?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-rsa-and-number-theory">Seminar: RSA and Number Theory</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="rsa-done-efficiently">
+<h1>9. RSA Done Efficiently<a class="headerlink" href="#rsa-done-efficiently" title="Link to this heading">#</a></h1>
+<p><a href="../slides/09-rsa.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>The final aspect to understanding all the main components to RSA is to understand how encryption and decryption can be done efficiently.</p>
+<p>Recall that we are seeking to perform</p>
+<div class="math notranslate nohighlight">
+\[
+x^e \pmod{n} \qquad \left(\text{also similarly } y^d \pmod{n}\right)
+\]</div>
+<section id="modular-exponentiation">
+<h2>Modular Exponentiation<a class="headerlink" href="#modular-exponentiation" title="Link to this heading">#</a></h2>
+<p>This technique is used to calculate <span class="math notranslate nohighlight">\(x^e \pmod{n}\)</span> without letting the numbers get too big.</p>
+<p>Calculate:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x^2    &amp;\equiv y_1 \pmod{n} \\
+    x^4    &amp;\equiv (y_1)^2 \equiv y_2 \pmod{n} \\
+    x^8    &amp;\equiv (y_2)^2 \equiv y_3 \pmod{n} \\
+           &amp;\text{and so forth,}
+\end{aligned}
+\end{split}\]</div>
+<p>until we have the powers required to make <span class="math notranslate nohighlight">\(x^e\)</span>.</p>
+<p><strong>Example.</strong> Determine <span class="math notranslate nohighlight">\(3^{26} \pmod{7}\)</span>.</p>
+<p>Compute the following:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x^2  &amp;: 3^2  \pmod{7} \equiv 2 \pmod{7} \\
+    x^4  &amp;: 2^2  \pmod{7} \equiv 4 \pmod{7} \\
+    x^8  &amp;: 4^2  \pmod{7} \equiv 2 \pmod{7} \\
+    x^{16} &amp;: 2^2 \pmod{7} \equiv 4 \pmod{7}.
+\end{aligned}
+\end{split}\]</div>
+<p>Since <span class="math notranslate nohighlight">\(26 = 16 + 8 + 2\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[
+3^{26} = 3^2 \cdot 3^8 \cdot 3^{16} \equiv 2 \cdot 2 \cdot 4 \pmod{7} \equiv 2 \pmod{7}.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\therefore \quad 3^{26} \pmod{7} \equiv 2 \pmod{7}.
+\]</div>
+<p><strong>NB</strong> Another technique called ‘Square and Multiply’ exists for deciding <span class="math notranslate nohighlight">\(x^e \pmod{n}\)</span>.</p>
+<p>Next, we consider why RSA works. We will need some elementary number theory.</p>
+</section>
+<section id="eulers-theorem-and-fermats-little-theorem">
+<h2>Euler’s Theorem and Fermat’s Little Theorem<a class="headerlink" href="#eulers-theorem-and-fermats-little-theorem" title="Link to this heading">#</a></h2>
+<p>Last day, we introduced Euler’s <span class="math notranslate nohighlight">\(\phi\)</span>-function. Recall <span class="math notranslate nohighlight">\(\phi(n)\)</span> is the number of integers <span class="math notranslate nohighlight">\(1 \leq a \leq n\)</span> such that <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>.</p>
+<p>We have the following:</p>
+<p><strong>Euler’s Theorem.</strong> If <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[
+a^{\phi(n)} \equiv 1 \pmod{n}.
+\]</div>
+<p><strong>Fermat’s Little Theorem.</strong> Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and let <span class="math notranslate nohighlight">\(a\)</span> be coprime to <span class="math notranslate nohighlight">\(p\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+a^{p-1} \equiv 1 \pmod{p}.
+\]</div>
+<p><strong>Proof.</strong> Consider the set <span class="math notranslate nohighlight">\(\{a,\, 2a,\, \ldots,\, (p-1)a\}\)</span>. No element of this set is zero, and all are distinct (left as an exercise). As such,</p>
+<div class="math notranslate nohighlight">
+\[
+\{a,\, 2a,\, \ldots,\, (p-1)a \pmod{p}\} \equiv \{1,\, 2,\, \ldots,\, p-1\}.
+\]</div>
+<p>Now consider:</p>
+<div class="math notranslate nohighlight">
+\[
+a \cdot 2a \cdots (p-1)a \equiv 1 \cdot 2 \cdots (p-1) \pmod{p}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad (p-1)!\; a^{p-1} \equiv (p-1)! \pmod{p}.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(p\)</span> is prime, there exists a number <span class="math notranslate nohighlight">\(b\)</span> such that <span class="math notranslate nohighlight">\(b \cdot (p-1)! \equiv 1 \pmod{p}\)</span>. Hence</p>
+<div class="math notranslate nohighlight">
+\[
+b \cdot (p-1)!\; a^{p-1} \equiv b \cdot (p-1)! \pmod{p}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad a^{p-1} \equiv 1 \pmod{p}. \qquad \square
+\]</div>
+</section>
+<section id="why-rsa-works">
+<h2>Why RSA Works<a class="headerlink" href="#why-rsa-works" title="Link to this heading">#</a></h2>
+<p>Now, we must verify that RSA is a valid encryption algorithm. That is, we want to show:</p>
+<div class="math notranslate nohighlight">
+\[
+D_{n,d}\!\left(E_{n,e}(x)\right) = D_{n,d}(x^e \bmod n) = x^{ed} \pmod{n} = x \pmod{n}.
+\]</div>
+<p><strong>RSA decryption:</strong> <span class="math notranslate nohighlight">\(x \equiv c^d \pmod{n}\)</span>, where <span class="math notranslate nohighlight">\(x\)</span> is the plaintext and <span class="math notranslate nohighlight">\(c\)</span> is the ciphertext.</p>
+<p><strong>Proof.</strong> Since <span class="math notranslate nohighlight">\(de \equiv 1 \pmod{\phi(n)}\)</span>, we can find an integer <span class="math notranslate nohighlight">\(k\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+de = 1 + k\,\phi(n) \quad \text{for some } k.
+\]</div>
+<p>Now, we have the following:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x^{ed} &amp;\equiv x^{k\phi(n)+1} \pmod{n} \\
+           &amp;\equiv x^{k\phi(n)} \cdot x \pmod{n} \\
+           &amp;\equiv \left(x^{\phi(n)}\right)^k \cdot x \pmod{n} \\
+           &amp;\equiv 1^k \cdot x \pmod{n} \\
+           &amp;\equiv x \pmod{n}
+\end{aligned}
+\end{split}\]</div>
+<p>which proves the encryption scheme is valid provided <span class="math notranslate nohighlight">\(\gcd(x, n) = 1\)</span>.</p>
+<p><strong>NB</strong> Since you are picking primes, the probability that <span class="math notranslate nohighlight">\(\gcd(x,n) = 1\)</span> is quite high. For 20-digit primes, the probability is roughly <span class="math notranslate nohighlight">\(1 - 10^{-20}\)</span> that <span class="math notranslate nohighlight">\(\gcd(x,n) = 1\)</span>.</p>
+</section>
+<section id="why-is-rsa-secure">
+<h2>Why is RSA Secure?<a class="headerlink" href="#why-is-rsa-secure" title="Link to this heading">#</a></h2>
+<p>Factoring <span class="math notranslate nohighlight">\(n\)</span> is very difficult, and finding <span class="math notranslate nohighlight">\(\phi(n)\)</span> or <span class="math notranslate nohighlight">\(d\)</span> is just as hard. If we know <span class="math notranslate nohighlight">\(\phi(n)\)</span> or <span class="math notranslate nohighlight">\(d\)</span>, then we can factor <span class="math notranslate nohighlight">\(n\)</span>. Why? Suppose we know that <span class="math notranslate nohighlight">\(n = pq\)</span> and <span class="math notranslate nohighlight">\(\phi(n)\)</span>. Then:</p>
+<div class="math notranslate nohighlight">
+\[
+n - \phi(n) + 1 = pq - (p-1)(q-1) + 1 = p + q.
+\]</div>
+<p>The roots of <span class="math notranslate nohighlight">\(x^2 - (n - \phi(n) + 1)x + n\)</span>, that is,</p>
+<div class="math notranslate nohighlight">
+\[
+x^2 - (n - \phi(n) + 1)x + n = x^2 - (p+q)x + pq = (x-p)(x-q),
+\]</div>
+<p>are <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span>, and are given by the quadratic formula:</p>
+<div class="math notranslate nohighlight">
+\[
+p,\, q = \frac{(p+q) \pm \sqrt{(p+q)^2 - 4pq}}{2}.
+\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>Fast powers, a small RSA key, and factoring <span class="math notranslate nohighlight">\(n\)</span> from <span class="math notranslate nohighlight">\(\phi(n)\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isqrt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>              <span class="c1"># repeated squaring</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">e</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span> <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span><span class="p">,</span> <span class="n">e</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3^26 mod 7 ="</span><span class="p">,</span> <span class="n">power</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+<span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">113</span><span class="p">,</span> <span class="mi">7467</span>         <span class="c1"># a toy RSA key</span>
+<span class="n">n</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">power</span><span class="p">(</span><span class="mi">1415</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">, d = </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">, ciphertext = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">, decrypted = </span><span class="si">{</span><span class="n">power</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="n">phi</span> <span class="o">+</span> <span class="mi">1</span>                  <span class="c1"># anyone who knows phi can factor n</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">s</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"p, q ="</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">root</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">root</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3^26 mod 7 = 2
+n = 11413, d = 3, ciphertext = 5859, decrypted = 1415
+p, q = 113 101
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-rsa-and-number-theory">
+<h2>Seminar: RSA and Number Theory<a class="headerlink" href="#seminar-rsa-and-number-theory" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<p>In an RSA scheme, <span class="math notranslate nohighlight">\(p = 31\)</span> and <span class="math notranslate nohighlight">\(q = 23\)</span>, and <span class="math notranslate nohighlight">\(e = 139\)</span>. What is <span class="math notranslate nohighlight">\(d\)</span>?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(n = pq = 713\)</span>, <span class="math notranslate nohighlight">\(\phi(713) = \phi(31)\phi(23) = 660\)</span>.</p>
+<p>Overall, we are solving <span class="math notranslate nohighlight">\(ax + by = \gcd(a,b)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+139x + 660y = \gcd(139, 660).
+\]</div>
+<p>By EA we can determine <span class="math notranslate nohighlight">\(\gcd(139, 660)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+660 &amp;= 4 \cdot 139 + 104 \\
+139 &amp;= 1 \cdot 104 + 35 \\
+104 &amp;= 2 \cdot 35 + 34 \\
+35 &amp;= 1 \cdot 34 + 1 \\
+34 &amp;= 34 \cdot 1 + 0
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore \gcd(139, 660) = 1\)</span>.</p>
+<p>So <span class="math notranslate nohighlight">\(139x + 660y = 1\)</span>, i.e. <span class="math notranslate nohighlight">\(139x \equiv 1 \pmod{660}\)</span>. By EEA, we can determine <span class="math notranslate nohighlight">\(x\)</span> (which equals <span class="math notranslate nohighlight">\(d\)</span>).</p>
+<p>EEA table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 660 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 139 &amp; 1 &amp; 0 \\
+2 &amp; 4 &amp; 104 &amp; -4 &amp; 1 \\
+3 &amp; 1 &amp; 35 &amp; 5 &amp; -1 \\
+4 &amp; 2 &amp; 34 &amp; -14 &amp; 3 \\
+5 &amp; 1 &amp; 1 &amp; 19 &amp; -4 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore 139 \cdot 19 + 660 \cdot (-4) = 1\)</span>, so <span class="math notranslate nohighlight">\(139 \cdot 19 \equiv 1 \pmod{660}\)</span>, hence <span class="math notranslate nohighlight">\(d \equiv 19 \pmod{660}\)</span>.</p>
+</details></section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<p>Determine the remainder when <span class="math notranslate nohighlight">\(16^{7623}\)</span> is divided by <span class="math notranslate nohighlight">\(509\)</span>. Note <span class="math notranslate nohighlight">\(509\)</span> is prime.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(16^{508} \equiv 1 \pmod{509}\)</span> by Fermat’s Little Theorem.</p>
+<p>Since <span class="math notranslate nohighlight">\(7623 = 15 \cdot 508 + 3\)</span>, we have:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+16^{7623} &amp;= 16^{15 \cdot 508 + 3} \\
+&amp;= (16^{508})^{15} \cdot 16^3 \\
+&amp;\equiv 1^{15} \cdot 16^3 \pmod{509} \\
+&amp;\equiv 4096 \pmod{509} \\
+&amp;\equiv 24 \pmod{509}.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>Determine</p>
+<div class="math notranslate nohighlight">
+\[
+987^{249602} \pmod{27625}.
+\]</div>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+27625 &amp;= 25 \cdot 1105 \\
+&amp;= 25 \cdot 5 \cdot 221 \\
+&amp;= 5^3 \cdot 13 \cdot 17.
+\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi(5^3 \cdot 13 \cdot 17) = (5^3 - 5^2) \cdot 12 \cdot (17 - 1) = 100 \cdot 12 \cdot 16 = 19200.
+\]</div>
+<p>Thus, via Euler’s Theorem, since <span class="math notranslate nohighlight">\(\gcd(987, 27625) = 1\)</span>, we have:</p>
+<div class="math notranslate nohighlight">
+\[
+987^{19200} \equiv 1 \pmod{27625}.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(249602 = 13 \cdot 19200 + 2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+987^{249602} &amp;= 987^{13 \cdot 19200 + 2} \\
+&amp;= (987^{19200})^{13} \cdot 987^2 \\
+&amp;= 1^{13} \cdot 974169 \\
+&amp;\equiv 7294 \pmod{27625}.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>In RSA, <span class="math notranslate nohighlight">\(n = 437\)</span>, <span class="math notranslate nohighlight">\(e = 161\)</span>. What is <span class="math notranslate nohighlight">\(d\)</span>?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(n = 437 = 19 \times 23\)</span>, <span class="math notranslate nohighlight">\(\phi(n) = 18 \cdot 22 = 396\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(\therefore 161x + 396y = \gcd(161, 396)\)</span>.</p>
+<p><span class="math notranslate nohighlight">\(\gcd(161, 396)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+396 &amp;= 2 \cdot 161 + 74 \\
+161 &amp;= 2 \cdot 74 + 13 \\
+74 &amp;= 5 \cdot 13 + 9 \\
+13 &amp;= 1 \cdot 9 + 4 \\
+9 &amp;= 2 \cdot 4 + 1 \\
+4 &amp;= 4 \cdot 1 + 0.
+\end{aligned}
+\end{split}\]</div>
+<p>EEA table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 396 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 161 &amp; 1 &amp; 0 \\
+2 &amp; 2 &amp; 74 &amp; -2 &amp; 1 \\
+3 &amp; 2 &amp; 13 &amp; 5 &amp; -2 \\
+4 &amp; 5 &amp; 9 &amp; -27 &amp; 11 \\
+5 &amp; 1 &amp; 4 &amp; 32 &amp; -13 \\
+6 &amp; 2 &amp; 1 &amp; -91 &amp; 37 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore 161 \cdot (-91) + 396 \cdot 37 = 1\)</span>, so <span class="math notranslate nohighlight">\(161 \cdot (-91) \equiv 1 \pmod{396}\)</span>, hence:</p>
+<div class="math notranslate nohighlight">
+\[
+161^{-1} \equiv -91 \equiv 305 \pmod{396}.
+\]</div>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Using Euler’s Theorem, determine</p>
+<div class="math notranslate nohighlight">
+\[
+25^{15364} \pmod{2431}.
+\]</div>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(2431 = 11 \cdot 13 \cdot 17\)</span>, <span class="math notranslate nohighlight">\(\phi(2431) = 10 \cdot 12 \cdot 16 = 1920\)</span>.</p>
+<p>Via Euler’s Theorem, since <span class="math notranslate nohighlight">\(\gcd(25, 2431) = 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+25^{1920} \equiv 1 \pmod{2431}.
+\]</div>
+<p>Noting that <span class="math notranslate nohighlight">\(15364 \equiv 4 \pmod{1920}\)</span>, i.e. <span class="math notranslate nohighlight">\(15364 = 8 \cdot 1920 + 4\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+25^{15364} &amp;= (25^{1920})^8 \cdot 25^4 \\
+&amp;\equiv 1^8 \cdot 25^4 \pmod{2431} \\
+&amp;= 390625 \\
+&amp;\equiv 1665 \pmod{2431}.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<p>Using Fermat’s Theorem, determine <span class="math notranslate nohighlight">\(11^{2187} \pmod{313}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>By Fermat, <span class="math notranslate nohighlight">\(11^{312} \equiv 1 \pmod{313}\)</span>.</p>
+<p>Also, <span class="math notranslate nohighlight">\(2187 = 7 \cdot 312 + 3\)</span>, and therefore:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+11^{2187} &amp;= 11^{7 \cdot 312 + 3} = (11^{312})^7 \cdot 11^3 \\
+&amp;\equiv 1^7 \cdot 1331 \pmod{313} \\
+&amp;\equiv 79 \pmod{313}.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="08-public-key.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">8. Public Key Cryptography</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10-quantum-measurement.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">10. Quantum Cryptography: A First Introduction</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modular-exponentiation">Modular Exponentiation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulers-theorem-and-fermats-little-theorem">Euler’s Theorem and Fermat’s Little Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-rsa-works">Why RSA Works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-rsa-secure">Why is RSA Secure?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-rsa-and-number-theory">Seminar: RSA and Number Theory</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

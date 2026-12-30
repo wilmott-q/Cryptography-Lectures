@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11. Quantum Key Distribution: BB84 &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/11-bb84';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="10. Quantum Cryptography: A First Introduction" href="10-quantum-measurement.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/11-bb84.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>11. Quantum Key Distribution: BB84</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bb84-protocol">The BB84 Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-quantum-cryptography">Seminar: Quantum Cryptography</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-1-and-2">Questions 1 and 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-quantum-key-distribution">Seminar: Quantum Key Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a">Part (a)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b">Part (b)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c">Part (c)</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="quantum-key-distribution-bb84">
+<h1>11. Quantum Key Distribution: BB84<a class="headerlink" href="#quantum-key-distribution-bb84" title="Link to this heading">#</a></h1>
+<p><a href="../slides/11-bb84.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>Our communicating party, Alice and Bob, have an unbreakable code if they share identical random bits called a one-time secret key. While discussing the one-time pad in a classical setting, we pointed out the difficulties associated with exchanging these one-time secret keys.</p>
+<p>In 1984, Gilles Brassard and Charles Bennett figured out a way to use quantum mechanics to distribute one-time secret keys without needing Alice and Bob to meet physically. Their algorithm has become known as the <strong>BB84 quantum key distribution algorithm</strong>.</p>
+<p>BB84 along with the one-time pad protocol is known as quantum cryptography. Recall:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccc}
+\text{Original Message}  &amp; &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; \cdots \\
+\text{Secret Key}        &amp; \oplus &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; \cdots \\
+\hline
+\text{Encrypted Text}    &amp; &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; \cdots \\
+\end{array}
+\end{split}\]</div>
+<p>Public channel communication follows and the encrypted text is transmitted, becoming the received message. We have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccc}
+\text{Received Message}  &amp; &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; \cdots \\
+\text{Secret Key}        &amp;  \oplus &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; \cdots \\
+\hline
+\text{Decrypted Message} &amp; &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; \cdots \\
+\end{array}
+\end{split}\]</div>
+<p>BB84 is a method to create a secure one-time key without the need of having the communicating party, Alice and Bob, to meet beforehand.</p>
+<p>The central idea is that Alice employs two different orthogonal bases:</p>
+<p><strong>Rectilinear</strong> <span class="math notranslate nohighlight">\((R)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left\{
+\begin{aligned}
+    \vert 0\rangle _R &amp;= \begin{pmatrix}1\\0\end{pmatrix} = 0^\circ = \longrightarrow \text{ polarisation} \\
+    \vert 1\rangle _R &amp;= \begin{pmatrix}0\\1\end{pmatrix} = 90^\circ = \uparrow \text{ polarisation}
+\end{aligned}
+\right.
+\end{split}\]</div>
+<p><strong>Diagonal</strong> <span class="math notranslate nohighlight">\((D)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left\{
+\begin{aligned}
+    \vert 0\rangle _D &amp;= \tfrac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix} = 45^\circ = \nearrow \text{ polarisation} \\
+    \vert 1\rangle _D &amp;= \tfrac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix} = 135^\circ = \nwarrow \text{ polarisation}
+\end{aligned}
+\right.
+\end{split}\]</div>
+<p>To create the shared secret, Alice first creates a string of bit values <span class="math notranslate nohighlight">\(\{0 \text{ or } 1\}\)</span>, and for each bit value, she prepares it using either the Rectilinear or Diagonal basis. Consequently, each bit value is prepared in one of four possible polarisations (of light). Alice then communicates these polarisations (for example, by sending them down a fibre optic cable) to Bob.</p>
+<p>Bob now must measure each of the incoming qubit polarisations by randomly measuring using either the Rectilinear or Diagonal basis.</p>
+<p>Bennett and Brassard realised the following:</p>
+<ol class="arabic simple">
+<li><p>If Alice prepares her polarisations and Bob measures these polarisations using the same basis as Alice prepared each in, then their bit values will always be the same.</p></li>
+<li><p>If Alice prepares her polarisations in one basis and Bob measures these polarisations in a different/other basis, then there is a 50/50 chance their bit values will differ.</p></li>
+</ol>
+<section id="the-bb84-protocol">
+<h2>The BB84 Protocol<a class="headerlink" href="#the-bb84-protocol" title="Link to this heading">#</a></h2>
+<p><strong>Step 1:</strong> Alice prepares a random <span class="math notranslate nohighlight">\(n\)</span>-bit string (e.g. by flipping a coin <span class="math notranslate nohighlight">\(n\)</span> times).</p>
+<p><strong>Step 2:</strong> For each of these <span class="math notranslate nohighlight">\(n\)</span> bits, Alice randomly decides (another coin toss) between the Rectilinear and Diagonal bases. Alice then creates her <span class="math notranslate nohighlight">\(n\)</span> polarisations.</p>
+<p><em>Example:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccccccc}
+\text{Bit number}          &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+\hline
+\text{Alice's bits}        &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Basis used}          &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Prepared Polarisation} &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\end{array}
+\end{split}\]</div>
+<p><strong>Step 3:</strong> Alice sends the polarisations to Bob. For each incoming polarisation, Bob decides on a measurement basis.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccccccc}
+\text{Bit number}            &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+\hline
+\text{Alice's bits}          &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Basis used}            &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Prepared Polarisation} &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\text{Bob's Measurements}    &amp; D &amp; R &amp; R &amp; D &amp; R &amp; R &amp; D \\
+\text{Bob's Result}          &amp; \nearrow &amp; \rightarrow &amp; \uparrow &amp; \nearrow &amp; \uparrow &amp; \rightarrow &amp; \nearrow \\
+\text{Bob's Bits}            &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+\end{array}
+\end{split}\]</div>
+<p>For about half of the time, Bob’s measurement basis will be the same as Alice’s preparation basis. In this case, their qubit polarisations and bit values will be identical.</p>
+<p>For the other half of the time, their bases will differ.</p>
+<p>Overall, on average, three quarters of Bob’s bits equal Alice’s: the half with matching bases always agree, and half of the rest agree by chance.</p>
+<p><strong>Step 4:</strong> Bob and Alice publicly compare which of the bases they used for each polarisation. Where they differ, they ignore that bit value. On average, they should discard half of their bits.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccccccc}
+\text{Bit number}            &amp; 1 &amp; 2 &amp; \boxed{3} &amp; \boxed{4} &amp; 5 &amp; \boxed{6} &amp; 7 \\
+\hline
+\text{Alice's bits}          &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Preparation Basis}     &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Polarisation}          &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\text{Bob's Measurement}     &amp; D &amp; R &amp; R &amp; D &amp; R &amp; R &amp; D \\
+\text{Bob's Result}          &amp; \nearrow &amp; \rightarrow &amp; \uparrow &amp; \nearrow &amp; \uparrow &amp; \rightarrow &amp; \nearrow \\
+\text{Bob's Bits}            &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+\hline
+\text{Agreed Key}            &amp;   &amp;   &amp; 1 &amp; 0 &amp;   &amp; 0 &amp; \cdots \\
+\end{array}
+\end{split}\]</div>
+<p>(Boxed columns indicate matching bases — these form the agreed key.)</p>
+<p><strong>Step 5:</strong> As a means to verify that they do indeed share the same secret key, Alice and Bob typically reveal half of their agreed key. For example, they may wish to reveal the 1st half or every second key bit. This verification step will reduce the key length by half. Overall, this leaves <span class="math notranslate nohighlight">\(\tfrac{1}{4}\)</span> of the original bits.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccc}
+\text{Bit number} &amp; \boxed{3} &amp; 4 &amp; 6 \\
+\hline
+\text{Agreed key} &amp; 1 &amp; 0 &amp; 0 \\
+\text{Check}      &amp; 1 &amp;   &amp;   \\
+\end{array}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\textbf{Final Key:} \qquad  \qquad  \ \  \ \   0 \quad 0 \quad \cdots
+\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>BB84 with 100,000 qubits. Without Eve, the kept bits always agree. If Eve measures every qubit, about a quarter of the kept bits are wrong, which is how Alice and Bob find her.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">84</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">new</span><span class="p">):</span>   <span class="c1"># same basis: the same bit. Other basis: a coin toss</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">basis</span> <span class="o">==</span> <span class="n">new</span><span class="p">,</span> <span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bits</span><span class="p">)))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bb84</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">eve</span><span class="p">):</span>
+    <span class="n">alice</span><span class="p">,</span> <span class="n">a_basis</span><span class="p">,</span> <span class="n">b_basis</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="n">sent</span><span class="p">,</span> <span class="n">basis</span> <span class="o">=</span> <span class="n">alice</span><span class="p">,</span> <span class="n">a_basis</span>
+    <span class="k">if</span> <span class="n">eve</span><span class="p">:</span>                      <span class="c1"># Eve measures each qubit and sends on what she saw</span>
+        <span class="n">basis</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">sent</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">alice</span><span class="p">,</span> <span class="n">a_basis</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span>
+    <span class="n">bob</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">sent</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">b_basis</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">a_basis</span> <span class="o">==</span> <span class="n">b_basis</span>
+    <span class="k">return</span> <span class="n">keep</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="p">(</span><span class="n">alice</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span> <span class="o">!=</span> <span class="n">bob</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">eve</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+    <span class="n">kept</span><span class="p">,</span> <span class="n">errors</span> <span class="o">=</span> <span class="n">bb84</span><span class="p">(</span><span class="mi">100_000</span><span class="p">,</span> <span class="n">eve</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Eve listening: </span><span class="si">{</span><span class="n">eve</span><span class="si">!s:</span><span class="s2">5</span><span class="si">}</span><span class="s2">   kept </span><span class="si">{</span><span class="n">kept</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">   errors in the kept bits </span><span class="si">{</span><span class="n">errors</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Eve listening: False   kept 50.1%   errors in the kept bits 0.0%
+Eve listening: True    kept 50.1%   errors in the kept bits 25.0%
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-quantum-cryptography">
+<h2>Seminar: Quantum Cryptography<a class="headerlink" href="#seminar-quantum-cryptography" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="questions-1-and-2">
+<h3>Questions 1 and 2<a class="headerlink" href="#questions-1-and-2" title="Link to this heading">#</a></h3>
+<p><strong>1.</strong> Write down an arbitrary quantum state using both the Dirac <span class="math notranslate nohighlight">\(\vert \cdot\rangle\)</span> and vector formats.</p>
+<p><strong>2.</strong> Explain all conditions placed on the quantum state. What do they imply?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\vert \psi\rangle = \alpha\vert 0\rangle + \beta\vert 1\rangle\)</span>, <span class="math notranslate nohighlight">\(\alpha, \beta \in \mathbb{C}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(= \alpha\binom{1}{0} + \beta\binom{0}{1}\)</span>, s.t. <span class="math notranslate nohighlight">\(|\alpha|^2 + |\beta|^2 = 1\)</span></p></li>
+</ol>
+<p><span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> is a unit vector <span class="math notranslate nohighlight">\(\to \binom{\alpha}{\beta}\)</span>.</p>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>For the following states:</p>
+<p><strong>(i)</strong> <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 0\rangle\)</span></p>
+<p><strong>(ii)</strong> <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 1\rangle\)</span></p>
+<p>Measure both with respect to the computational basis <span class="math notranslate nohighlight">\(\{\vert 0\rangle , \vert 1\rangle \}\)</span>. For each state, determine the probability of a particular measurement occurring.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><strong>(i)</strong></p>
+<p>By definition, a measurement of <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> gives the outcomes</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_m\vert \psi\rangle }{\sqrt{\langle \psi\vert P_m^\dagger P_m\vert \psi\rangle }} \quad \text{with probability } \langle \psi\vert P_m^\dagger P_m\vert \psi\rangle , \quad \text{for } m = 0 \text{ and } 1.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 0\rangle\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P_0 = \begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix} = \vert 0\rangle \langle 0\vert , \qquad P_1 = \begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix} = \vert 1\rangle \langle 1\vert ,
+\end{split}\]</div>
+<p>a measurement of <span class="math notranslate nohighlight">\(\vert \psi\rangle\)</span> with respect to <span class="math notranslate nohighlight">\(\{P_0, P_1\}\)</span> is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{P_0\vert 0\rangle }{\sqrt{\langle 0\vert P_0^\dagger P_0\vert 0\rangle }}
+= \frac{\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}{\sqrt{\begin{pmatrix}1 &amp; 0\end{pmatrix}\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}}
+= \frac{\begin{pmatrix}1 \\ 0\end{pmatrix}}{\sqrt{1}} = \vert 0\rangle ,
+\end{split}\]</div>
+<p>which happens with probability</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\langle 0\vert \begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\vert 0\rangle  = 1 \quad (\approx 100\%).
+\end{split}\]</div>
+<p>Similarly, the outcome</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{P_1\vert 0\rangle }{\sqrt{\langle 0\vert P_1^\dagger P_1\vert 0\rangle }}
+= \frac{\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}{\sqrt{\begin{pmatrix}1 &amp; 0\end{pmatrix}\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}}
+= \frac{\begin{pmatrix}0 \\ 0\end{pmatrix}}{\sqrt{0}} \;\; \text{(undefined)},
+\end{split}\]</div>
+<p>with probability <span class="math notranslate nohighlight">\(0\)</span> (i.e. <span class="math notranslate nohighlight">\(0\%\)</span>).</p>
+<p><strong>(ii)</strong></p>
+<p>For <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 1\rangle\)</span>, something similar happens. That is, a measurement of <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span> w.r.t. computational basis <span class="math notranslate nohighlight">\(\{\vert 0\rangle , \vert 1\rangle \}\)</span> gives:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{P_0\vert 1\rangle }{\sqrt{\langle 1\vert P_0^\dagger P_0\vert 1\rangle }}
+= \frac{\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}0 \\ 1\end{pmatrix}}{\sqrt{\begin{pmatrix}0 &amp; 1\end{pmatrix}\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}1 &amp; 0 \\ 0 &amp; 0\end{pmatrix}\begin{pmatrix}0 \\ 1\end{pmatrix}}}
+= \frac{\begin{pmatrix}0 \\ 0\end{pmatrix}}{\sqrt{0}} \;\; \text{(undefined), with prob } 0\%.
+\end{split}\]</div>
+<p>or:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{P_1\vert 1\rangle }{\sqrt{\langle 1\vert P_1^\dagger P_1\vert 1\rangle }}
+= \frac{\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}0 \\ 1\end{pmatrix}}{\sqrt{\begin{pmatrix}0 &amp; 1\end{pmatrix}\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}0 &amp; 0 \\ 0 &amp; 1\end{pmatrix}\begin{pmatrix}0 \\ 1\end{pmatrix}}}
+= \frac{\begin{pmatrix}0 \\ 1\end{pmatrix}}{\sqrt{1}} = \vert 1\rangle  \quad \text{with prob } 100\%.
+\end{split}\]</div>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>For the states given in Question 3, measure both with respect to the Diagonal basis. Recall the Diagonal basis is given as</p>
+<div class="math notranslate nohighlight">
+\[
+\left\{ \vert +\rangle  = \tfrac{1}{\sqrt{2}}\left(\vert 0\rangle  + \vert 1\rangle \right), \quad \vert -\rangle  = \tfrac{1}{\sqrt{2}}\left(\vert 0\rangle  - \vert 1\rangle \right) \right\}.
+\]</div>
+<p>For each state, determine the probability of a particular measurement occurring.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>The qubit is prepared as:</p>
+<p><strong>(i)</strong> <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 0\rangle\)</span> …that is w.r.t. the Rectilinear basis.</p>
+<p>Bob is looking to measure <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 0\rangle\)</span> using the <span class="math notranslate nohighlight">\(\{\vert +\rangle , \vert -\rangle \}\)</span> basis.</p>
+<p>First, determine the measurement matrices <span class="math notranslate nohighlight">\(P_+\)</span> and <span class="math notranslate nohighlight">\(P_-\)</span> as:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P_+ = \vert +\rangle \langle +\vert  = \frac{1}{\sqrt{2}}\binom{1}{1} \cdot \frac{1}{\sqrt{2}}\begin{pmatrix}1 &amp; 1\end{pmatrix} = \frac{1}{2}\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix},
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+P_- = \vert -\rangle \langle -\vert  = \frac{1}{\sqrt{2}}\binom{1}{-1} \cdot \frac{1}{\sqrt{2}}\begin{pmatrix}1 &amp; -1\end{pmatrix} = \frac{1}{2}\begin{pmatrix}1 &amp; -1 \\ -1 &amp; 1\end{pmatrix}.
+\end{split}\]</div>
+<p>By definition, <span class="math notranslate nohighlight">\(P_+\)</span> may be used, in which case we would have the following outcome:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\frac{P_+\vert 0\rangle }{\sqrt{\langle 0\vert P_+^\dagger P_+\vert 0\rangle }}
+= \frac{\frac{1}{2}\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}{\sqrt{\begin{pmatrix}1 &amp; 0\end{pmatrix}\frac{1}{4}\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}}
+= \frac{\frac{1}{2}\binom{1}{1}}{\sqrt{\begin{pmatrix}1 &amp; 0\end{pmatrix}\frac{1}{2}\begin{pmatrix}1 &amp; 1 \\ 1 &amp; 1\end{pmatrix}\begin{pmatrix}1 \\ 0\end{pmatrix}}}.
+\end{split}\]</div>
+<p><strong>(ii)</strong> A similar result follows in the case of measuring <span class="math notranslate nohighlight">\(\vert \psi\rangle = \vert 1\rangle\)</span> with respect to the basis <span class="math notranslate nohighlight">\(\{\vert +\rangle , \vert -\rangle \}\)</span>.</p>
+<p>You’ll find the following:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_+\vert 1\rangle }{\sqrt{\langle 1\vert P_+^\dagger P_+\vert 1\rangle }} = \frac{1}{\sqrt{2}}\bigl(\vert 0\rangle  + \vert 1\rangle \bigr)   = \vert +\rangle  \quad \text{(}50\% \text{ of the time)}
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_-\vert 1\rangle }{\sqrt{\langle 1\vert P_-^\dagger P_-\vert 1\rangle }} = -\frac{1}{\sqrt{2}}\bigl(\vert 0\rangle  - \vert 1\rangle \bigr) = -\vert -\rangle , \quad \text{(}50\% \text{ of the time)}
+\]</div>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Alice and Bob implement BB84. Alice prepares and Bob measures. Here is the following table of results.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Qubit</p></th>
+<th class="head text-center"><p>1</p></th>
+<th class="head text-center"><p>2</p></th>
+<th class="head text-center"><p>3</p></th>
+<th class="head text-center"><p>4</p></th>
+<th class="head text-center"><p>5</p></th>
+<th class="head text-center"><p>6</p></th>
+<th class="head text-center"><p>7</p></th>
+<th class="head text-center"><p>8</p></th>
+<th class="head text-center"><p>9</p></th>
+<th class="head text-center"><p>10</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>Alice’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Alice’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>Alice’s qubits</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\rightarrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\rightarrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nwarrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\rightarrow\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Bob’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>Bob’s qubits</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nwarrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nwarrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\uparrow\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\nearrow\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Bob’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>(i)</strong> What information does Alice communicate to Bob?</p>
+<p><strong>(ii)</strong> Which qubits will Alice and Bob keep?</p>
+<p><strong>(iii)</strong> Write down the raw key.</p>
+<p><strong>(iv)</strong> To distill the final secret key, Alice and Bob decide to check half of the remaining qubits. For example consider the 1<span class="math notranslate nohighlight">\(^{\text{st}}\)</span>, 3<span class="math notranslate nohighlight">\(^{\text{rd}}\)</span>, 5<span class="math notranslate nohighlight">\(^{\text{th}}\)</span> etc. What exact information do they share with each other?</p>
+<p><strong>(v)</strong> Write down the final secret key.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><strong>(i)</strong> They communicate the preparation and measurement bases for each qubit transmitted.</p>
+<p><strong>(ii)</strong> Qubits for which the preparation and measurement bases are the same. That is Qubits: <span class="math notranslate nohighlight">\(2, 3, 7, 8, 9\)</span>.</p>
+<p><strong>(iii)</strong> Raw key:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{lcccccc}
+\text{Qubits:} &amp; 2 &amp; 3 &amp; 7 &amp; 8 &amp; 9 \\
+\text{bits:} &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1
+\end{array}
+\end{split}\]</div>
+<p><strong>(iv)</strong> They will share bits in positions <span class="math notranslate nohighlight">\(1, 3, 5\)</span>, etc., that is qubits <span class="math notranslate nohighlight">\(2, 7, 9\)</span> which corresponds to bit values <span class="math notranslate nohighlight">\(1, 1, 1\)</span>.</p>
+<p><strong>(v)</strong> Final secret key is given in terms of the remaining bit values; <span class="math notranslate nohighlight">\(01\)</span>.</p>
+</details></section>
+</section>
+<section id="seminar-quantum-key-distribution">
+<h2>Seminar: Quantum Key Distribution<a class="headerlink" href="#seminar-quantum-key-distribution" title="Link to this heading">#</a></h2>
+<p>Alice and Bob implement the BB84 quantum key distribution protocol to establish an agreed shared key for future communication. Bob receives 30 qubit states from Alice with the communicating parties randomly applying the Diagonal (<span class="math notranslate nohighlight">\(D\)</span>) or Rectilinear (<span class="math notranslate nohighlight">\(R\)</span>) basis as part of the preparation and measurement processes for each qubit state. The outcome of the BB84 protocol is recorded below. The rows of each block identify Alice’s preparation basis and bit value, and Bob’s measurement basis and bit value for each of the 30 qubit states.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Qubit</p></th>
+<th class="head text-center"><p>1</p></th>
+<th class="head text-center"><p>2</p></th>
+<th class="head text-center"><p>3</p></th>
+<th class="head text-center"><p>4</p></th>
+<th class="head text-center"><p>5</p></th>
+<th class="head text-center"><p>6</p></th>
+<th class="head text-center"><p>7</p></th>
+<th class="head text-center"><p>8</p></th>
+<th class="head text-center"><p>9</p></th>
+<th class="head text-center"><p>10</p></th>
+<th class="head text-center"><p>11</p></th>
+<th class="head text-center"><p>12</p></th>
+<th class="head text-center"><p>13</p></th>
+<th class="head text-center"><p>14</p></th>
+<th class="head text-center"><p>15</p></th>
+<th class="head text-center"><p>16</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>Alice’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Alice’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>Bob’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Bob’s bits</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Qubit</p></th>
+<th class="head text-center"><p>17</p></th>
+<th class="head text-center"><p>18</p></th>
+<th class="head text-center"><p>19</p></th>
+<th class="head text-center"><p>20</p></th>
+<th class="head text-center"><p>21</p></th>
+<th class="head text-center"><p>22</p></th>
+<th class="head text-center"><p>23</p></th>
+<th class="head text-center"><p>24</p></th>
+<th class="head text-center"><p>25</p></th>
+<th class="head text-center"><p>26</p></th>
+<th class="head text-center"><p>27</p></th>
+<th class="head text-center"><p>28</p></th>
+<th class="head text-center"><p>29</p></th>
+<th class="head text-center"><p>30</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>Alice’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Alice’s bits</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>Bob’s basis</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>Bob’s bits</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="part-a">
+<h3>Part (a)<a class="headerlink" href="#part-a" title="Link to this heading">#</a></h3>
+<p>What opening classical message does Alice need to communicate?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Alice needs to communicate what basis she used to prepare each of the qubit polarisations.</p>
+</details></section>
+<section id="part-b">
+<h3>Part (b)<a class="headerlink" href="#part-b" title="Link to this heading">#</a></h3>
+<p><strong>(i)</strong> Using part (a), determine which qubits Alice and Bob will keep.</p>
+<p><strong>(ii)</strong> Write down the associated raw key.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><strong>(i)</strong> Alice and Bob keep those qubit polarisations for which the preparation and measurement bases are identical. This means that they keep Qubits: 4, 5, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 25, 28, 30.</p>
+<p><strong>(ii)</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{lcccccccccccccccccc}
+\text{Qubit} &amp; 4 &amp; 5 &amp; 7 &amp; 8 &amp; 9 &amp; 11 &amp; 12 &amp; 13 &amp; 14 &amp; 16 &amp; 18 &amp; 19 &amp; 21 &amp; 22 &amp; 25 &amp; 28 &amp; 30 \\
+\text{bit}   &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0
+\end{array}
+\end{split}\]</div>
+</details></section>
+<section id="part-c">
+<h3>Part (c)<a class="headerlink" href="#part-c" title="Link to this heading">#</a></h3>
+<p>To distill the secret key, Alice and Bob decide to sacrifice half of the remaining qubits, specifically, the first, third, fifth and so forth.</p>
+<p><strong>(i)</strong> What information do they need to send each other?</p>
+<p><strong>(ii)</strong> Determine the probability that there are no discrepancies between Alice’s preparations and Bob’s measurements.</p>
+<p><strong>(iii)</strong> Write down the secret key.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><strong>(i)</strong> Alice and Bob share the explicit bit values for the sacrificed qubits:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{lccccccccc}
+\text{Qubit} &amp; 4 &amp; 7 &amp; 9 &amp; 12 &amp; 14 &amp; 18 &amp; 21 &amp; 25 &amp; 30 \\
+\text{bit}   &amp; 1 &amp; 0 &amp; 0 &amp; 0  &amp; 0  &amp; 1  &amp; 0  &amp; 1  &amp; 0
+\end{array}
+\end{split}\]</div>
+<p><strong>(ii)</strong> The probability that there are no discrepancies is <span class="math notranslate nohighlight">\((.75)^9 \approx .075\)</span> if Eve has intercepted, measured and resent every qubit. With no eavesdropper and no noise there are none, so the probability is 1.</p>
+<p><strong>(iii)</strong> Secret key <span class="math notranslate nohighlight">\(:= 1\ 1\ 0\ 1\ 0\ 1\ 0\ 1\)</span>.</p>
+</details></section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="10-quantum-measurement.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">10. Quantum Cryptography: A First Introduction</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bb84-protocol">The BB84 Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-quantum-cryptography">Seminar: Quantum Cryptography</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-1-and-2">Questions 1 and 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-quantum-key-distribution">Seminar: Quantum Key Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a">Part (a)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b">Part (b)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c">Part (c)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

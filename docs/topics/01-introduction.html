@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Introduction to Cryptology &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/01-introduction';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. Classical Cryptosystems" href="02-classical-ciphers.html" />
+    <link rel="prev" title="Cryptography (MATH20512)" href="../intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/01-introduction.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1. Introduction to Cryptology</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-encryption">Types of Encryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kerckhoffs-principle">Kerckhoffs’ Principle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-of-encryption-decryption">Methods of Encryption/Decryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unconditional-versus-computational-security">Unconditional versus Computational Security</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-modular-arithmetic">Seminar: Modular Arithmetic</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-a">Question (a)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-b">Question (b)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-c">Question (c)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-d">Question (d)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-e">Question (e)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-f">Question (f)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-g">Question (g)</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-cryptology">
+<h1>1. Introduction to Cryptology<a class="headerlink" href="#introduction-to-cryptology" title="Link to this heading">#</a></h1>
+<p><a href="../slides/01-introduction.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p><img alt="Cryptology splits into cryptography and cryptanalysis" src="../_images/cryptology.png" /></p>
+<p><strong>Cryptology</strong> — “study of communication over non-secure channels”</p>
+<p>If you’re going to design a system, you need to know how to try to break it!</p>
+<ul class="simple">
+<li><p>Fascinating, but vitally important</p></li>
+<li><p>Now important to everybody</p></li>
+</ul>
+<p>Traditionally, we have Alice and Bob, along with a potential eavesdropper, Eve.</p>
+<p><img alt="Alice encrypts a message for Bob while Eve listens to the channel" src="../_images/alice-bob-eve.png" /></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(m :=\)</span> plaintext message</p></li>
+<li><p><span class="math notranslate nohighlight">\(c :=\)</span> ciphertext message</p></li>
+<li><p><span class="math notranslate nohighlight">\(k :=\)</span> encryption/decryption key</p></li>
+</ul>
+<section id="types-of-encryption">
+<h2>Types of Encryption<a class="headerlink" href="#types-of-encryption" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[
+\text{Symmetric Encryption} :=  \text{Encryption key} = \text{Decryption key}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Asymmetric Encryption} :=   \text{Encryption key} \neq \text{Decryption key}
+\]</div>
+<p>Eve might try to:</p>
+<ol class="arabic simple">
+<li><p>Read the message.</p></li>
+<li><p>Find the key to read all messages with that key.</p></li>
+<li><p>Corrupt the message so that Bob thinks Alice sent a different message.</p></li>
+<li><p>Masquerade as Alice and send messages.</p></li>
+</ol>
+<p>How might Eve achieve her aim? Types of attacks to consider:</p>
+<ul class="simple">
+<li><p><strong>Ciphertext only</strong> (requires statistical analysis)</p></li>
+<li><p><strong>Known plaintext</strong> (Eve has both plain and ciphertexts)</p></li>
+<li><p><strong>Chosen ciphertext</strong> (Eve gets access to the decryption machine)</p></li>
+<li><p><strong>Chosen plaintext</strong> (Eve gets access to the encryption machine)</p></li>
+</ul>
+<p><strong>NB</strong> Always assume Eve knows the algorithm being used.</p>
+</section>
+<section id="kerckhoffs-principle">
+<h2>Kerckhoffs’ Principle<a class="headerlink" href="#kerckhoffs-principle" title="Link to this heading">#</a></h2>
+<p><em>Dutch linguist and cryptographer, 19th century.</em></p>
+<p>“The cipher method must not be required to be a secret, and it must be able to fall into the hands of the enemy without any inconvenience.”</p>
+<div class="math notranslate nohighlight">
+\[
+\Longrightarrow \text{Security should only rely on the secrecy of the key.}
+\]</div>
+<p>Kerckhoffs is correct because:</p>
+<ol class="arabic simple">
+<li><p>Maintaining the privacy of a short key (<span class="math notranslate nohighlight">\(\approx 100\)</span> bits) is easier than maintaining a larger (<span class="math notranslate nohighlight">\(1000\)</span> times) key.</p></li>
+<li><p>It is easier to replace a key than a whole system.</p></li>
+<li><p>It is infeasible to put in place a secret pair of algorithms for every pair of communicating parties.</p></li>
+</ol>
+<p>Reasons to have an open cryptographic system:</p>
+<ol class="arabic simple">
+<li><p>Open designs undergo public scrutiny and are likely to be stronger.</p></li>
+<li><p>Security flaws can be revealed by “ethical hackers”.</p></li>
+<li><p>Public designs enable standards.</p></li>
+</ol>
+</section>
+<section id="methods-of-encryption-decryption">
+<h2>Methods of Encryption/Decryption<a class="headerlink" href="#methods-of-encryption-decryption" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Symmetric key:</strong> both encryption and decryption key are known to Alice and Bob.</p></li>
+<li><p><strong>Public key:</strong></p>
+<ul class="simple">
+<li><p>encryption key <span class="math notranslate nohighlight">\(\longrightarrow\)</span> public</p></li>
+<li><p>decryption key <span class="math notranslate nohighlight">\(\longrightarrow\)</span> private</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="unconditional-versus-computational-security">
+<h2>Unconditional versus Computational Security<a class="headerlink" href="#unconditional-versus-computational-security" title="Link to this heading">#</a></h2>
+<p><strong>Definitions:</strong></p>
+<ul class="simple">
+<li><p>A cipher is <u>unconditionally secure</u> if no matter how much resources are available, the cipher cannot be broken (except by sheer luck).</p></li>
+<li><p>A cipher is <u>computationally secure</u> if given practical resources, the cipher cannot be broken.</p></li>
+</ul>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>A longer key takes longer to find by trying them all. Each extra bit doubles the work.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># How long would it take to try every key, at a million million keys a second?</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">12</span>
+<span class="n">year</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">365</span>
+<span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">56</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">128</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bits</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">-bit key: </span><span class="si">{</span><span class="mi">2</span><span class="o">**</span><span class="n">bits</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">year</span><span class="si">:</span><span class="s2">8.2g</span><span class="si">}</span><span class="s2"> years"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  56-bit key:   0.0023 years
+  64-bit key:     0.58 years
+  80-bit key:  3.8e+04 years
+ 100-bit key:    4e+10 years
+ 128-bit key:  1.1e+19 years
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-modular-arithmetic">
+<h2>Seminar: Modular Arithmetic<a class="headerlink" href="#seminar-modular-arithmetic" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-a">
+<h3>Question (a)<a class="headerlink" href="#question-a" title="Link to this heading">#</a></h3>
+<p>Compute the following modulo <span class="math notranslate nohighlight">\(n\)</span> (<span class="math notranslate nohighlight">\(n\)</span> integer) in such a way that your answers are integers <span class="math notranslate nohighlight">\(0 \leq k &lt; n\)</span> (and without a calculator):</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(4 + 1 \pmod{5}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(11 + 1 \pmod{6}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(12 + 17 \pmod{8}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(2 \cdot 29 \pmod{13}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(5 \cdot 3 \pmod{12}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(3^3 \pmod{8}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(15 \cdot 29 \pmod{13}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(-11 \cdot 3 \pmod{13}\)</span></p></li>
+</ol>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[
+0,\ 0,\ 5,\ 6,\ 3,\ 3,\ 6,\ 6.
+\]</div>
+</details></section>
+<section id="question-b">
+<h3>Question (b)<a class="headerlink" href="#question-b" title="Link to this heading">#</a></h3>
+<p>Compute without a calculator:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\dfrac{1}{5} \pmod{13}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\dfrac{1}{5} \pmod{7}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(3 \cdot \dfrac{2}{5} \pmod{7}\)</span></p></li>
+</ol>
+<details>
+<summary><b>Show solution</b></summary>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(\dfrac{1}{5} \equiv 5^{-1} \pmod{13}\)</span>.<br />
+<span class="math notranslate nohighlight">\(5 \cdot 8 \equiv 1 \pmod{13}\)</span>, so <span class="math notranslate nohighlight">\(5^{-1} \equiv 8 \pmod{13}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\dfrac{1}{5} \equiv 5^{-1} \pmod{7}\)</span>.<br />
+<span class="math notranslate nohighlight">\(5 \cdot 3 \equiv 1 \pmod{7}\)</span>, so <span class="math notranslate nohighlight">\(5^{-1} \equiv 3 \pmod{7}\)</span>.</p></li>
+<li><div class="math notranslate nohighlight">
+\[
+    \frac{3 \cdot 2}{5} \equiv 3 \cdot 2 \cdot 5^{-1} \equiv 3 \cdot 2 \cdot 3 \equiv 18 \equiv 4 \pmod{7}.
+    \]</div>
+</li>
+</ol>
+</details></section>
+<section id="question-c">
+<h3>Question (c)<a class="headerlink" href="#question-c" title="Link to this heading">#</a></h3>
+<p>What’s wrong with this computation? Let’s suppose I want to compute <span class="math notranslate nohighlight">\(6^{10} \pmod{7}\)</span>.</p>
+<p>Here’s one way:</p>
+<div class="math notranslate nohighlight">
+\[
+6^{10} \equiv (-1)^{10} \equiv 1^{10} \pmod{7}.
+\]</div>
+<p>Here’s another way:</p>
+<div class="math notranslate nohighlight">
+\[
+6^{10} \equiv 6^3 \equiv 36 \cdot 6 \equiv 1 \cdot 6 \equiv 6 \pmod{7}.
+\]</div>
+<p>Only one method is correct. Which is wrong and why?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>In the second computation, the exponent is reduced from 10 to 3 because these are equivalent <span class="math notranslate nohighlight">\(\pmod{7}\)</span>. However, only summands and factors can be reduced, not exponents.</p>
+</details></section>
+<section id="question-d">
+<h3>Question (d)<a class="headerlink" href="#question-d" title="Link to this heading">#</a></h3>
+<p>Complete the addition and multiplication tables <span class="math notranslate nohighlight">\(\pmod{6}\)</span>.</p>
+<p><strong>Addition table mod 6:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|cccccc}
++ &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\
+\hline
+0 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+1 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+2 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+3 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+4 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+5 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+\end{array}
+\end{split}\]</div>
+<p><strong>Multiplication table mod 6:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|cccccc}
+\times &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\
+\hline
+0 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+1 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+2 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+3 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+4 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+5 &amp;   &amp;   &amp;   &amp;   &amp;   &amp;   \\
+\end{array}
+\end{split}\]</div>
+<p><em>Solution to follow.</em></p>
+</section>
+<section id="question-e">
+<h3>Question (e)<a class="headerlink" href="#question-e" title="Link to this heading">#</a></h3>
+<p>Find ways to reduce the following computations:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(10040 + 10101 \pmod{2}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(123451 + 1987891 \pmod{10}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(131235321 + 3342 \cdot 997^3 \pmod{3}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\((33335)^8 \pmod{3}\)</span></p></li>
+</ol>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Reduce along the way. We have the following:</p>
+<ol class="arabic">
+<li><p><span class="math notranslate nohighlight">\(0 + 1 \pmod{2} \equiv 1 \pmod{2}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(1 + 1 \pmod{10} \equiv 2 \pmod{10}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(0 + 0 \cdot 1^{3} \equiv 0 \pmod{3}\)</span>, since <span class="math notranslate nohighlight">\(131235321 \equiv 0\)</span> and <span class="math notranslate nohighlight">\(3342 \equiv 0 \pmod{3}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(33335 \equiv 2 \pmod{3}\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[
+    2^{8} \equiv \left(2^{2}\right)^{4} \equiv 1^{4} \equiv 1 \pmod{3}.
+    \]</div>
+</li>
+</ol>
+</details></section>
+<section id="question-f">
+<h3>Question (f)<a class="headerlink" href="#question-f" title="Link to this heading">#</a></h3>
+<p>Suppose <span class="math notranslate nohighlight">\(a_1 \equiv b_1 \pmod{m}\)</span> and <span class="math notranslate nohighlight">\(a_2 \equiv b_2 \pmod{m}\)</span>. Prove the following:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(a_1 + a_2 \equiv b_1 + b_2 \pmod{m}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_1 - a_2 \equiv b_1 - b_2 \pmod{m}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a_1 a_2 \equiv b_1 b_2 \pmod{m}\)</span></p></li>
+</ol>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Given <span class="math notranslate nohighlight">\(a_1 \equiv b_1 \pmod{m}\)</span> and <span class="math notranslate nohighlight">\(a_2 \equiv b_2 \pmod{m}\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[
+b_1 = a_1 + mk_1, \qquad b_2 = a_2 + mk_2.
+\]</div>
+<ol class="arabic">
+<li><div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+    b_1 + b_2 &amp;= (a_1 + mk_1) + (a_2 + mk_2) \\
+               &amp;= (a_1 + a_2) + m(k_1 + k_2),
+    \end{aligned}
+    \end{split}\]</div>
+<p>which implies <span class="math notranslate nohighlight">\(b_1 + b_2 \equiv (a_1 + a_2) \pmod{m}\)</span>.</p>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+    b_1 - b_2 &amp;= (a_1 + mk_1) - (a_2 + mk_2) \\
+               &amp;= (a_1 - a_2) + m(k_1 - k_2),
+    \end{aligned}
+    \end{split}\]</div>
+<p>which implies <span class="math notranslate nohighlight">\(b_1 - b_2 \equiv (a_1 - a_2) \pmod{m}\)</span>.</p>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+    b_1 b_2 &amp;= (a_1 + mk_1)(a_2 + mk_2) \\
+             &amp;= a_1 a_2 + a_1 mk_2 + mk_1 a_2 + m^2 k_1 k_2 \\
+             &amp;= a_1 a_2 + m(a_1 k_2 + a_2 k_1 + mk_1 k_2),
+    \end{aligned}
+    \end{split}\]</div>
+<p>which implies <span class="math notranslate nohighlight">\(b_1 b_2 \equiv a_1 a_2 \pmod{m}\)</span>.</p>
+</li>
+</ol>
+</details></section>
+<section id="question-g">
+<h3>Question (g)<a class="headerlink" href="#question-g" title="Link to this heading">#</a></h3>
+<p>Find all solutions to the following:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(7x \equiv 3 \pmod{15}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(6x \equiv 5 \pmod{15}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{8}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{7}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x^2 \equiv 3 \pmod{7}\)</span></p></li>
+</ol>
+<details>
+<summary><b>Show solution</b></summary>
+<ol class="arabic">
+<li><p>You could use knowledge of multiplicative inverses (Euclidean algorithm), but we also see the following manipulations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+    7x &amp;\equiv 3 \pmod{15} \\
+    \Rightarrow\quad 14x &amp;\equiv 6 \pmod{15} \quad (\times\, 2) \\
+    \Rightarrow\quad -x &amp;\equiv 6 \pmod{15} \quad (14 \equiv -1 \pmod{15}) \\
+    \Rightarrow\quad x &amp;\equiv -6 \pmod{15} \\
+    \Rightarrow\quad x &amp;\equiv 9 \pmod{15}.
+    \end{aligned}
+    \end{split}\]</div>
+</li>
+<li><div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+    6x &amp;\equiv 5 \pmod{15} \\
+    \Rightarrow\quad 6x &amp;\equiv 5 + 15n \\
+    \Rightarrow\quad 6x - 15n &amp;\equiv 5 \pmod{15} \\
+    \Rightarrow\quad 3(2x - 5n) &amp;\equiv 5 \\
+    \Rightarrow\quad 3 \mid 5.
+    \end{aligned}
+    \end{split}\]</div>
+<p>But <span class="math notranslate nohighlight">\(3 \mid 5\)</span> clearly contradicts what we know to be true. This congruence <strong>has no solutions</strong>.</p>
+</li>
+<li><p>Checking <span class="math notranslate nohighlight">\(x^2 \pmod{8}\)</span> for <span class="math notranslate nohighlight">\(x = 0,1,2,3,4,5,6,7\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{array}{c|cccccccc}
+    x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+    \hline
+    x^2 \bmod 8 &amp; 0 &amp; 1 &amp; 4 &amp; 1 &amp; 0 &amp; 1 &amp; 4 &amp; 1
+    \end{array}
+    \end{split}\]</div>
+<p>yields <span class="math notranslate nohighlight">\(x \equiv 1,\, 3,\, 5\)</span> or <span class="math notranslate nohighlight">\(7 \pmod{8}\)</span>.</p>
+</li>
+<li><p>Checking <span class="math notranslate nohighlight">\(x^2 \pmod{7}\)</span> for <span class="math notranslate nohighlight">\(x = 0,1,\ldots,6\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{array}{c|ccccccc}
+    x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\
+    \hline
+    x^2 \bmod 7 &amp; 0 &amp; 1 &amp; 4 &amp; 2 &amp; 2 &amp; 4 &amp; 1
+    \end{array}
+    \end{split}\]</div>
+<p>yields <span class="math notranslate nohighlight">\(x \equiv 3\)</span> or <span class="math notranslate nohighlight">\(4 \pmod{7}\)</span>.</p>
+</li>
+<li><p>Checking <span class="math notranslate nohighlight">\(x^2 \pmod{7}\)</span> for <span class="math notranslate nohighlight">\(x = 0,1,\ldots,6\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{array}{c|ccccccc}
+    x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\
+    \hline
+    x^2 \bmod 7 &amp; 0 &amp; 1 &amp; 4 &amp; 2 &amp; 2 &amp; 4 &amp; 1
+    \end{array}
+    \end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(x^2 \bmod 7 \not\equiv 3\)</span>, hence <strong>no solutions exist</strong>.</p>
+</li>
+</ol>
+</details></section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Cryptography (MATH20512)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-classical-ciphers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2. Classical Cryptosystems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-encryption">Types of Encryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kerckhoffs-principle">Kerckhoffs’ Principle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-of-encryption-decryption">Methods of Encryption/Decryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unconditional-versus-computational-security">Unconditional versus Computational Security</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-modular-arithmetic">Seminar: Modular Arithmetic</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-a">Question (a)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-b">Question (b)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-c">Question (c)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-d">Question (d)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-e">Question (e)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-f">Question (f)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-g">Question (g)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4. The Vigenère Cipher &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/04-vigenere-cipher';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. The Playfair and Substitution Ciphers" href="05-playfair-cipher.html" />
+    <link rel="prev" title="3. Polyalphabetic Substitution and the Hill Cipher" href="03-hill-cipher.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-public-key.html">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/04-vigenere-cipher.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4. The Vigenère Cipher</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-plaintext-sun-and-moon-key-sky">Example: plaintext <code class="docutils literal notranslate"><span class="pre">sun</span> <span class="pre">and</span> <span class="pre">moon</span></code>, key <code class="docutils literal notranslate"><span class="pre">sky</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attacking-the-vigenere-cipher">Attacking the Vigenère Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#frequency-analysis-of-vigenere">Frequency Analysis of Vigenère</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-key-length-technique-of-coincidences">Finding the Key Length: Technique of Coincidences</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-example">A short example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-longer-example">A longer example</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-key">Finding the Key</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-coincidences-work">Why Coincidences Work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-actual-key">Finding the Actual Key</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-vigenere-ciphers">Seminar: Vigenère Ciphers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-vigenere-cipher">
+<h1>4. The Vigenère Cipher<a class="headerlink" href="#the-vigenere-cipher" title="Link to this heading">#</a></h1>
+<p><a href="../slides/04-vigenere-cipher.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>Invented in the 16<span class="math notranslate nohighlight">\(^{\text{th}}\)</span> century, but widely used well into the 20<span class="math notranslate nohighlight">\(^{\text{th}}\)</span>. Kasiski and Friedman independently published methods on how to attack it (in 1863 and the early 1920s, respectively), but it is believed the same scheme (Kasiski’s) was known to British Intelligence as far back as the 1850s (…due in principle to Charles Babbage).</p>
+<p>The key is written as a vector (often corresponding to a word) whose entries are the integers <span class="math notranslate nohighlight">\(\bmod\, 26\)</span>, generally written as</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key} := k = k_1\, k_2\, k_3 \cdots k_n \quad \text{for some } n.
+\]</div>
+<p>To encrypt, take the plaintext <span class="math notranslate nohighlight">\(P = P_1 P_2 \cdots\)</span> and shift <span class="math notranslate nohighlight">\(P_1\)</span> by <span class="math notranslate nohighlight">\(k_1\)</span>, <span class="math notranslate nohighlight">\(P_2\)</span> by <span class="math notranslate nohighlight">\(k_2\)</span>, <span class="math notranslate nohighlight">\(\ldots\)</span>, <span class="math notranslate nohighlight">\(P_n\)</span> by <span class="math notranslate nohighlight">\(k_n\)</span>, <span class="math notranslate nohighlight">\(P_{n+1}\)</span> by <span class="math notranslate nohighlight">\(k_1\)</span>, <span class="math notranslate nohighlight">\(\ldots\)</span></p>
+<section id="example-plaintext-sun-and-moon-key-sky">
+<h2>Example: plaintext <code class="docutils literal notranslate"><span class="pre">sun</span> <span class="pre">and</span> <span class="pre">moon</span></code>, key <code class="docutils literal notranslate"><span class="pre">sky</span></code><a class="headerlink" href="#example-plaintext-sun-and-moon-key-sky" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccccc}
+P: &amp; 18 &amp; 20 &amp; 13 &amp; 0  &amp; 13 &amp; 3  &amp; 12 &amp; 14 &amp; 14 &amp; 13 \\
+k: &amp; 18 &amp; 10 &amp; 24 &amp; 18 &amp; 10 &amp; 24 &amp; 18 &amp; 10 &amp; 24 &amp; 18 \\
+\hline
+C: &amp; 36 &amp; 30 &amp; 37 &amp; 18 &amp; 23 &amp; 27 &amp; 30 &amp; 24 &amp; 38 &amp; 31 \\
+   &amp; 10 &amp; 4  &amp; 11 &amp; 18 &amp; 23 &amp; 1  &amp; 4  &amp; 24 &amp; 12 &amp; 5  \\
+   &amp; K  &amp; E  &amp; L  &amp; S  &amp; X  &amp; B  &amp; E  &amp; Y  &amp; M  &amp; F  \\
+\end{array}
+\end{split}\]</div>
+</section>
+<section id="attacking-the-vigenere-cipher">
+<h2>Attacking the Vigenère Cipher<a class="headerlink" href="#attacking-the-vigenere-cipher" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Ciphertext only:</strong> We can use frequency analysis, where we map against the English language.</p></li>
+<li><p><strong>Known plaintext:</strong> If enough plaintext is known, the key can be found by subtraction.</p></li>
+<li><p><strong>Chosen plaintext:</strong> If we have the encryption machine, then plaintext <code class="docutils literal notranslate"><span class="pre">aaa…</span></code> will give the key.</p></li>
+<li><p><strong>Chosen ciphertext:</strong> The ciphertext <code class="docutils literal notranslate"><span class="pre">AAA…</span></code> will give the negative of the key.</p></li>
+</ol>
+<section id="frequency-analysis-of-vigenere">
+<h3>Frequency Analysis of Vigenère<a class="headerlink" href="#frequency-analysis-of-vigenere" title="Link to this heading">#</a></h3>
+<p>If we had a simple shift cipher, then the letter ‘e’ would appear as a certain ciphertext letter, which would then have the same frequency as that ‘e’ in the plaintext. However, with the Vigenère cipher, the frequencies of the ciphertext letters are smoothed out, since the plaintext letters are encrypted as several different letters.</p>
+<p>Nevertheless, we can still use frequency analysis. We must:</p>
+<ol class="arabic simple">
+<li><p>Find the key length;</p></li>
+<li><p>Then find the key.</p></li>
+</ol>
+</section>
+<section id="finding-the-key-length-technique-of-coincidences">
+<h3>Finding the Key Length: Technique of Coincidences<a class="headerlink" href="#finding-the-key-length-technique-of-coincidences" title="Link to this heading">#</a></h3>
+<p>Here we use the technique of coincidences. To do this, we write the ciphertext twice, one above the other, but displaced by the potential key length. Each time the top letter is the same as the letter directly underneath, we have a <em>coincidence</em>. The displacement with the highest number of coincidences usually yields the key length.</p>
+<section id="a-short-example">
+<h4>A short example<a class="headerlink" href="#a-short-example" title="Link to this heading">#</a></h4>
+<p>Take the plaintext <code class="docutils literal notranslate"><span class="pre">send</span> <span class="pre">more</span> <span class="pre">send</span> <span class="pre">more</span></code> and the key <code class="docutils literal notranslate"><span class="pre">cipher</span></code>, which is the vector <span class="math notranslate nohighlight">\((2, 8, 15, 7, 4, 17)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccccccccccc}
+\text{plaintext} &amp; s &amp; e &amp; n &amp; d &amp; m &amp; o &amp; r &amp; e &amp; s &amp; e &amp; n &amp; d &amp; m &amp; o &amp; r &amp; e \\
+\text{key} &amp; 2 &amp; 8 &amp; 15 &amp; 7 &amp; 4 &amp; 17 &amp; 2 &amp; 8 &amp; 15 &amp; 7 &amp; 4 &amp; 17 &amp; 2 &amp; 8 &amp; 15 &amp; 7 \\
+\hline
+\text{ciphertext} &amp; U &amp; M &amp; C &amp; K &amp; Q &amp; F &amp; T &amp; M &amp; H &amp; L &amp; R &amp; U &amp; O &amp; W &amp; G &amp; L
+\end{array}
+\end{split}\]</div>
+<p>Displace the ciphertext by 6 and count the matches:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>U M C K Q F T M H L R U O W G L
+            U M C K Q F T M H L      displacement of 6
+              ^               ^
+</pre></div>
+</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccc}
+\text{Displacement}  &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\
+\hline
+\text{Coincidences} &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 2 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore\)</span> Key length is likely to be <span class="math notranslate nohighlight">\(6\)</span> (key is a vector).</p>
+</section>
+<section id="a-longer-example">
+<h4>A longer example<a class="headerlink" href="#a-longer-example" title="Link to this heading">#</a></h4>
+<p>Consider the following ciphertext, which has 317 letters.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>UVEBIGJWZWRRVNIBRLQXDSMXMTMMFLPKQFMHEWFUJZBQECVIECIYQZKIFQZZ
+TEBMQTKPAHDWAQGGVBIVXKQZKLYQOLHYIXPQRNRPTZVHIHKQSEIZWZCTKQFQ
+PPJQVDLVPPNRAEIGKMPXWRBTYBRVURVVVGMIPKMRCFBOSCTWOXPTQBLTIETM
+RYPGQPEQZKTECUXNTIZRDKZQWDCDQMCKPQJPTQXMIPPAATMMDAXKPILXTPEY
+RYEDMIZVSMHUMOMEYMDISKPQVTVFUWIMMDCGVUMVZRJXISZNRIGVVOIHZVPM
+UWMDICKQZXTCTQGIJ
+</pre></div>
+</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccc}
+\text{Displacement} &amp; 1  &amp; 2  &amp; 3  &amp; 4  &amp; 5  &amp; 6  \\
+\hline
+\text{Coincidences} &amp; 13 &amp; 13 &amp; 16 &amp; 14 &amp; 29 &amp; 12 \\
+\end{array}
+\end{split}\]</div>
+<p>Therefore, the best guess for the key length is <span class="math notranslate nohighlight">\(5\)</span>.</p>
+</section>
+</section>
+<section id="finding-the-key">
+<h3>Finding the Key<a class="headerlink" href="#finding-the-key" title="Link to this heading">#</a></h3>
+<p>To find the first letter of a length-5 key, we consider the <span class="math notranslate nohighlight">\(1^{\text{st}},\, 6^{\text{th}},\, 11^{\text{th}},\, \ldots,\, 5k+1^{\text{st}},\, \ldots\)</span> letters of the ciphertext, and we see which letter occurs most frequently. We then compare the results to the English alphabet frequency table.</p>
+<p>In this example, the most frequent of these 64 letters is ‘T’ (10 times), though ‘I’ (8 times) is close. It is a matter of pairing T or I to ‘e’ (most frequent letter in English), and seeing if things match up.</p>
+<ul>
+<li><p>If <span class="math notranslate nohighlight">\(e \mapsto I\)</span>, then this would mean a shift of 4, which would pair T with ‘p’. Since T occurs 10 times, this is an unusually high frequency for ‘p’ in the original (‘p’ occurs with prob. <span class="math notranslate nohighlight">\(0.019\)</span>, so we expect it about once).</p></li>
+<li><p>Therefore, we decide that <span class="math notranslate nohighlight">\(e \mapsto T\)</span>, which is a shift of 15. That is <span class="math notranslate nohighlight">\(15 = \texttt{p}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+    \text{key}: \quad 15\;{*}\;{*}\;{*}\;{*} \quad \text{or} \quad \texttt{p}\;{*}\;{*}\;{*}\;{*}.
+    \]</div>
+</li>
+</ul>
+<p>Next, to determine the <span class="math notranslate nohighlight">\(2^{\text{nd}}\)</span> letter of the key, we consider ciphertext letters at positions <span class="math notranslate nohighlight">\(2,\, 7,\, 12,\, \ldots,\, 5k+2,\, \ldots\)</span> The candidates for a pairing with plaintext ‘e’ are ‘K’ (11 times), ‘V’ (7 times) and ‘R’ (7 times).</p>
+<ul>
+<li><p>If <span class="math notranslate nohighlight">\(e \mapsto K\)</span>, then this induces a shift of 6, which pairs V with ‘p’. Again ‘p’ should not occur 7 times in the plaintext.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(e \mapsto R\)</span>, then this induces a shift of 13, which pairs K with ‘x’. This should not occur 11 times, as prob <span class="math notranslate nohighlight">\(\approx 0.001\)</span>.</p></li>
+<li><p>Therefore, <span class="math notranslate nohighlight">\(e \mapsto V\)</span>, which is a shift of 17. <span class="math notranslate nohighlight">\(17 = \texttt{r}\)</span>. (The frequent K is then the plaintext letter ‘t’.)</p>
+<div class="math notranslate nohighlight">
+\[
+    \text{key}: \quad 15\;17\;{*}\;{*}\;{*} \quad \text{or} \quad \texttt{p}\;\texttt{r}\;{*}\;{*}\;{*}.
+    \]</div>
+</li>
+</ul>
+<p>Next looking at the <span class="math notranslate nohighlight">\(3^{\text{rd}},\, 8^{\text{th}},\, 13^{\text{th}},\, \ldots\)</span> letters, the best choice happens to be <span class="math notranslate nohighlight">\(e \mapsto M\)</span>, that is, a shift of 8. <span class="math notranslate nohighlight">\(8 = \texttt{i}\)</span>.</p>
+<p>Next, we consider the <span class="math notranslate nohighlight">\(4^{\text{th}},\, 9^{\text{th}},\, 14^{\text{th}},\, \ldots\)</span> letters of the ciphertext, which yields a shift of <span class="math notranslate nohighlight">\(12 = \texttt{m}\)</span>. Finally, the <span class="math notranslate nohighlight">\(5^{\text{th}},\, 10^{\text{th}},\, 15^{\text{th}},\, \ldots\)</span> letters of the ciphertext yield a shift of <span class="math notranslate nohighlight">\(4 = \texttt{e}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key}: \quad 15,\, 17,\, 8,\, 12,\, 4 \quad \text{or} \quad \texttt{prime}.
+\]</div>
+<p>To confirm, test by decrypting:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>fewpersonscanbemadetobelievethatitisnotquiteaneasythingtoinv
+entamethodofsecretwritingwhichshallbaffleinvestigationyetitm
+ayberoundlyassertedthathumaningenuitycannotconcoctacipherwhi
+chhumaningenuitycannotresolveinthefacilityhoweverwithwhichsu
+chwritingisdecipheredthereexistveryremarkabledifferencesindi
+fferentintellects
+</pre></div>
+</div>
+<p>This is a passage from Edgar Allan Poe’s essay <em>A Few Words on Secret Writing</em> (1841). Notice that ‘e’ was the most frequent letter in only two of the five positions, so this method needs some trial and error. The dot product method below does better.</p>
+<p>For more on this attack, see Trappe and Washington, <em>Introduction to Cryptography with Coding Theory</em>, Section 2.3.</p>
+</section>
+</section>
+<section id="why-coincidences-work">
+<h2>Why Coincidences Work<a class="headerlink" href="#why-coincidences-work" title="Link to this heading">#</a></h2>
+<p>To explain why coincidences work, we put the frequencies into a vector:</p>
+<div class="math notranslate nohighlight">
+\[
+A_0 = (0.082,\; 0.015,\; 0.028,\; 0.043,\; 0.127,\; \cdots)
+\]</div>
+<p>(<span class="math notranslate nohighlight">\(A_0\)</span> is the frequency vector of the English alphabet.)</p>
+<p>Now, let <span class="math notranslate nohighlight">\(A_i\)</span> be the result of displacing <span class="math notranslate nohighlight">\(A_0\)</span> by <span class="math notranslate nohighlight">\(i\)</span> places to the right, i.e.</p>
+<div class="math notranslate nohighlight">
+\[
+A_2 = (0.02,\; 0.001,\; 0.082,\; 0.015,\; 0.028,\; \cdots)
+\]</div>
+<p>The dot product:</p>
+<div class="math notranslate nohighlight">
+\[
+A_0 \cdot A_0 = (0.082)^2 + (0.015)^2 + \cdots \;=\; 0.066.
+\]</div>
+<p>(NB <span class="math notranslate nohighlight">\(A_i \cdot A_i\)</span> gives the same <span class="math notranslate nohighlight">\(0.066\)</span> value.) However, <span class="math notranslate nohighlight">\(A_i \cdot A_j\)</span> is much smaller when <span class="math notranslate nohighlight">\(i \neq j\)</span>, ranging from <span class="math notranslate nohighlight">\(0.031\)</span> to <span class="math notranslate nohighlight">\(0.045\)</span>. In particular:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccccccccc}
+|i-j| &amp; 0     &amp; 1     &amp; 2     &amp; 3     &amp; 4     &amp; 5     &amp; 6     &amp; 7     \\
+\hline
+A_i \cdot A_j &amp; 0.066 &amp; 0.039 &amp; 0.032 &amp; 0.034 &amp; 0.044 &amp; 0.033 &amp; 0.036 &amp; 0.039 \\
+\end{array}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccc}
+|i-j| &amp; 8     &amp; 9     &amp; 10    &amp; 11    &amp; 12    &amp; 13    \\
+\hline
+A_i \cdot A_j &amp; 0.034 &amp; 0.034 &amp; 0.038 &amp; 0.045 &amp; 0.039 &amp; 0.043 \\
+\end{array}
+\end{split}\]</div>
+<p>The reason <span class="math notranslate nohighlight">\(A_i \cdot A_i\)</span> is higher than other dot products is that large numbers get paired with large numbers, and small with small.</p>
+<section id="finding-the-actual-key">
+<h3>Finding the Actual Key<a class="headerlink" href="#finding-the-actual-key" title="Link to this heading">#</a></h3>
+<p>Determine the number of occurrences of the letters, say as with our example of key length 5, in positions <span class="math notranslate nohighlight">\(1, 6, 11, \ldots\)</span> Put these into a vector, and divide by the total number of letters. Call this vector <span class="math notranslate nohighlight">\(\vec{w}\)</span>. Now, <span class="math notranslate nohighlight">\(\vec{w}\)</span> should approximate <span class="math notranslate nohighlight">\(A_i\)</span> where <span class="math notranslate nohighlight">\(i\)</span> is the shift applied to the <span class="math notranslate nohighlight">\(1^{\text{st}}, 6^{\text{th}}, 11^{\text{th}}, \ldots\)</span> letters. Since <span class="math notranslate nohighlight">\(A_i \cdot A_j\)</span> is largest where <span class="math notranslate nohighlight">\(i = j\)</span>, let us set <span class="math notranslate nohighlight">\(\vec{w} := A_i\)</span> and calculate <span class="math notranslate nohighlight">\(\vec{w} \cdot A_j\)</span> for <span class="math notranslate nohighlight">\(0 \leq j \leq 25\)</span>. The maximum value will tell us the required shift. Having found the first shift, repeat the process to find the other shifts, and subsequent key.</p>
+<p><strong>Summary:</strong> For <span class="math notranslate nohighlight">\(i\)</span> from <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<ol class="arabic simple">
+<li><p>Compute the frequencies of ciphertext letters in positions <span class="math notranslate nohighlight">\(i \pmod{n}\)</span>, and form <span class="math notranslate nohighlight">\(\vec{w}\)</span>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(j: 0\)</span> to <span class="math notranslate nohighlight">\(25\)</span>, compute <span class="math notranslate nohighlight">\(\vec{w} \cdot A_j\)</span>.</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(j = j_0\)</span> give the maximum value of <span class="math notranslate nohighlight">\(\vec{w} \cdot A_j\)</span>. Set <span class="math notranslate nohighlight">\(k_i = j_0\)</span>.</p></li>
+</ol>
+<p>The key is probably <span class="math notranslate nohighlight">\(\{k_1, k_2, \ldots, k_n\}\)</span>.</p>
+</section>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<p>Suppose we have the alphabet <span class="math notranslate nohighlight">\(A\, B\, C\)</span> with probabilities <span class="math notranslate nohighlight">\(0.2,\, 0.3,\, 0.5\)</span> respectively. Suppose the ciphertext</p>
+<div class="math notranslate nohighlight">
+\[
+\mathtt{C\;B\;A\;B\;C\;C\;B\;A\;C\;A}
+\]</div>
+<p>is communicated.</p>
+<ol class="arabic simple">
+<li><p>Determine the set of displacements and coincidences.</p></li>
+<li><p>Set the key length equal to 2; using the second displacement, determine the key.</p></li>
+<li><p>Check that the key works.</p></li>
+</ol>
+<section id="solution">
+<h3>Solution<a class="headerlink" href="#solution" title="Link to this heading">#</a></h3>
+<p><strong>1.</strong> Writing the ciphertext shifted and counting coincidences:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>C B A B C C B A C A
+  C B A B C C B A C      displacement 1: 1 coincidence
+    C B A B C C B A      displacement 2: 2 coincidences
+      C B A B C C B      displacement 3: 2 coincidences
+        C B A B C C      displacement 4: 2 coincidences
+          C B A B C      displacement 5: 3 coincidences
+</pre></div>
+</div>
+<p><strong>2.</strong> Using <code class="docutils literal notranslate"><span class="pre">CBABCCBA</span></code> (second displacement for given key length 2), we have to determine the key.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key} := \underline{\quad}\;\underline{\quad}
+\]</div>
+<p>To find the first value/letter of the key, consider positions <span class="math notranslate nohighlight">\(1, 3, 5, 7, 9\)</span> of the ciphertext, that is <code class="docutils literal notranslate"><span class="pre">CACBC</span></code>.</p>
+<p>Form <span class="math notranslate nohighlight">\(\vec{w}\)</span>: <span class="math notranslate nohighlight">\(\vec{w} = (1/5,\; 1/5,\; 3/5) = (0.2,\; 0.2,\; 0.6)\)</span>.</p>
+<p>Determine <span class="math notranslate nohighlight">\(A_i\)</span> for <span class="math notranslate nohighlight">\(i = 0, 1, 2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+A_0 = (0.2,\; 0.3,\; 0.5), \quad A_1 = (0.5,\; 0.2,\; 0.3), \quad A_2 = (0.3,\; 0.5,\; 0.2).
+\]</div>
+<p>Compute <span class="math notranslate nohighlight">\(\vec{w} \cdot A_i\)</span> for <span class="math notranslate nohighlight">\(i = 0, 1, 2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{w} \cdot A_0 = 0.4 \;\leftarrow \text{highest}, \qquad \vec{w} \cdot A_1 = 0.32,
+  \qquad \vec{w} \cdot A_2 = 0.28.
+\]</div>
+<p>So the first letter of the key induces a shift of <span class="math notranslate nohighlight">\(0\)</span> (<span class="math notranslate nohighlight">\(A_0 \leftrightarrow\)</span> shift of <span class="math notranslate nohighlight">\(0\)</span>).</p>
+<p>To find the second key letter, consider positions <span class="math notranslate nohighlight">\(2, 4, 6, 8, 10\)</span> of the ciphertext: <code class="docutils literal notranslate"><span class="pre">BBCAA</span></code>.</p>
+<p>Form <span class="math notranslate nohighlight">\(\vec{w}_2 = (0.4,\; 0.4,\; 0.2)\)</span>.</p>
+<p>Compute <span class="math notranslate nohighlight">\(\vec{w}_2 \cdot A_i\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{w}_2 \cdot A_0 = 0.3, \qquad \vec{w}_2 \cdot A_1 = 0.34, \qquad
+  \vec{w}_2 \cdot A_2 = 0.36 \;\leftarrow \text{highest, so shift of } 2.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\therefore\; \text{key} := (A,\, C) \;\text{ or }\; (0,\, 2).
+\]</div>
+<p><strong>3.</strong> As a check, we can decrypt and re-encrypt and see if we obtain the given ciphertext:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|cccccccccc}
+\text{Ciphertext} &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 2 &amp; 2 &amp; 1 &amp; 0 &amp; 2 &amp; 0 \\
+\text{Key}        &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 \\
+\hline
+\text{Plaintext}  &amp; 2 &amp; 2 &amp; 0 &amp; 2 &amp; 2 &amp; 0 &amp; 1 &amp; 1 &amp; 2 &amp; 1 \\
+\hline
+\text{Key}        &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 &amp; 0 &amp; 2 \\
+\text{Ciphertext} &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 2 &amp; 2 &amp; 1 &amp; 0 &amp; 2 &amp; 0 \\
+                  &amp; C &amp; B &amp; A &amp; B &amp; C &amp; C &amp; B &amp; A &amp; C &amp; A \;\checkmark
+\end{array}
+\end{split}\]</div>
+</section>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>Breaking the longer example. First, the key length.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">c</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">UVEBIGJWZWRRVNIBRLQXDSMXMTMMFLPKQFMHEWFUJZBQECVIECIYQZKIFQZZ</span>
+<span class="s2">TEBMQTKPAHDWAQGGVBIVXKQZKLYQOLHYIXPQRNRPTZVHIHKQSEIZWZCTKQFQ</span>
+<span class="s2">PPJQVDLVPPNRAEIGKMPXWRBTYBRVURVVVGMIPKMRCFBOSCTWOXPTQBLTIETM</span>
+<span class="s2">RYPGQPEQZKTECUXNTIZRDKZQWDCDQMCKPQJPTQXMIPPAATMMDAXKPILXTPEY</span>
+<span class="s2">RYEDMIZVSMHUMOMEYMDISKPQVTVFUWIMMDCGVUMVZRJXISZNRIGVVOIHZVPM</span>
+<span class="s2">UWMDICKQZXTCTQGIJ"""</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">ord</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">65</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()])</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>             <span class="c1"># count the coincidences for each displacement</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">k</span><span class="p">:]</span> <span class="o">==</span> <span class="n">c</span><span class="p">[:</span><span class="o">-</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">d</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">matches</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#1f5f99"</span> <span class="k">if</span> <span class="n">k</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"#b8c4d0"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">d</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"displacement"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"coincidences"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/e46d3b514b754f7b0ad524a922889ad6e95c2c0eed99cb330c243579e5fe29a8.png" src="../_images/e46d3b514b754f7b0ad524a922889ad6e95c2c0eed99cb330c243579e5fe29a8.png" />
+</div>
+</div>
+<p>Then the key itself, using the dot product method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Frequencies of a, b, ..., z in English</span>
+<span class="n">A0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">.082</span><span class="p">,</span> <span class="mf">.015</span><span class="p">,</span> <span class="mf">.028</span><span class="p">,</span> <span class="mf">.043</span><span class="p">,</span> <span class="mf">.127</span><span class="p">,</span> <span class="mf">.022</span><span class="p">,</span> <span class="mf">.020</span><span class="p">,</span> <span class="mf">.061</span><span class="p">,</span> <span class="mf">.070</span><span class="p">,</span> <span class="mf">.002</span><span class="p">,</span> <span class="mf">.008</span><span class="p">,</span> <span class="mf">.040</span><span class="p">,</span> <span class="mf">.024</span><span class="p">,</span>
+               <span class="mf">.067</span><span class="p">,</span> <span class="mf">.075</span><span class="p">,</span> <span class="mf">.019</span><span class="p">,</span> <span class="mf">.001</span><span class="p">,</span> <span class="mf">.060</span><span class="p">,</span> <span class="mf">.063</span><span class="p">,</span> <span class="mf">.091</span><span class="p">,</span> <span class="mf">.028</span><span class="p">,</span> <span class="mf">.010</span><span class="p">,</span> <span class="mf">.023</span><span class="p">,</span> <span class="mf">.001</span><span class="p">,</span> <span class="mf">.020</span><span class="p">,</span> <span class="mf">.001</span><span class="p">])</span>
+<span class="n">key</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">::</span><span class="mi">5</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">26</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="n">i</span><span class="p">::</span><span class="mi">5</span><span class="p">])</span>
+    <span class="n">dots</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">A0</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">26</span><span class="p">)]</span>
+    <span class="n">key</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dots</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"letter </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: shift </span><span class="si">{</span><span class="n">key</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">   dot product </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">dots</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"key:"</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">97</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">key</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">97</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)))</span> <span class="o">%</span> <span class="mi">26</span><span class="p">)[:</span><span class="mi">58</span><span class="p">],</span> <span class="s2">"..."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>letter 1: shift 15   dot product 0.069
+letter 2: shift 17   dot product 0.067
+letter 3: shift  8   dot product 0.068
+letter 4: shift 12   dot product 0.063
+letter 5: shift  4   dot product 0.063
+key: prime
+fewpersonscanbemadetobelievethatitisnotquiteaneasythingtoi ...
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-vigenere-ciphers">
+<h2>Seminar: Vigenère Ciphers<a class="headerlink" href="#seminar-vigenere-ciphers" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<p>Encrypt the plaintext “footballgameonthursday” with keyword ‘knights’.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Plaintext values and key (repeating), then summing mod 26:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cccccccccccccccccccc}
+&amp; 5&amp; 14&amp; 14&amp; 19&amp; 1&amp; 0&amp; 11&amp; 11&amp; 6&amp; 0&amp; 12&amp; 4&amp; 14&amp; 13&amp; 19&amp; 7&amp; 20&amp;  \cdots   \\
++&amp;10&amp; 13&amp; 8&amp;  6&amp; 7&amp; 19&amp; 18&amp; 10&amp; 13&amp; 8&amp; 6&amp; 7&amp; 19&amp; 18&amp; 10&amp; 13&amp; 8&amp;  \cdots \\
+\hline
+\text{Ciphertext: } &amp; 15&amp; 27&amp; 22&amp; 25&amp; 8&amp; 19&amp; 29&amp; 21&amp; 19&amp; 8&amp; 18&amp; 11&amp; 33&amp; 31&amp; 29&amp; 20&amp; 28&amp; \cdots
+\end{array}
+\end{split}\]</div>
+<p>Ciphertext: <code class="docutils literal notranslate"><span class="pre">PBWZITDVTISLHFDUCXZWSI</span></code>.</p>
+</details></section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<p>The ciphertext ‘MIHOILYYFH’ was encrypted with the Vigenère cipher and keyword ‘house’. What is the plaintext?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Working mod 26, decrypting <code class="docutils literal notranslate"><span class="pre">MIHOILYYFH</span></code> with the given key (mod 26), we have:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cccccccccc}
+M &amp; I &amp; H &amp; O &amp; I &amp; L &amp; Y &amp; Y &amp; F &amp; H \\
+12 &amp; 8 &amp; 7 &amp; 14 &amp; 8 &amp; 11 &amp; 24 &amp; 24 &amp; 5 &amp; 7 \\
+-7 &amp; -14 &amp; -20 &amp; -18 &amp; -4 &amp; -7 &amp; -14 &amp; -20 &amp; -18 &amp; -4 \\
+\hline
+5 &amp; -6 &amp; -13 &amp; -4 &amp; 4 &amp; 4 &amp; 10 &amp; 4 &amp; -13 &amp; 3 \\
+5 &amp; 20 &amp; 13 &amp; 22 &amp; 4 &amp; 4 &amp; 10 &amp; 4 &amp; 13 &amp; 3  \\
+\mathtt{f} &amp; \mathtt{u} &amp; \mathtt{n} &amp; \mathtt{w} &amp; \mathtt{e} &amp; \mathtt{e} &amp; \mathtt{k} &amp; \mathtt{e} &amp; \mathtt{n} &amp; \mathtt{d}
+\end{array}
+\end{split}\]</div>
+<p>Plaintext: <code class="docutils literal notranslate"><span class="pre">funweekend</span></code>.</p>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>The ciphertext ‘PYMGVAFCUO’ was encrypted using the Vigenère cipher and keyword ‘trick’. What is the plaintext?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Decrypting ciphertext values with the given key:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{cccccccccc}
+15 &amp; 24 &amp; 12 &amp; 6 &amp; 21 &amp; 0 &amp; 5 &amp; 2 &amp; 20 &amp; 14 \\
+-19 &amp; -17 &amp; -8 &amp; -2 &amp; -10 &amp; -19 &amp; -17 &amp; -8 &amp; -2 &amp; -10 \\
+\hline
+-4 &amp; 7 &amp; 4 &amp; 4 &amp; 11 &amp; -19 &amp; -12 &amp; -6 &amp; 18 &amp; 4 \\
+ 22 &amp; 7 &amp; 4 &amp; 4 &amp; 11 &amp; 7 &amp; 14 &amp; 20 &amp; 18 &amp; 4   \\
+\mathtt{w} &amp; \mathtt{h} &amp; \mathtt{e} &amp; \mathtt{e} &amp; \mathtt{l} &amp; \mathtt{h} &amp; \mathtt{o} &amp; \mathtt{u} &amp; \mathtt{s} &amp; \mathtt{e}
+\end{array}
+\end{split}\]</div>
+<p>Plaintext: <code class="docutils literal notranslate"><span class="pre">wheelhouse</span></code>.</p>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>Alice sends the ciphertext ‘BKNDKGBQ’ to Bob. Somehow, Eve learns that Alice is using a Vigenère cipher and the plaintext is ‘allclear’. The next day, Alice sends ‘DNFFQGE’. Find the keyword that Alice used and decrypt the message.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Since <span class="math notranslate nohighlight">\(y_i \equiv x_i + k_i \pmod{26}\)</span>, we have <span class="math notranslate nohighlight">\(k_i \equiv y_i - x_i \pmod{26}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r l l}
+y_i: &amp; \mathtt{BKNDKGBQ} &amp; \to 1\ 10\ 13\ 3\ 10\ 6\ 1\ 16 \\
+-\ x_i: &amp; \mathtt{allclear} &amp; \to 0\ 11\ 11\ 2\ 11\ 4\ 0\ 17 \\
+\hline
+\equiv\ k_i: &amp; \mathtt{bzcbzcbz} &amp; \to 1\ 25\ \  2\ \ 1\   25\ 2\ 1\ 25
+\end{array}
+\end{split}\]</div>
+<p>Key <span class="math notranslate nohighlight">\(:= \texttt{bzc}\)</span>. Decrypts to <code class="docutils literal notranslate"><span class="pre">‘codered’</span></code>.</p>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>Suppose there is a language that has only the letters ‘a’ and ‘b’. A message is encrypted using a Vigenère cipher (working mod 2). The ciphertext is ‘BABABAAABA’. Show that the key length is probably 2. Determine the key and decrypt the message.</p>
+<p><em>NB: Frequency of ‘a’ is <span class="math notranslate nohighlight">\(0.1\)</span>, Frequency of ‘b’ is <span class="math notranslate nohighlight">\(0.9\)</span>.</em></p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>To determine the key, we first determine the key’s length. To do this, we work out a table of displacements:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>b a b a b a a a b a
+  b a b a b a a a b       displacement 1: 2
+    b a b a b a a a       displacement 2: 6
+      b a b a b a a       displacement 3: 2
+        b a b a b a       displacement 4: 5
+          b a b a b       displacement 5: 1
+            b a b a       displacement 6: 3
+              b a b       displacement 7: 0
+                b a       displacement 8: 2
+                  b       displacement 9: 0
+</pre></div>
+</div>
+<p>A displacement of two gives the highest number of coincidences, and so the key length is probably 2.</p>
+<p>Now, that we know the key’s length to be 2, we determine the key’s values.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key} := \underline{?}\ \underline{!}
+\]</div>
+<p><strong>Method 1.</strong> To determine <span class="math notranslate nohighlight">\(?\)</span>, we consider positions <span class="math notranslate nohighlight">\(1, 3, 5, 7, \ldots\)</span> of the ciphertext: we have <code class="docutils literal notranslate"><span class="pre">‘BBBAB’</span></code>. Since <code class="docutils literal notranslate"><span class="pre">B</span></code> occurs most often, it probably corresponds to plaintext <code class="docutils literal notranslate"><span class="pre">‘b’</span></code>. This means a shift of 0: <span class="math notranslate nohighlight">\(0 \leftrightarrow \mathtt{a}\)</span>.</p>
+<p>Similarly, for key letter <span class="math notranslate nohighlight">\(!\)</span> we consider <code class="docutils literal notranslate"><span class="pre">‘AAAAA’</span></code>. So <code class="docutils literal notranslate"><span class="pre">‘A’</span></code> probably corresponds to plaintext letter <code class="docutils literal notranslate"><span class="pre">‘b’</span></code>, which is a shift of 1. (That is <span class="math notranslate nohighlight">\(1 \leftrightarrow \mathtt{b}\)</span>.)</p>
+<p>Overall, the key is probably <code class="docutils literal notranslate"><span class="pre">‘ab’</span></code>, and the plaintext is <code class="docutils literal notranslate"><span class="pre">‘bbbbbbabbb’</span></code>.</p>
+<p><em>Check:</em></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccccccccc}
+ \text{plaintext:} &amp; b &amp; b &amp; b &amp; b &amp; b &amp;b &amp; a &amp; b &amp; b &amp; b \\
+\text{plaintext:} &amp; 1 &amp; 1 &amp; 1 &amp; 1 &amp;1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; 1 \\
+\text{key:} &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\hline
+\text{ciphertext:} &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\
+&amp; B &amp; A &amp; B &amp; A &amp; B &amp; A &amp; A &amp; A &amp; B &amp; \ \ \  A\ \checkmark
+\end{array}
+\end{split}\]</div>
+<p><strong>Method 2.</strong> key <span class="math notranslate nohighlight">\(\underline{?}\ \underline{!}\)</span></p>
+<p>Again, for <span class="math notranslate nohighlight">\(?\)</span>, consider <code class="docutils literal notranslate"><span class="pre">‘BBBAB’</span></code>. Form <span class="math notranslate nohighlight">\(\vec{w} = (.2, .8)\)</span> (= frequency of (a,b)). Compute <span class="math notranslate nohighlight">\(\vec{w} \cdot A_i\)</span> for <span class="math notranslate nohighlight">\(i = 0, 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+A_0 = (.1, .9), \qquad A_1 = (.9, .1).
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\vec{w} \cdot A_0 = .74; \qquad \vec{w} \cdot A_1 = .26.
+\]</div>
+<p>Since <span class="math notranslate nohighlight">\(.74 &gt; .26\)</span>, the first letter of the key most likely corresponds to a shift of 0.</p>
+<p>For <span class="math notranslate nohighlight">\(!\)</span>, <code class="docutils literal notranslate"><span class="pre">‘AAAAA’</span></code>. <span class="math notranslate nohighlight">\(\vec{w} = (1, 0)\)</span>. <span class="math notranslate nohighlight">\(\vec{w} \cdot A_0 = .1\)</span> while <span class="math notranslate nohighlight">\(\vec{w} \cdot A_1 = .9\)</span>. The second letter of the key most likely corresponds to a shift of 1. Therefore we have: <span class="math notranslate nohighlight">\((0,1) \leftrightarrow (a,b)\)</span>.</p>
+</details></section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<p><strong>(A)</strong> Suppose we have an alphabet with letters <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(C\)</span> that occur with probabilities <span class="math notranslate nohighlight">\(0.2\)</span>, <span class="math notranslate nohighlight">\(0.3\)</span>, <span class="math notranslate nohighlight">\(0.5\)</span> respectively. Suppose ‘BCCBBACCCB’ is sent using the Vigenère cipher. Find the key and decrypt.</p>
+<p><strong>(B)</strong> Suppose we have <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(C\)</span> with probabilities <span class="math notranslate nohighlight">\(0.2\)</span>, <span class="math notranslate nohighlight">\(0.3\)</span>, <span class="math notranslate nohighlight">\(0.5\)</span> respectively. Suppose ‘CBABACCABC’ is sent via Vigenère. Determine the table of displacements and coincidences. Now, set the key length to be 3. Determine the key.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><strong>Part (A)</strong></p>
+<p>First we construct the table of coincidences:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>b c c b b a c c c b
+  b c c b b a c c c       displacement 1: 4
+    b c c b b a c c       displacement 2: 1
+      b c c b b a c       displacement 3: 1
+        b c c b b a       displacement 4: 2
+          b c c b b       displacement 5: 3
+            b c c b       displacement 6: 3
+              b c c       displacement 7: 1
+                b c       displacement 8: 0
+                  b       displacement 9: 1
+</pre></div>
+</div>
+<p>Key word length likely to be 1.</p>
+<p>Now to find this key: form <span class="math notranslate nohighlight">\(\vec{w} = (.1\ .4\ .5)\)</span>. Compute <span class="math notranslate nohighlight">\(\vec{w} \cdot A_i\)</span> for <span class="math notranslate nohighlight">\(i = 0, 1, 2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{w} \cdot A_0 = \begin{pmatrix}.1 \\ .4 \\ .5\end{pmatrix} \cdot \begin{pmatrix}.2 \\ .3 \\ .5\end{pmatrix} = .39,
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{w} \cdot A_1 = \begin{pmatrix}.1 \\ .4 \\ .5\end{pmatrix} \cdot \begin{pmatrix}.5 \\ .2 \\ .3\end{pmatrix} = .28,
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{w} \cdot A_2 = \begin{pmatrix}.1 \\ .4 \\ .5\end{pmatrix} \cdot \begin{pmatrix}.3 \\ .5 \\ .2\end{pmatrix} = .33.
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(.39\)</span> is the highest, so the shift is 0, i.e. the key letter is <code class="docutils literal notranslate"><span class="pre">‘a’</span></code>. This means that the cipher and plaintext are the same.</p>
+<p><strong>Part (B)</strong></p>
+<p>We have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{r|ccccccc} \text{Displacement} &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\ \hline \text{Coincidences} &amp; 1 &amp; 2 &amp; 2 &amp; 1 &amp; 3 &amp; 1 &amp; 1 \end{array}
+\end{split}\]</div>
+<p>Here we see possible keyword lengths are 2, 3 or 5. We will assume the key has length 3.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{key} := \underline{*}\ \underline{*}\ \underline{*}
+\]</div>
+<p>The first value is determined by considering positions <span class="math notranslate nohighlight">\(1, 4, 7, 10\)</span>, that is <code class="docutils literal notranslate"><span class="pre">‘C</span> <span class="pre">B</span> <span class="pre">C</span> <span class="pre">C’</span></code>.</p>
+<p>Form <span class="math notranslate nohighlight">\(\vec{w}_1\)</span>, <span class="math notranslate nohighlight">\((A, B, C) \mapsto (0, .25, .75)\)</span>. Compute:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vec{w}_1 \cdot A_0 &amp;= .45 \quad \leftarrow \text{ highest, so a shift of } 0 \\
+\vec{w}_1 \cdot A_1 &amp;= .275 \\
+\vec{w}_1 \cdot A_2 &amp;= .275
+\end{aligned}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{key} := \underline{A}\ \underline{*}\ \underline{*}
+\]</div>
+<p>Next, <span class="math notranslate nohighlight">\(\vec{w}_2\)</span> is formed via positions <span class="math notranslate nohighlight">\(2, 5, 8\)</span>, i.e. <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">A</span> <span class="pre">A</span></code>:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{w}_2 = \left(\tfrac{2}{3}, \tfrac{1}{3}, 0\right) = (.667, .333, 0).
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\vec{w}_2 \cdot A_0 &amp;\approx .2333 \\
+\vec{w}_2 \cdot A_1 &amp;\approx .4 \\
+\vec{w}_2 \cdot A_2 &amp;\approx .3667
+\end{aligned}
+\end{split}\]</div>
+<p>Here a shift of 1 is more likely, so the second letter of the key is <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>Finally <span class="math notranslate nohighlight">\(\vec{w}_3 = (.33, .33, .33)\)</span>. Calculate:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{w}_3 \cdot A_0,\quad \vec{w}_3 \cdot A_1,\quad \vec{w}_3 \cdot A_2\ \approx\ .33,\ .33,\ .33.
+\]</div>
+<p>The third letter is inconclusive, so it could be <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span> or <span class="math notranslate nohighlight">\(C\)</span>. Possible keys are therefore:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+ABA \\
+ABB \\
+ABC
+\end{cases}
+\end{split}\]</div>
+<p>The idea here is that each is tried to see if it produces a meaningful plaintext.</p>
+</details></section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-hill-cipher.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3. Polyalphabetic Substitution and the Hill Cipher</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-playfair-cipher.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5. The Playfair and Substitution Ciphers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-plaintext-sun-and-moon-key-sky">Example: plaintext <code class="docutils literal notranslate"><span class="pre">sun</span> <span class="pre">and</span> <span class="pre">moon</span></code>, key <code class="docutils literal notranslate"><span class="pre">sky</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attacking-the-vigenere-cipher">Attacking the Vigenère Cipher</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#frequency-analysis-of-vigenere">Frequency Analysis of Vigenère</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-key-length-technique-of-coincidences">Finding the Key Length: Technique of Coincidences</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-example">A short example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-longer-example">A longer example</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-key">Finding the Key</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-coincidences-work">Why Coincidences Work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-actual-key">Finding the Actual Key</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution">Solution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-vigenere-ciphers">Seminar: Vigenère Ciphers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

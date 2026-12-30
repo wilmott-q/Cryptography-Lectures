@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Public Key Cryptography &#8212; Cryptography</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7a61808d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="../_static/tex-svg.js?v=50970ec6"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'topics/08-public-key';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/tex-svg.js?v=50970ec6"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9. RSA Done Efficiently" href="09-rsa.html" />
+    <link rel="prev" title="7. Monoalphabetic or Polyalphabetic? One-Time Pads" href="07-one-time-pad.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Cryptography</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Cryptography (MATH20512)
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">1. Introduction to Cryptology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-classical-ciphers.html">2. Classical Cryptosystems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-hill-cipher.html">3. Polyalphabetic Substitution and the Hill Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-vigenere-cipher.html">4. The Vigenère Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-playfair-cipher.html">5. The Playfair and Substitution Ciphers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-breaking-substitution.html">6. Breaking the Substitution Cipher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-one-time-pad.html">7. Monoalphabetic or Polyalphabetic? One-Time Pads</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Public Key Cryptography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-rsa.html">9. RSA Done Efficiently</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-quantum-measurement.html">10. Quantum Cryptography: A First Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-bb84.html">11. Quantum Key Distribution: BB84</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/topics/08-public-key.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8. Public Key Cryptography</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rsa-cryptosystem">RSA Cryptosystem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulers-phi-phi-function">Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> (Phi) Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclids-algorithm">Euclid’s Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#application-of-eea-finding-inverses">Application of EEA: Finding Inverses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#number-theory">Number Theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-prime-factorisation-euler-s-phi-function-and-the-euclidean-algorithm">Seminar: Prime Factorisation, Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> Function and the Euclidean Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10">Question 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11">Question 11</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12">Question 12</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="public-key-cryptography">
+<h1>8. Public Key Cryptography<a class="headerlink" href="#public-key-cryptography" title="Link to this heading">#</a></h1>
+<p><a href="../slides/08-public-key.html"><b>Open the slides for this lecture</b></a> · <a href="#seminar"><b>Jump to the seminar</b></a></p>
+<p>The basic idea is to do away with the necessity of a secure key exchange, which is necessary for all private key encryption schemes. The idea is as follows: for communicating parties Alice, Bob:</p>
+<ol class="arabic simple">
+<li><p>Bob creates two keys; a public key <span class="math notranslate nohighlight">\(E\)</span> and a private key <span class="math notranslate nohighlight">\(D\)</span>.</p></li>
+<li><p>Bob posts the public key in a location that anyone can access. The important point here is that the knowledge of <span class="math notranslate nohighlight">\(E\)</span> does not compromise the value of <span class="math notranslate nohighlight">\(D\)</span> in any way.</p></li>
+<li><p>Alice, or anyone, can send a message to Bob by encrypting their message with <span class="math notranslate nohighlight">\(E\)</span>.</p></li>
+<li><p>Bob can now read the message using his private key <span class="math notranslate nohighlight">\(D\)</span>. However, since the value of <span class="math notranslate nohighlight">\(E\)</span> gives no information as to the value of <span class="math notranslate nohighlight">\(D\)</span>, no one else can read the message.</p></li>
+</ol>
+<p><u>Points to note:</u> The difficulty of this scheme is in finding some mathematical function to use such that knowledge of <span class="math notranslate nohighlight">\(E\)</span> does not compromise the secrecy of <span class="math notranslate nohighlight">\(D\)</span>. In all the schemes we have seen, knowledge of the encrypting key all but gives away the decrypting key.</p>
+<p>Also, although Bob can decrypt a message, he can’t be sure of who the sender is because the entire public has the ability to encipher a message. However, the person sending the message can be confident that no-one can read the plaintext except for Bob.</p>
+<section id="rsa-cryptosystem">
+<h2>RSA Cryptosystem<a class="headerlink" href="#rsa-cryptosystem" title="Link to this heading">#</a></h2>
+<p>RSA is the most successful public key cryptosystem, and is based on the idea that finding prime factors of integers is difficult.</p>
+<p><strong>RSA Algorithm</strong></p>
+<ol class="arabic">
+<li><p>Bob chooses two distinct primes <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span>.</p></li>
+<li><p>Bob computes <span class="math notranslate nohighlight">\(n = pq\)</span> and <span class="math notranslate nohighlight">\(\phi(n)\)</span> (‘phi of <span class="math notranslate nohighlight">\(n\)</span>’).</p></li>
+<li><p>Bob chooses a value <span class="math notranslate nohighlight">\(e\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+    \gcd(e,\, \phi(n)) = 1.
+    \]</div>
+<p>(This can be done with the Euclidean algorithm.)</p>
+</li>
+<li><p>Bob computes <span class="math notranslate nohighlight">\(d\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+    ed \equiv 1 \pmod{\phi(n)}.
+    \]</div>
+<p>(This can be done with the Extended Euclidean algorithm.)</p>
+</li>
+<li><p>Define public keys: <span class="math notranslate nohighlight">\(e,\, n\)</span> and private key: <span class="math notranslate nohighlight">\(d\)</span>.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\text{Encryption function: } E_{e,n}(x) := x^e \pmod{n}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\text{Decryption function: } D_{d,n}(y) := y^d \pmod{n}
+\]</div>
+<p>We will return later to confirm that this algorithm works as it should. Before this, we need to look at some aspects of the algorithm’s setup.</p>
+</section>
+<section id="eulers-phi-phi-function">
+<h2>Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> (Phi) Function<a class="headerlink" href="#eulers-phi-phi-function" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[
+\phi(n) := \text{number of integers in } \{1, 2, \ldots, n-1\} \text{ relatively prime to } n.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi(p) := p - 1 \quad \text{for all primes } p.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\phi(pq) = (p-1)(q-1), \quad \text{for } p \neq q \text{ prime.}
+\]</div>
+<p><strong>Proof that <span class="math notranslate nohighlight">\(\phi(pq) = (p-1)(q-1)\)</span> for distinct primes <span class="math notranslate nohighlight">\(p, q\)</span>.</strong></p>
+<p>We want to count the number of integers in the set <span class="math notranslate nohighlight">\(\{1, 2, \ldots, pq-1\}\)</span> that are relatively prime to <span class="math notranslate nohighlight">\(pq\)</span>. To get this number, we could first count the number of integers that are <em>not</em> relatively prime to <span class="math notranslate nohighlight">\(pq\)</span>. These are:</p>
+<div class="math notranslate nohighlight">
+\[
+p,\; 2p,\; 3p,\; \ldots,\; (q-1)p
+\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[
+q,\; 2q,\; 3q,\; \ldots,\; (p-1)q.
+\]</div>
+<p>We note that each of these numbers above are distinct (<span class="math notranslate nohighlight">\(q\)</span> does not divide any of the numbers in the top row, while <span class="math notranslate nohighlight">\(p\)</span> does not divide any in the bottom row). The total number of such values is <span class="math notranslate nohighlight">\((q-1) + (p-1) = p + q - 2\)</span>. To determine <span class="math notranslate nohighlight">\(\phi(pq)\)</span>, we subtract <span class="math notranslate nohighlight">\((p+q-2)\)</span> from <span class="math notranslate nohighlight">\(pq - 1\)</span>. We have:</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(pq) = pq - 1 - (p + q - 2) = pq - p - q + 1 = (p-1)(q-1).
+\]</div>
+<p>We can generalise the result for all positive integers.</p>
+<p><strong>Thm.</strong> <span class="math notranslate nohighlight">\(\phi(p^n)\)</span>, <span class="math notranslate nohighlight">\(p\)</span> prime, is given by <span class="math notranslate nohighlight">\(p^n - p^{n-1}\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(n = p_1^{n_1} p_2^{n_2} \cdots p_r^{n_r}\)</span>, <span class="math notranslate nohighlight">\(\phi(n)\)</span> is given as the product of the phi functions for each of the prime factors of <span class="math notranslate nohighlight">\(n\)</span>, that is:</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(n) := \phi(p_1^{n_1})\, \phi(p_2^{n_2}) \cdots \phi(p_r^{n_r}).
+\]</div>
+<p><strong>Example.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\phi(2^5 \cdot 3 \cdot 7^2) = \phi(2^5)\,\phi(3)\,\phi(7^2) = (2^5 - 2^4)(3 - 1)(7^2 - 7) = 16 \cdot 2 \cdot 42 = 1344.
+\]</div>
+</section>
+<section id="euclids-algorithm">
+<h2>Euclid’s Algorithm<a class="headerlink" href="#euclids-algorithm" title="Link to this heading">#</a></h2>
+<p>We have seen that any number prime to <span class="math notranslate nohighlight">\(p\)</span> has an inverse mod <span class="math notranslate nohighlight">\(p\)</span>. But how do we compute this? The answer is given by the Euclidean algorithm.</p>
+<p><strong>Euclidean Algorithm.</strong> Let <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> be natural numbers. Suppose <span class="math notranslate nohighlight">\(a &lt; b\)</span>. The aim is to compute two integers <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+ax + by = \gcd(a,b).
+\]</div>
+<p>Using division with remainder, we write</p>
+<div class="math notranslate nohighlight">
+\[
+b = q_1 a + r_1
+\]</div>
+<p>for some <span class="math notranslate nohighlight">\(q_1\)</span>. If <span class="math notranslate nohighlight">\(r_1 = 0\)</span> then <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(\gcd(a,b) = a\)</span>. Otherwise, we repeat the same step with <span class="math notranslate nohighlight">\(b\)</span>, <span class="math notranslate nohighlight">\(a\)</span> replaced with <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(r_1\)</span>, respectively:</p>
+<div class="math notranslate nohighlight">
+\[
+a = q_2 r_1 + r_2.
+\]</div>
+<p>Carrying on, we have:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    r_1 &amp;= q_3 r_2 + r_3 \\
+        &amp;\;\vdots \\
+    r_{k-2} &amp;= q_k r_{k-1} + r_k \\
+    r_{k-1} &amp;= q_{k+1} r_k.
+\end{aligned}
+\end{split}\]</div>
+<p>The sequence of remainders is strictly decreasing and so at some step <span class="math notranslate nohighlight">\(k\)</span>, we will have <span class="math notranslate nohighlight">\(r_{k+1} = 0\)</span>. Then <span class="math notranslate nohighlight">\(\gcd(a,b) = r_k\)</span>, which is the last non-zero remainder.</p>
+<p>There are two important aspects to this algorithm:</p>
+<ol class="arabic simple">
+<li><p>It does not require factorisation.</p></li>
+<li><p>It is fast.</p></li>
+</ol>
+<p>The Euclidean algorithm allows us to prove the following fundamental result.</p>
+<p><strong>Thm.</strong> Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, with at least one of <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> nonzero. Then there exist integers <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+ax + by = \gcd(a,b).
+\]</div>
+<p>The Extended Euclidean Algorithm can be used to solve <span class="math notranslate nohighlight">\(ax + by = \gcd(a,b)\)</span>. To do so, use the Euclidean algorithm to find the quotients, and form the following:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    x_0 &amp;= 0, \quad x_1 = 1, \quad x_j = -q_{j-1} x_{j-1} + x_{j-2} \\
+    y_0 &amp;= 1, \quad y_1 = 0, \quad y_j = -q_{j-1} y_{j-1} + y_{j-2}
+\end{aligned}
+\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(ax_{k+1} + by_{k+1} = \gcd(a,b)\)</span>, where <span class="math notranslate nohighlight">\(r_k\)</span> is the last non-zero remainder.</p>
+<p>The following table highlights the EEA process.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|c|c|c|c}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; b &amp; x_0 = 0 &amp; y_0 = 1 \\
+1 &amp; - &amp; a &amp; x_1 = 1 &amp; y_1 = 0 \\
+2 &amp; q_1 &amp; r_1 &amp; x_2 = -q_1 x_1 + x_0 &amp; y_2 = -q_1 y_1 + y_0 \\
+3 &amp; q_2 &amp; r_2 &amp; x_3 = -q_2 x_2 + x_1 &amp; y_3 = -q_2 y_2 + y_1 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\
+j &amp; q_{j-1} &amp; r_{j-1} &amp; x_j = -q_{j-1} x_{j-1} + x_{j-2} &amp; y_j = -q_{j-1} y_{j-1} + y_{j-2} \\
+\end{array}
+\end{split}\]</div>
+<p>This process will be much easier to see with examples.</p>
+<p><strong>Question.</strong> Find integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> such that <span class="math notranslate nohighlight">\(135x + 50y = 5\)</span>.</p>
+<p>Equivalently, we could have written: Solve <span class="math notranslate nohighlight">\(135x + 50y = \gcd(135, 50)\)</span>.</p>
+<p><strong>Solution.</strong> Use EA to determine the quotients of <span class="math notranslate nohighlight">\(\gcd(135, 50)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    135 &amp;= 2 \cdot 50 + 35 \\
+    50  &amp;= 1 \cdot 35 + 15 \\
+    35  &amp;= 2 \cdot 15 + 5  \\
+    15  &amp;= 3 \cdot 5  + 0
+\end{aligned}
+\end{split}\]</div>
+<p>Next, we complete the table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|c|c|c|c}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; -  &amp; 135 &amp; 0  &amp; 1  \\
+1 &amp; -  &amp; 50  &amp; 1  &amp; 0  \\
+2 &amp; 2  &amp; 35  &amp; -2 \;(= -2{\cdot}1 + 0) &amp; 1 \;(= -2{\cdot}0 + 1) \\
+3 &amp; 1  &amp; 15  &amp; 3  \;(= -1{\cdot}{-2} + 1) &amp; -1 \;(= -1{\cdot}1 + 0) \\
+4 &amp; 2  &amp; 5   &amp; -8 \;(= -2{\cdot}3 - 2) &amp; 3 \;(= -2{\cdot}{-1} + 1) \\
+5 &amp; 3  &amp; 0   &amp; 27 \;(= -3{\cdot}{-8} + 3) &amp; -10 \;(= -3{\cdot}3 - 1) \\
+\end{array}
+\end{split}\]</div>
+<p>We see that <span class="math notranslate nohighlight">\(-8 \cdot 50 + 3 \cdot 135 = 5\)</span>, so <span class="math notranslate nohighlight">\(x = 3\)</span>, <span class="math notranslate nohighlight">\(y = -8\)</span>. (In the table, <span class="math notranslate nohighlight">\(a = 50\)</span> and <span class="math notranslate nohighlight">\(b = 135\)</span>, so the <span class="math notranslate nohighlight">\(x_i\)</span> column gives the coefficient of 50 and the <span class="math notranslate nohighlight">\(y_i\)</span> column the coefficient of 135.)</p>
+<section id="application-of-eea-finding-inverses">
+<h3>Application of EEA: Finding Inverses<a class="headerlink" href="#application-of-eea-finding-inverses" title="Link to this heading">#</a></h3>
+<p>Finding <span class="math notranslate nohighlight">\(a^{-1} \pmod{n}\)</span>.</p>
+<p><strong>Proposition.</strong> Suppose <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>. By EEA, we have integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[
+ax + ny = 1.
+\]</div>
+<p>Then <span class="math notranslate nohighlight">\(ax \equiv 1 \pmod{n}\)</span>, and so <span class="math notranslate nohighlight">\(a^{-1} \equiv x \pmod{n}\)</span>.</p>
+<p><strong>Example.</strong> Compute the inverse of <span class="math notranslate nohighlight">\(22 \pmod{31}\)</span>, i.e. <span class="math notranslate nohighlight">\(22^{-1} \pmod{31}\)</span>.</p>
+<p>We first use the EA to compute the quotients:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+    31 &amp;= 1 \cdot 22 + 9 \\
+    22 &amp;= 2 \cdot 9  + 4 \\
+    9  &amp;= 2 \cdot 4  + 1 \\
+    4  &amp;= 4 \cdot 1  + 0
+\end{aligned}
+\end{split}\]</div>
+<p>Next, we complete the EEA table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{c|c|c|c|c}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 31 &amp; 0  &amp; 1  \\
+1 &amp; - &amp; 22 &amp; 1  &amp; 0  \\
+2 &amp; 1 &amp; 9  &amp; -1 &amp; 1  \\
+3 &amp; 2 &amp; 4  &amp; 3  &amp; -2 \\
+4 &amp; 2 &amp; 1  &amp; -7 &amp; 5  \\
+5 &amp; 4 &amp; 0  &amp; 31 &amp; -22 \\
+\end{array}
+\end{split}\]</div>
+<p>We see that <span class="math notranslate nohighlight">\(-7 \cdot 22 + 5 \cdot 31 = 1\)</span>. So under <span class="math notranslate nohighlight">\(\pmod{31}\)</span>, this becomes:</p>
+<div class="math notranslate nohighlight">
+\[
+-7 \cdot 22 \equiv 1 \pmod{31}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad 24 \cdot 22 \equiv 1 \pmod{31}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad 22^{-1} \equiv 24 \pmod{31}.
+\]</div>
+<p><strong>Example.</strong> Determine <span class="math notranslate nohighlight">\(14^{-1} \pmod{23}\)</span>.</p>
+<p>We are required to find an integer <span class="math notranslate nohighlight">\(x\)</span> such that <span class="math notranslate nohighlight">\(14x \equiv 1 \pmod{23}\)</span>. This is equivalent to finding integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> such that <span class="math notranslate nohighlight">\(14x + 23y = 1\)</span>.</p>
+<ol class="arabic">
+<li><p>Compute the quotients via EA:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{aligned}
+            23 &amp;= 1 \cdot 14 + 9 \\
+            14 &amp;= 1 \cdot 9  + 5 \\
+            9  &amp;= 1 \cdot 5  + 4 \\
+            5  &amp;= 1 \cdot 4  + 1 \\
+            4  &amp;= 4 \cdot 1  + 0
+    \end{aligned}
+    \end{split}\]</div>
+</li>
+<li><p>Complete the EEA table:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+    \begin{array}{c|c|c|c|c}
+        \text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+        \hline
+        0 &amp; -  &amp; 23 &amp; 0   &amp; 1   \\
+        1 &amp; -  &amp; 14 &amp; 1   &amp; 0   \\
+        2 &amp; 1  &amp; 9  &amp; -1  &amp; 1   \\
+        3 &amp; 1  &amp; 5  &amp; 2   &amp; -1  \\
+        4 &amp; 1  &amp; 4  &amp; -3  &amp; 2   \\
+        5 &amp; 1  &amp; 1  &amp; 5   &amp; -3  \\
+        6 &amp; 4  &amp; 0  &amp; -23 &amp; 14  \\
+        \end{array}
+    \end{split}\]</div>
+</li>
+</ol>
+<p>It follows that <span class="math notranslate nohighlight">\(5 \cdot 14 + 23 \cdot (-3) = 1\)</span> and hence <span class="math notranslate nohighlight">\(5 \cdot 14 \equiv 1 \pmod{23}\)</span>. Therefore, <span class="math notranslate nohighlight">\(14^{-1} \equiv 5 \pmod{23}\)</span>.</p>
+</section>
+</section>
+<section id="number-theory">
+<h2>Number Theory<a class="headerlink" href="#number-theory" title="Link to this heading">#</a></h2>
+<p>We will need some elementary number theory.</p>
+<p><strong>Fact.</strong> Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and let <span class="math notranslate nohighlight">\(a\)</span> be coprime to <span class="math notranslate nohighlight">\(p\)</span> (<span class="math notranslate nohighlight">\(\gcd(a,p) = 1\)</span>). Then there is a number <span class="math notranslate nohighlight">\(b\)</span> such that <span class="math notranslate nohighlight">\(a \cdot b \equiv 1 \pmod{p}\)</span>.</p>
+<p>The following is known as <strong>Fermat’s Little Theorem</strong>.</p>
+<p><strong>Thm.</strong> Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and let <span class="math notranslate nohighlight">\(a\)</span> be coprime to <span class="math notranslate nohighlight">\(p\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+a^{p-1} \equiv 1 \pmod{p}.
+\]</div>
+<p><strong>Proof.</strong> Consider the set <span class="math notranslate nohighlight">\(\{a,\, 2a,\, \ldots,\, (p-1)a\}\)</span>. No element in this set is zero, and all are distinct. As such, <span class="math notranslate nohighlight">\(\{a,\, 2a,\, \ldots,\, (p-1)a\} \pmod{p} \equiv \{1,\, 2,\, \ldots,\, p-1\}\)</span>. Now consider:</p>
+<div class="math notranslate nohighlight">
+\[
+a \cdot 2a \cdots (p-1)a \equiv 1 \cdot 2 \cdots (p-1) \pmod{p}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad (p-1)!\; a^{p-1} \equiv (p-1)! \pmod{p}.
+\]</div>
+<p>Now, by above, there exists a number <span class="math notranslate nohighlight">\(b\)</span> such that <span class="math notranslate nohighlight">\(b \cdot (p-1)! \equiv 1 \pmod{p}\)</span>, since <span class="math notranslate nohighlight">\(p\)</span> cannot divide <span class="math notranslate nohighlight">\((p-1)!\)</span> because <span class="math notranslate nohighlight">\(p\)</span> is prime. Hence:</p>
+<div class="math notranslate nohighlight">
+\[
+b \cdot (p-1)!\; a^{p-1} \equiv b \cdot (p-1)! \pmod{p}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Rightarrow \quad a^{p-1} \equiv 1 \pmod{p}. \qquad \square
+\]</div>
+</section>
+<section id="try-it-in-python">
+<h2>Try it in Python<a class="headerlink" href="#try-it-in-python" title="Link to this heading">#</a></h2>
+<p>The Extended Euclidean Algorithm, with the table for <span class="math notranslate nohighlight">\(22^{-1} \pmod{31}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">eea</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (g, x, y) with a*x + b*y = g = gcd(a, b), printing the table."""</span>
+    <span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'q'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}{</span><span class="s1">'r'</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}{</span><span class="s1">'x'</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}{</span><span class="s1">'y'</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'-'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}{</span><span class="n">r0</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">x0</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">y0</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="s1">'-'</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}{</span><span class="n">r1</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">x1</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">y1</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">r1</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">r0</span> <span class="o">//</span> <span class="n">r1</span>
+        <span class="n">r0</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">r1</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">y1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">q</span><span class="si">:</span><span class="s2">4</span><span class="si">}{</span><span class="n">r1</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">x1</span><span class="si">:</span><span class="s2">5</span><span class="si">}{</span><span class="n">y1</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r0</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span>
+
+<span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">eea</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"22*(</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">) + 31*(</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">, so the inverse of 22 mod 31 is </span><span class="si">{</span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">31</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   q    r    x    y
+   -   31    0    1
+   -   22    1    0
+   1    9   -1    1
+   2    4    3   -2
+   2    1   -7    5
+   4    0   31  -22
+22*(-7) + 31*(5) = 1, so the inverse of 22 mod 31 is 24
+</pre></div>
+</div>
+</div>
+</div>
+<p><a id="seminar"></a></p>
+</section>
+<section id="seminar-prime-factorisation-euler-s-phi-function-and-the-euclidean-algorithm">
+<h2>Seminar: Prime Factorisation, Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> Function and the Euclidean Algorithm<a class="headerlink" href="#seminar-prime-factorisation-euler-s-phi-function-and-the-euclidean-algorithm" title="Link to this heading">#</a></h2>
+<p>Try each question first, then open its solution to check.</p>
+<section id="question-1">
+<h3>Question 1<a class="headerlink" href="#question-1" title="Link to this heading">#</a></h3>
+<p>Determine the prime factorisation of</p>
+<div class="math notranslate nohighlight">
+\[
+1{,}518{,}735{,}400.
+\]</div>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+1{,}518{,}735{,}400 &amp;= 15{,}187{,}354 \times 100 \\
+&amp;= 15{,}187{,}354 \cdot 2^2 \cdot 5^2.
+\end{aligned}
+\end{split}\]</div>
+<p>Now divide out one more 2, and then continue with 3, 7, etc.:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+&amp;= 7{,}593{,}677 \cdot 2^3 \cdot 5^2 \\
+&amp;= 22{,}139 \cdot 2^3 \cdot 5^2 \cdot 7^3 \\
+&amp;= 131 \cdot 2^3 \cdot 5^2 \cdot 7^3 \cdot 13^2 \\
+&amp;= 2^3 \cdot 5^2 \cdot 7^3 \cdot 13^2 \cdot 131.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-2">
+<h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
+<p>Determine <span class="math notranslate nohighlight">\(\phi(1{,}518{,}735{,}400)\)</span>, and give your answers in prime factorised form.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\phi(2^3)\,\phi(5^2)\,\phi(7^3)\,\phi(13^2)\,\phi(131)
+&amp;= (2^3 - 2^2)(5^2 - 5)(7^3 - 7^2)(13^2 - 13)(130) \\
+&amp;= 2^4 \cdot 5 \cdot 2 \cdot 3 \cdot 7^2 \cdot 13 \cdot (2^2 \cdot 3)(2 \cdot 5 \cdot 13) \\
+&amp;= 2^8 \cdot 3^2 \cdot 5^2 \cdot 7^2 \cdot 13^2.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-3">
+<h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
+<p>What is <span class="math notranslate nohighlight">\(\phi(16{,}141{,}806{,}000)\)</span>?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[
+16{,}141{,}806{,}000 = 2^4 \cdot 3^2 \cdot 5^3 \cdot 17^2 \cdot 29 \cdot 107.
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\phi(16{,}141{,}806{,}000)
+&amp;= \phi(2^4 \cdot 3^2 \cdot 5^3 \cdot 17^2 \cdot 29 \cdot 107) \\
+&amp;= (2^4 - 2^3)(3^2 - 3)(5^3 - 5^2)(17^2 - 17)(28)(106) \\
+&amp;= 8 \cdot 6 \cdot 100 \cdot 272 \cdot 28 \cdot 106 \\
+&amp;= 2^3 \cdot (2 \cdot 3) \cdot (2^2 \cdot 5^2) \cdot (2^4 \cdot 17) \cdot (2^2 \cdot 7) \cdot (2 \cdot 53) \\
+&amp;= 2^{13} \cdot 3 \cdot 5^2 \cdot 7 \cdot 17 \cdot 53.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-4">
+<h3>Question 4<a class="headerlink" href="#question-4" title="Link to this heading">#</a></h3>
+<p>Determine <span class="math notranslate nohighlight">\(\phi(205{,}876{,}800)\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[
+205{,}876{,}800 = 2^6 \cdot 3^2 \cdot 5^2 \cdot 17 \cdot 29^2.
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\phi(205{,}876{,}800)
+&amp;= (2^6 - 2^5)(3^2 - 3)(5^2 - 5)(16)(29^2 - 29) \\
+&amp;= 32 \cdot 6 \cdot 20 \cdot 16 \cdot 29 \cdot 28 \\
+&amp;= 2^5 \cdot 2 \cdot 3 \cdot 2^2 \cdot 5 \cdot 2^4 \cdot 29 \cdot 2^2 \cdot 7 \\
+&amp;= 2^{14} \cdot 3 \cdot 5 \cdot 7 \cdot 29.
+\end{aligned}
+\end{split}\]</div>
+</details></section>
+<section id="question-5">
+<h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
+<p>We have it that</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(p^n) = p^n - p^{n-1}, \qquad p \text{ prime.}
+\]</div>
+<p>Can you prove this result?</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Extension of a result from class: <span class="math notranslate nohighlight">\(\phi(p^n)\)</span>. Here we consider the statement: for a number not to be relatively prime to <span class="math notranslate nohighlight">\(p\)</span>, it must be divisible by <span class="math notranslate nohighlight">\(p\)</span>. We therefore need to consider the set <span class="math notranslate nohighlight">\(\{1, 2, 3, \ldots, p^n - 1\}\)</span>, noting that there are <span class="math notranslate nohighlight">\(p^{n-1} - 1\)</span> values divisible by <span class="math notranslate nohighlight">\(p\)</span>: <span class="math notranslate nohighlight">\(\{p, 2p, 3p, \ldots, (p^{n-1}-1)p\}\)</span>. Thus we find:</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(p^n) = (p^n - 1) - (p^{n-1} - 1) = p^n - p^{n-1}.
+\]</div>
+</details></section>
+<section id="question-6">
+<h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
+<p>Use the Euclidean algorithm to compute <span class="math notranslate nohighlight">\(\gcd(203,\, 59)\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(\gcd(203, 59)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+203 &amp;= 3 \cdot 59 + 26 \\
+59 &amp;= 2 \cdot 26 + 7 \\
+26 &amp;= 3 \cdot 7 + 5 \\
+7 &amp;= 1 \cdot 5 + 2 \\
+5 &amp;= 2 \cdot 2 + 1 \\
+2 &amp;= 2 \cdot 1 + 0
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore \gcd(203, 59) = 1\)</span>.</p>
+</details></section>
+<section id="question-7">
+<h3>Question 7<a class="headerlink" href="#question-7" title="Link to this heading">#</a></h3>
+<p>Use the Extended Euclidean algorithm to compute <span class="math notranslate nohighlight">\(59^{-1} \pmod{203}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p>EEA: <span class="math notranslate nohighlight">\(59^{-1} \pmod{203}\)</span>.</p>
+<p>[<span class="math notranslate nohighlight">\(59x + 203y = \gcd(203, 59) \Rightarrow 59x + 203y = 1 \Rightarrow 59x \equiv 1 \pmod{203}\)</span>]</p>
+<p>Using EEA:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 203 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 59 &amp; 1 &amp; 0 \\
+2 &amp; 3 &amp; 26 &amp; -3 &amp; 1 \\
+3 &amp; 2 &amp; 7 &amp; 7 &amp; -2 \\
+4 &amp; 3 &amp; 5 &amp; -24 &amp; 7 \\
+5 &amp; 1 &amp; 2 &amp; 31 &amp; -9 \\
+6 &amp; 2 &amp; 1 &amp; -86 &amp; 25 \\
+7 &amp; 2 &amp; 0 &amp; &amp; \\
+\end{array}
+\end{split}\]</div>
+<p>We see <span class="math notranslate nohighlight">\(59 \cdot (-86) + 203 \cdot 25 = 1\)</span>.</p>
+<p>So <span class="math notranslate nohighlight">\(59 \cdot (-86) \equiv 1 \pmod{203}\)</span>, hence <span class="math notranslate nohighlight">\(59^{-1} \equiv -86 \equiv 117 \pmod{203}\)</span>.</p>
+</details></section>
+<section id="question-8">
+<h3>Question 8<a class="headerlink" href="#question-8" title="Link to this heading">#</a></h3>
+<p>Compute <span class="math notranslate nohighlight">\(\gcd(23,\, 108)\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+108 &amp;= 4 \cdot 23 + 16 \\
+23 &amp;= 1 \cdot 16 + 7 \\
+16 &amp;= 2 \cdot 7 + 2 \\
+7 &amp;= 3 \cdot 2 + 1.
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore \gcd(23, 108) = 1\)</span>.</p>
+</details></section>
+<section id="question-9">
+<h3>Question 9<a class="headerlink" href="#question-9" title="Link to this heading">#</a></h3>
+<p>Determine <span class="math notranslate nohighlight">\(23^{-1} \pmod{108}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(23^{-1} \pmod{108}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 108 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 23 &amp; 1 &amp; 0 \\
+2 &amp; 4 &amp; 16 &amp; -4 &amp; 1 \\
+3 &amp; 1 &amp; 7 &amp; 5 &amp; -1 \\
+4 &amp; 2 &amp; 2 &amp; -14 &amp; 3 \\
+5 &amp; 3 &amp; 1 &amp; 47 &amp; -10 \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore 23 \cdot 47 + (-10) \cdot 108 = 1\)</span>, so <span class="math notranslate nohighlight">\(23 \cdot 47 \equiv 1 \pmod{108}\)</span>, hence <span class="math notranslate nohighlight">\(23^{-1} \equiv 47 \pmod{108}\)</span>.</p>
+</details></section>
+<section id="question-10">
+<h3>Question 10<a class="headerlink" href="#question-10" title="Link to this heading">#</a></h3>
+<p>Compute <span class="math notranslate nohighlight">\(\gcd(108,\, 239)\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(\gcd(108, 239)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+239 &amp;= 2 \cdot 108 + 23 \\
+108 &amp;= 4 \cdot 23 + 16 \\
+23 &amp;= 1 \cdot 16 + 7 \\
+16 &amp;= 2 \cdot 7 + 2 \\
+7 &amp;= 3 \cdot 2 + 1 \\
+2 &amp;= 2 \cdot 1 + 0
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore \gcd(108, 239) = 1\)</span>.</p>
+</details></section>
+<section id="question-11">
+<h3>Question 11<a class="headerlink" href="#question-11" title="Link to this heading">#</a></h3>
+<p>Determine <span class="math notranslate nohighlight">\(108^{-1} \pmod{239}\)</span>.</p>
+<details>
+<summary><b>Show solution</b></summary>
+<p><span class="math notranslate nohighlight">\(108^{-1} \pmod{239}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{array}{ccccc}
+\text{index} &amp; q_i &amp; r_i &amp; x_i &amp; y_i \\
+\hline
+0 &amp; - &amp; 239 &amp; 0 &amp; 1 \\
+1 &amp; - &amp; 108 &amp; 1 &amp; 0 \\
+2 &amp; 2 &amp; 23 &amp; -2 &amp; 1 \\
+3 &amp; 4 &amp; 16 &amp; 9 &amp; -4 \\
+4 &amp; 1 &amp; 7 &amp; -11 &amp; 5 \\
+5 &amp; 2 &amp; 2 &amp; 31 &amp; -14 \\
+6 &amp; 3 &amp; 1 &amp; -104 &amp; 47 \\
+7 &amp; 2 &amp; 0 &amp; &amp; \\
+\end{array}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(\therefore 108 \cdot (-104) + 239 \cdot (47) = 1\)</span>, so <span class="math notranslate nohighlight">\(108 \cdot (-104) \equiv 1 \pmod{239}\)</span>, hence <span class="math notranslate nohighlight">\(108^{-1} \equiv -104 \equiv 135 \pmod{239}\)</span>.</p>
+</details></section>
+<section id="question-12">
+<h3>Question 12<a class="headerlink" href="#question-12" title="Link to this heading">#</a></h3>
+<p>Determine <span class="math notranslate nohighlight">\(\gcd(142,\, 336)\)</span>.</p>
+<p><em>Solution to follow.</em></p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./topics"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="07-one-time-pad.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7. Monoalphabetic or Polyalphabetic? One-Time Pads</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="09-rsa.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">9. RSA Done Efficiently</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rsa-cryptosystem">RSA Cryptosystem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eulers-phi-phi-function">Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> (Phi) Function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclids-algorithm">Euclid’s Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#application-of-eea-finding-inverses">Application of EEA: Finding Inverses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#number-theory">Number Theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-it-in-python">Try it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seminar-prime-factorisation-euler-s-phi-function-and-the-euclidean-algorithm">Seminar: Prime Factorisation, Euler’s <span class="math notranslate nohighlight">\(\phi\)</span> Function and the Euclidean Algorithm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-1">Question 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-2">Question 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-3">Question 3</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-4">Question 4</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-5">Question 5</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-6">Question 6</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-7">Question 7</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-8">Question 8</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-9">Question 9</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-10">Question 10</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-11">Question 11</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#question-12">Question 12</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr Colin Wilmott
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

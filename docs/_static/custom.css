@@ -1,0 +1,8 @@
+/* A wider column and slightly smaller code, so that long lines fit. */
+.bd-main .bd-content .bd-article-container { max-width: 56rem; }
+div.cell pre { font-size: 0.8rem; }
+/* The hidden seminar solutions. */
+.bd-article details:has(> summary) { border-left: 3px solid #1f5f99; padding: .2rem 0 .2rem 1rem; margin: 1rem 0 2rem; }
+.bd-article details > summary { color: #1f5f99; cursor: pointer; }
+.bd-article details[open] > summary { margin-bottom: 1rem; }
+.bd-article img[src*="bloch-sphere"] { max-width: 340px; display: block; margin: auto; }
