@@ -675,8 +675,14 @@ m \equiv x^d &amp;\equiv 5859^3 \pmod{11413} \\
 <section id="question-5">
 <h3>Question 5<a class="headerlink" href="#question-5" title="Link to this heading">#</a></h3>
 <p>Write down the state of a general qubit.</p>
-<p><em>Solution to follow.</em></p>
-</section>
+<details>
+<summary><b>Show solution</b></summary>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vert \psi\rangle = \alpha\vert 0\rangle + \beta\vert 1\rangle = \begin{pmatrix}\alpha \\ \beta\end{pmatrix},
+\qquad \alpha, \beta \in \mathbb{C}, \qquad |\alpha|^2 + |\beta|^2 = 1.
+\end{split}\]</div>
+</details></section>
 <section id="question-6">
 <h3>Question 6<a class="headerlink" href="#question-6" title="Link to this heading">#</a></h3>
 <p>Explain quantum measurement by measuring the following qubit</p>
@@ -685,8 +691,31 @@ m \equiv x^d &amp;\equiv 5859^3 \pmod{11413} \\
 \tfrac{1}{\sqrt{2}}\vert 0\rangle  + \tfrac{1}{\sqrt{2}}\vert 1\rangle
 \]</div>
 <p>in the <span class="math notranslate nohighlight">\(\{\vert 0\rangle ,\, \vert 1\rangle \}\)</span> basis.</p>
-<p><em>Solution to follow.</em></p>
-</section>
+<details>
+<summary><b>Show solution</b></summary>
+<p>Here <span class="math notranslate nohighlight">\(\alpha = \beta = \tfrac{1}{\sqrt{2}}\)</span>. The measurement operators are <span class="math notranslate nohighlight">\(P_0 = \vert 0\rangle\langle 0\vert\)</span> and <span class="math notranslate nohighlight">\(P_1 = \vert 1\rangle\langle 1\vert\)</span>.</p>
+<p><strong>Outcome for <span class="math notranslate nohighlight">\(P_0\)</span>:</strong> this happens with probability</p>
+<div class="math notranslate nohighlight">
+\[
+\langle \psi\vert P_0^\dagger P_0\vert \psi\rangle = |\alpha|^2 = \tfrac{1}{2},
+\]</div>
+<p>and the state after measurement is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_0\vert \psi\rangle}{\sqrt{\langle \psi\vert P_0^\dagger P_0\vert \psi\rangle}} = \frac{\tfrac{1}{\sqrt{2}}\vert 0\rangle}{\sqrt{1/2}} = \vert 0\rangle.
+\]</div>
+<p><strong>Outcome for <span class="math notranslate nohighlight">\(P_1\)</span>:</strong> this happens with probability</p>
+<div class="math notranslate nohighlight">
+\[
+\langle \psi\vert P_1^\dagger P_1\vert \psi\rangle = |\beta|^2 = \tfrac{1}{2},
+\]</div>
+<p>and the state after measurement is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{P_1\vert \psi\rangle}{\sqrt{\langle \psi\vert P_1^\dagger P_1\vert \psi\rangle}} = \frac{\tfrac{1}{\sqrt{2}}\vert 1\rangle}{\sqrt{1/2}} = \vert 1\rangle.
+\]</div>
+<p>So the qubit collapses to <span class="math notranslate nohighlight">\(\vert 0\rangle\)</span> or <span class="math notranslate nohighlight">\(\vert 1\rangle\)</span>, each <span class="math notranslate nohighlight">\(50\%\)</span> of the time, and the original state is destroyed.</p>
+</details></section>
 </section>
 </section>
 
