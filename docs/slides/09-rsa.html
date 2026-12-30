@@ -7230,6 +7230,8 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .jp-RenderedHTMLCommon img.figure { background: none !important; }
+.reveal .jp-RenderedHTMLCommon :is(pre, pre code) { background: none !important; }
 </style>
 <script>
 window.MathJax = {
@@ -7244,7 +7246,7 @@ window.MathJax = {
 <main>
 <div class="reveal">
 <div class="slides"><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-00">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-000">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7256,136 +7258,496 @@ window.MathJax = {
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-01">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Large-powers">Large powers<a class="anchor-link" href="#Large-powers">¶</a></h2><p>RSA needs $x^e \pmod n$, without the numbers getting too big. Square repeatedly, reducing each time.</p>
+<h2 id="Efficient-Encryption-and-Decryption">Efficient Encryption and Decryption<a class="anchor-link" href="#Efficient-Encryption-and-Decryption">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The final aspect to understanding all the main components to RSA is to understand how encryption and decryption can be done efficiently.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-003">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Example.</strong> $3^{26} \pmod 7$:</p>
-<p>$$3^2 \equiv 2, \qquad 3^4 \equiv 2^2 = 4, \qquad 3^8 \equiv 4^2 \equiv 2, \qquad 3^{16} \equiv 2^2 = 4$$</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-03">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Since $26 = 16 + 8 + 2$,</p>
-<p>$$3^{26} = 3^{16} \cdot 3^8 \cdot 3^2 \equiv 4 \cdot 2 \cdot 2 \equiv 2 \pmod 7$$</p>
+<p>Recall that we are seeking to perform</p>
+<p>$$
+x^e \pmod{n} \qquad \left(\text{also similarly } y^d \pmod{n}\right)
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-04">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-004">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Euler's-theorem">Euler's theorem<a class="anchor-link" href="#Euler's-theorem">¶</a></h2><div class="box thm">
-<p>If $\gcd(a, n) = 1$, then $a^{\phi(n)} \equiv 1 \pmod n$.</p>
+<h2 id="Modular-Exponentiation">Modular Exponentiation<a class="anchor-link" href="#Modular-Exponentiation">¶</a></h2>
 </div>
-<p>When $n = p$ is prime, $\phi(p) = p - 1$ and this is Fermat's little theorem:</p>
-<p>$$a^{p-1} \equiv 1 \pmod p$$</p>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-005">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>This technique is used to calculate $x^e \pmod{n}$ without letting the numbers get too big.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Calculate:</p>
+<p>$$
+\begin{aligned}
+    x^2    &amp;\equiv y_1 \pmod{n} \\
+    x^4    &amp;\equiv (y_1)^2 \equiv y_2 \pmod{n} \\
+    x^8    &amp;\equiv (y_2)^2 \equiv y_3 \pmod{n} \\
+           &amp;\text{and so forth,}
+\end{aligned}
+$$</p>
+<p>until we have the powers required to make $x^e$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Example:-$3%5E%7B26%7D-%5Cpmod%7B7%7D$">Example: $3^{26} \pmod{7}$<a class="anchor-link" href="#Example:-$3%5E%7B26%7D-%5Cpmod%7B7%7D$">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Example.</strong> Determine $3^{26} \pmod{7}$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-009">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Compute the following:</p>
+<p>$$
+\begin{aligned}
+    x^2  &amp;: 3^2  \pmod{7} \equiv 2 \pmod{7} \\
+    x^4  &amp;: 2^2  \pmod{7} \equiv 4 \pmod{7} \\
+    x^8  &amp;: 4^2  \pmod{7} \equiv 2 \pmod{7} \\
+    x^{16} &amp;: 2^2 \pmod{7} \equiv 4 \pmod{7}.
+\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Example:-$3%5E%7B26%7D-%5Cpmod%7B7%7D$-(continued)">Example: $3^{26} \pmod{7}$ (continued)<a class="anchor-link" href="#Example:-$3%5E%7B26%7D-%5Cpmod%7B7%7D$-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Since $26 = 16 + 8 + 2$, we have</p>
+<p>$$
+3^{26} = 3^2 \cdot 3^8 \cdot 3^{16} \equiv 2 \cdot 2 \cdot 4 \pmod{7} \equiv 2 \pmod{7}.
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\therefore \quad 3^{26} \pmod{7} \equiv 2 \pmod{7}.
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>NB</strong> Another technique called ‘Square and Multiply’ exists for deciding $x^e \pmod{n}$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-014">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Next, we consider why RSA works. We will need some elementary number theory.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-015">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Euler%E2%80%99s-Theorem-and-Fermat%E2%80%99s-Little-Theorem">Euler’s Theorem and Fermat’s Little Theorem<a class="anchor-link" href="#Euler%E2%80%99s-Theorem-and-Fermat%E2%80%99s-Little-Theorem">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Last day, we introduced Euler’s $\phi$-function. Recall $\phi(n)$ is the number of integers $1 \leq a \leq n$ such that $\gcd(a, n) = 1$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>We have the following:</p>
+<p><strong>Euler’s Theorem.</strong> If $\gcd(a, n) = 1$, then</p>
+<p>$$
+a^{\phi(n)} \equiv 1 \pmod{n}.
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Fermat%E2%80%99s-Little-Theorem">Fermat’s Little Theorem<a class="anchor-link" href="#Fermat%E2%80%99s-Little-Theorem">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Fermat’s Little Theorem.</strong> Let $p$ be an odd prime and let $a$ be coprime to $p$. Then</p>
+<p>$$
+a^{p-1} \equiv 1 \pmod{p}.
+$$</p>
 </div>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Why-RSA-works">Why RSA works<a class="anchor-link" href="#Why-RSA-works">¶</a></h2><p>We want $(x^e)^d \equiv x \pmod n$.</p>
+<h2 id="Proof-of-Fermat%E2%80%99s-Little-Theorem">Proof of Fermat’s Little Theorem<a class="anchor-link" href="#Proof-of-Fermat%E2%80%99s-Little-Theorem">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Proof.</strong> Consider the set $\{a,\, 2a,\, \ldots,\, (p-1)a\}$. No element of this set is zero, and all are distinct (left as an exercise). As such,</p>
+<p>$$
+\{a,\, 2a,\, \ldots,\, (p-1)a \pmod{p}\} \equiv \{1,\, 2,\, \ldots,\, p-1\}.
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Since $ed \equiv 1 \pmod{\phi(n)}$, write $ed = 1 + k\,\phi(n)$. Then</p>
+<p>Now consider:</p>
+<p>$$
+a \cdot 2a \cdots (p-1)a \equiv 1 \cdot 2 \cdots (p-1) \pmod{p}
+$$</p>
 </div>
 </div>
 </div>
 </div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$$x^{ed} \equiv x^{k\phi(n)} \cdot x \equiv \left(x^{\phi(n)}\right)^k \cdot x \equiv 1^k \cdot x \equiv x \pmod n \qquad \square$$</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-08">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>This uses $\gcd(x, n) = 1$, which is almost certain when $p$ and $q$ are large.</p>
+<p>$$
+\Rightarrow \quad (p-1)!\; a^{p-1} \equiv (p-1)! \pmod{p}.
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-09">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Why-is-RSA-secure?">Why is RSA secure?<a class="anchor-link" href="#Why-is-RSA-secure?">¶</a></h2><p>Factoring $n$ is very difficult, and finding $\phi(n)$ or $d$ is just as hard.</p>
+<h2 id="Proof-of-Fermat%E2%80%99s-Little-Theorem-(continued)">Proof of Fermat’s Little Theorem (continued)<a class="anchor-link" href="#Proof-of-Fermat%E2%80%99s-Little-Theorem-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Since $p$ is prime, there exists a number $b$ such that $b \cdot (p-1)! \equiv 1 \pmod{p}$. Hence</p>
+<p>$$
+b \cdot (p-1)!\; a^{p-1} \equiv b \cdot (p-1)! \pmod{p}
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>If we knew $\phi(n)$, then</p>
-<p>$$n - \phi(n) + 1 = p + q$$</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-11">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>so $p$ and $q$ are the roots of $x^2 - (p+q)x + n$:</p>
-<p>$$p, q = \frac{(p+q) \pm \sqrt{(p+q)^2 - 4n}}{2}$$</p>
+<p>$$
+\Rightarrow \quad a^{p-1} \equiv 1 \pmod{p}. \qquad \square
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Why-RSA-Works">Why RSA Works<a class="anchor-link" href="#Why-RSA-Works">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Now, we must verify that RSA is a valid encryption algorithm. That is, we want to show:</p>
+<p>$$
+D_{n,d}\!\left(E_{n,e}(x)\right) = D_{n,d}(x^e \bmod n) = x^{ed} \pmod{n} = x \pmod{n}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Why-RSA-Works:-Proof">Why RSA Works: Proof<a class="anchor-link" href="#Why-RSA-Works:-Proof">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>RSA decryption:</strong> $x \equiv c^d \pmod{n}$, where $x$ is the plaintext and $c$ is the ciphertext.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-031">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Proof.</strong> Since $de \equiv 1 \pmod{\phi(n)}$, we can find an integer $k$ such that</p>
+<p>$$
+de = 1 + k\,\phi(n) \quad \text{for some } k.
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-032">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Why-RSA-Works:-Proof-(continued)">Why RSA Works: Proof (continued)<a class="anchor-link" href="#Why-RSA-Works:-Proof-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Now, we have the following:</p>
+<p>$$
+\begin{aligned}
+    x^{ed} &amp;\equiv x^{k\phi(n)+1} \pmod{n} \\
+           &amp;\equiv x^{k\phi(n)} \cdot x \pmod{n} \\
+           &amp;\equiv \left(x^{\phi(n)}\right)^k \cdot x \pmod{n} \\
+           &amp;\equiv 1^k \cdot x \pmod{n} \\
+           &amp;\equiv x \pmod{n}
+\end{aligned}
+$$</p>
+<p>which proves the encryption scheme is valid provided $\gcd(x, n) = 1$.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-034">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>NB</strong> Since you are picking primes, the probability that $\gcd(x,n) = 1$ is quite high. For 20-digit primes, the probability is roughly $1 - 10^{-20}$ that $\gcd(x,n) = 1$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Why-is-RSA-Secure?">Why is RSA Secure?<a class="anchor-link" href="#Why-is-RSA-Secure?">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Factoring $n$ is very difficult, and finding $\phi(n)$ or $d$ is just as hard. If we know $\phi(n)$ or $d$, then we can factor $n$. Why? Suppose we know that $n = pq$ and $\phi(n)$. Then:</p>
+<p>$$
+n - \phi(n) + 1 = pq - (p-1)(q-1) + 1 = p + q.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Why-is-RSA-Secure?-(continued)">Why is RSA Secure? (continued)<a class="anchor-link" href="#Why-is-RSA-Secure?-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The roots of $x^2 - (n - \phi(n) + 1)x + n$, that is,</p>
+<p>$$
+x^2 - (n - \phi(n) + 1)x + n = x^2 - (p+q)x + pq = (x-p)(x-q),
+$$</p>
+<p>are $p$ and $q$, and are given by the quadratic formula:</p>
+<p>$$
+p,\, q = \frac{(p+q) \pm \sqrt{(p+q)^2 - 4pq}}{2}.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7395,7 +7757,7 @@ window.MathJax = {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09-13">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09-040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7430,22 +7792,6 @@ window.MathJax = {
 p, q = 113 101
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09-14">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Repeated squaring makes RSA practical</li>
-<li>Euler's theorem shows that decryption undoes encryption</li>
-<li>Knowing $\phi(n)$ is as good as factoring $n$</li>
-</ul>
-<p><strong>Seminar:</strong> RSA and number theory</p>
 </div>
 </div>
 </div>

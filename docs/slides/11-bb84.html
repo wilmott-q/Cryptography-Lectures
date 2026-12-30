@@ -7230,6 +7230,8 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .jp-RenderedHTMLCommon img.figure { background: none !important; }
+.reveal .jp-RenderedHTMLCommon :is(pre, pre code) { background: none !important; }
 </style>
 <script>
 window.MathJax = {
@@ -7244,7 +7246,7 @@ window.MathJax = {
 <main>
 <div class="reveal">
 <div class="slides"><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-00">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-000">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7256,288 +7258,506 @@ window.MathJax = {
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-01">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-problem">The problem<a class="anchor-link" href="#The-problem">¶</a></h2><p>The one-time pad is unbreakable, if Alice and Bob share a secret random key.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Message</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">1</td>
-</tr>
-<tr>
-<td style="text-align:left">Secret key</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-</tr>
-<tr>
-<td style="text-align:left">Encrypted</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-</tr>
-</tbody>
-</table>
+<h2 id="Sharing-a-One-Time-Key">Sharing a One-Time Key<a class="anchor-link" href="#Sharing-a-One-Time-Key">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Our communicating party, Alice and Bob, have an unbreakable code if they share identical random bits called a one-time secret key. While discussing the one-time pad in a classical setting, we pointed out the difficulties associated with exchanging these one-time secret keys.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-003">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>How can they share a key without meeting? In 1984, Charles Bennett and Gilles Brassard used quantum mechanics: <strong>BB84</strong>.</p>
+<p>In 1984, Gilles Brassard and Charles Bennett figured out a way to use quantum mechanics to distribute one-time secret keys without needing Alice and Bob to meet physically. Their algorithm has become known as the <strong>BB84 quantum key distribution algorithm</strong>.</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-03">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-004">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Two-bases">Two bases<a class="anchor-link" href="#Two-bases">¶</a></h2><table>
-<thead>
-<tr>
-<th style="text-align:left"></th>
-<th style="text-align:center">bit 0</th>
-<th style="text-align:center">bit 1</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Rectilinear $(R)$</td>
-<td style="text-align:center">$\rightarrow$</td>
-<td style="text-align:center">$\uparrow$</td>
-</tr>
-<tr>
-<td style="text-align:left">Diagonal $(D)$</td>
-<td style="text-align:center">$\nearrow$</td>
-<td style="text-align:center">$\nwarrow$</td>
-</tr>
-</tbody>
-</table>
-<p>$$\vert 0\rangle_D = \tfrac{1}{\sqrt2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad \vert 1\rangle_D = \tfrac{1}{\sqrt2}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$$</p>
+<h2 id="BB84-and-the-One-Time-Pad">BB84 and the One-Time Pad<a class="anchor-link" href="#BB84-and-the-One-Time-Pad">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-04">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-005">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li><strong>Same basis:</strong> Bob always gets Alice's bit</li>
-<li><strong>Different basis:</strong> there is a 50/50 chance that their bits differ</li>
-</ul>
-</div>
-</div>
-</div>
-</div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-05">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Steps-1-to-3">Steps 1 to 3<a class="anchor-link" href="#Steps-1-to-3">¶</a></h2><p>Alice picks random bits and random bases. Bob measures in random bases.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Bit number</th>
-<th style="text-align:center">1</th>
-<th style="text-align:center">2</th>
-<th style="text-align:center">3</th>
-<th style="text-align:center">4</th>
-<th style="text-align:center">5</th>
-<th style="text-align:center">6</th>
-<th style="text-align:center">7</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Alice's bits</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-</tr>
-<tr>
-<td style="text-align:left">Alice's basis</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">R</td>
-</tr>
-<tr>
-<td style="text-align:left">Sent</td>
-<td style="text-align:center">$\rightarrow$</td>
-<td style="text-align:center">$\nwarrow$</td>
-<td style="text-align:center">$\uparrow$</td>
-<td style="text-align:center">$\nearrow$</td>
-<td style="text-align:center">$\nwarrow$</td>
-<td style="text-align:center">$\rightarrow$</td>
-<td style="text-align:center">$\uparrow$</td>
-</tr>
-<tr>
-<td style="text-align:left">Bob's basis</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">D</td>
-</tr>
-<tr>
-<td style="text-align:left">Bob's bits</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center">0</td>
-</tr>
-</tbody>
-</table>
+<p>BB84 along with the one-time pad protocol is known as quantum cryptography. Recall:</p>
+<p>$$
+\begin{array}{r|cccccccc}
+\text{Original Message}  &amp; &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; \cdots \\
+\text{Secret Key}        &amp; \oplus &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; \cdots \\
+\hline
+\text{Encrypted Text}    &amp; &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; \cdots \\
+\end{array}
+$$</p>
 </div>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-006">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-4:-compare-bases">Step 4: compare bases<a class="anchor-link" href="#Step-4:-compare-bases">¶</a></h2><p>They announce their bases, not their bits, and keep the matches.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Bit number</th>
-<th style="text-align:center">1</th>
-<th style="text-align:center">2</th>
-<th style="text-align:center"><strong>3</strong></th>
-<th style="text-align:center"><strong>4</strong></th>
-<th style="text-align:center">5</th>
-<th style="text-align:center"><strong>6</strong></th>
-<th style="text-align:center">7</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Alice's basis</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center"><strong>R</strong></td>
-<td style="text-align:center"><strong>D</strong></td>
-<td style="text-align:center">D</td>
-<td style="text-align:center"><strong>R</strong></td>
-<td style="text-align:center">R</td>
-</tr>
-<tr>
-<td style="text-align:left">Bob's basis</td>
-<td style="text-align:center">D</td>
-<td style="text-align:center">R</td>
-<td style="text-align:center"><strong>R</strong></td>
-<td style="text-align:center"><strong>D</strong></td>
-<td style="text-align:center">R</td>
-<td style="text-align:center"><strong>R</strong></td>
-<td style="text-align:center">D</td>
-</tr>
-<tr>
-<td style="text-align:left">Agreed key</td>
-<td style="text-align:center"></td>
-<td style="text-align:center"></td>
-<td style="text-align:center">1</td>
-<td style="text-align:center">0</td>
-<td style="text-align:center"></td>
-<td style="text-align:center">0</td>
-<td style="text-align:center"></td>
-</tr>
-</tbody>
-</table>
+<h2 id="BB84-and-the-One-Time-Pad-(continued)">BB84 and the One-Time Pad (continued)<a class="anchor-link" href="#BB84-and-the-One-Time-Pad-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Public channel communication follows and the encrypted text is transmitted, becoming the received message. We have</p>
+<p>$$
+\begin{array}{r|cccccccc}
+\text{Received Message}  &amp; &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; \cdots \\
+\text{Secret Key}        &amp;  \oplus &amp; 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; \cdots \\
+\hline
+\text{Decrypted Message} &amp; &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 1 &amp; \cdots \\
+\end{array}
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-008">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>On average, half of the bits are kept.</p>
+<p>BB84 is a method to create a secure one-time key without the need of having the communicating party, Alice and Bob, to meet beforehand.</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Step-5:-check-for-Eve">Step 5: check for Eve<a class="anchor-link" href="#Step-5:-check-for-Eve">¶</a></h2><p>They reveal half of the agreed key and compare it.</p>
-<ul>
-<li>If the bits agree, they keep the other half. That is about $\tfrac14$ of the original bits</li>
-<li>If the bits don't agree, someone may have been listening</li>
-</ul>
+<h2 id="Two-Bases">Two Bases<a class="anchor-link" href="#Two-Bases">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-010">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The central idea is that Alice employs two different orthogonal bases:</p>
+<p><strong>Rectilinear</strong> $(R)$:</p>
+<p>$$
+\left\{
+\begin{aligned}
+    \vert 0\rangle _R &amp;= \begin{pmatrix}1\\0\end{pmatrix} = 0^\circ = \longrightarrow \text{ polarisation} \\
+    \vert 1\rangle _R &amp;= \begin{pmatrix}0\\1\end{pmatrix} = 90^\circ = \uparrow \text{ polarisation}
+\end{aligned}
+\right.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Two-Bases-(continued)">Two Bases (continued)<a class="anchor-link" href="#Two-Bases-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Diagonal</strong> $(D)$:</p>
+<p>$$
+\left\{
+\begin{aligned}
+    \vert 0\rangle _D &amp;= \tfrac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix} = 45^\circ = \nearrow \text{ polarisation} \\
+    \vert 1\rangle _D &amp;= \tfrac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix} = 135^\circ = \nwarrow \text{ polarisation}
+\end{aligned}
+\right.
+$$</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Creating-the-Shared-Secret">Creating the Shared Secret<a class="anchor-link" href="#Creating-the-Shared-Secret">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-014">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To create the shared secret, Alice first creates a string of bit values $\{0 \text{ or } 1\}$, and for each bit value, she prepares it using either the Rectilinear or Diagonal basis.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-09">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Eve has to measure to learn anything, and measuring disturbs the qubits.</p>
+<p>Consequently, each bit value is prepared in one of four possible polarisations (of light). Alice then communicates these polarisations (for example, by sending them down a fibre optic cable) to Bob.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Bob now must measure each of the incoming qubit polarisations by randomly measuring using either the Rectilinear or Diagonal basis.</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-Bennett-and-Brassard-Realised">What Bennett and Brassard Realised<a class="anchor-link" href="#What-Bennett-and-Brassard-Realised">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Bennett and Brassard realised the following:</p>
+<ol>
+<li>If Alice prepares her polarisations and Bob measures these polarisations using the same basis as Alice prepared each in, then their bit values will always be the same.</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ol start="2">
+<li>If Alice prepares her polarisations in one basis and Bob measures these polarisations in a different/other basis, then there is a 50/50 chance their bit values will differ.</li>
+</ol>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-020">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-BB84-Protocol">The BB84 Protocol<a class="anchor-link" href="#The-BB84-Protocol">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Step 1:</strong> Alice prepares a random $n$-bit string (e.g. by flipping a coin $n$ times).</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-022">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Step 2:</strong> For each of these $n$ bits, Alice randomly decides (another coin toss) between the Rectilinear and Diagonal bases. Alice then creates her $n$ polarisations.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-023">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><em>Example:</em></p>
+<p>$$
+\begin{array}{r|ccccccc}
+\text{Bit number}          &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+\hline
+\text{Alice's bits}        &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Basis used}          &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Prepared Polarisation} &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\end{array}
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-3:-Bob-Measures">Step 3: Bob Measures<a class="anchor-link" href="#Step-3:-Bob-Measures">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Step 3:</strong> Alice sends the polarisations to Bob. For each incoming polarisation, Bob decides on a measurement basis.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\begin{array}{r|ccccccc}
+\text{Bit number}            &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\
+\hline
+\text{Alice's bits}          &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Basis used}            &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Prepared Polarisation} &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\text{Bob's Measurements}    &amp; D &amp; R &amp; R &amp; D &amp; R &amp; R &amp; D \\
+\text{Bob's Result}          &amp; \nearrow &amp; \rightarrow &amp; \uparrow &amp; \nearrow &amp; \uparrow &amp; \rightarrow &amp; \nearrow \\
+\text{Bob's Bits}            &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+\end{array}
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="How-Often-Do-They-Agree?">How Often Do They Agree?<a class="anchor-link" href="#How-Often-Do-They-Agree?">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For about half of the time, Bob’s measurement basis will be the same as Alice’s preparation basis. In this case, their qubit polarisations and bit values will be identical.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>For the other half of the time, their bases will differ.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Overall, on average, three quarters of Bob’s bits equal Alice’s: the half with matching bases always agree, and half of the rest agree by chance.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-031">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-4:-Compare-Bases">Step 4: Compare Bases<a class="anchor-link" href="#Step-4:-Compare-Bases">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-032">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Step 4:</strong> Bob and Alice publicly compare which of the bases they used for each polarisation. Where they differ, they ignore that bit value. On average, they should discard half of their bits.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-4:-Compare-Bases-(continued)">Step 4: Compare Bases (continued)<a class="anchor-link" href="#Step-4:-Compare-Bases-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-034">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\begin{array}{r|ccccccc}
+\text{Bit number}            &amp; 1 &amp; 2 &amp; \boxed{3} &amp; \boxed{4} &amp; 5 &amp; \boxed{6} &amp; 7 \\
+\hline
+\text{Alice's bits}          &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+\text{Preparation Basis}     &amp; R &amp; D &amp; R &amp; D &amp; D &amp; R &amp; R \\
+\text{Polarisation}          &amp; \rightarrow &amp; \nwarrow &amp; \uparrow &amp; \nearrow &amp; \nwarrow &amp; \rightarrow &amp; \uparrow \\
+\text{Bob's Measurement}     &amp; D &amp; R &amp; R &amp; D &amp; R &amp; R &amp; D \\
+\text{Bob's Result}          &amp; \nearrow &amp; \rightarrow &amp; \uparrow &amp; \nearrow &amp; \uparrow &amp; \rightarrow &amp; \nearrow \\
+\text{Bob's Bits}            &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\
+\hline
+\text{Agreed Key}            &amp;   &amp;   &amp; 1 &amp; 0 &amp;   &amp; 0 &amp; \cdots \\
+\end{array}
+$$</p>
+<p>(Boxed columns indicate matching bases — these form the agreed key.)</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Step-5:-Verify-the-Key">Step 5: Verify the Key<a class="anchor-link" href="#Step-5:-Verify-the-Key">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Step 5:</strong> As a means to verify that they do indeed share the same secret key, Alice and Bob typically reveal half of their agreed key. For example, they may wish to reveal the 1st half or every second key bit. This verification step will reduce the key length by half. Overall, this leaves $\tfrac{1}{4}$ of the original bits.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\begin{array}{r|ccc}
+\text{Bit number} &amp; \boxed{3} &amp; 4 &amp; 6 \\
+\hline
+\text{Agreed key} &amp; 1 &amp; 0 &amp; 0 \\
+\text{Check}      &amp; 1 &amp;   &amp;   \\
+\end{array}
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\textbf{Final Key:} \qquad  \qquad  \ \  \ \   0 \quad 0 \quad \cdots
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7547,7 +7767,7 @@ window.MathJax = {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11-11">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11-040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7590,22 +7810,6 @@ window.MathJax = {
 Eve listening: True    kept 50.1%   errors in the kept bits 25.0%
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11-12">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Alice and Bob choose bases at random and keep the bits where they match</li>
-<li>Eve can't measure without causing errors</li>
-<li>BB84 and the one-time pad together are known as quantum cryptography</li>
-</ul>
-<p><strong>Seminars:</strong> quantum cryptography, and quantum key distribution</p>
 </div>
 </div>
 </div>

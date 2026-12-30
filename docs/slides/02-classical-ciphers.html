@@ -7230,6 +7230,8 @@ main { height: 100%; }
 .reveal .jp-RenderedHTMLCommon :is(td, th) { padding: 7px 15px; text-align: center; max-width: none; }
 .reveal .jp-RenderedHTMLCommon :is(td, th):first-child { text-align: left; }
 .reveal .jp-RenderedHTMLCommon tbody tr { background: none; border-bottom: 1px solid #d9dde3; }
+.reveal .jp-RenderedHTMLCommon img.figure { background: none !important; }
+.reveal .jp-RenderedHTMLCommon :is(pre, pre code) { background: none !important; }
 </style>
 <script>
 window.MathJax = {
@@ -7244,7 +7246,7 @@ window.MathJax = {
 <main>
 <div class="reveal">
 <div class="slides"><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-00">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-000">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7256,69 +7258,120 @@ window.MathJax = {
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-01">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Conventions">Conventions<a class="anchor-link" href="#Conventions">¶</a></h2><ul>
-<li>plaintext in lowercase, ciphertext in UPPERCASE</li>
-<li>letters a … z are the numbers $0 \ldots 25$</li>
-<li>spaces and punctuation are omitted</li>
+<h2 id="Conventions">Conventions<a class="anchor-link" href="#Conventions">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>plaintext (message) — lowercase letters</li>
 </ul>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-003">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A <strong>monoalphabetic substitution cipher</strong> is a permutation of the alphabet. The key is the permutation.</p>
+<ul>
+<li>ciphertext — uppercase letters</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-004">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>letters a $\ldots$ z assigned to integers $0 \ldots 25$, respectively.</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-005">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Space and punctuation omitted.</li>
+</ul>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-03">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-006">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-Caesar-cipher">The Caesar cipher<a class="anchor-link" href="#The-Caesar-cipher">¶</a></h2><p>Add $3 \pmod{26}$ to each letter.</p>
+<h2 id="Monoalphabetic-Substitution">Monoalphabetic Substitution<a class="anchor-link" href="#Monoalphabetic-Substitution">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Monoalphabetic Substitution Ciphers:</strong> Simple permutations of the alphabet. The key is the permutation.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A famous historic example is the Caesar cipher, which according to Suetonius, was used by Julius Caesar. Here we encipher by adding $k \pmod{26}$ to each letter equivalent, and decipher by subtracting $k \pmod{26}$. Caesar used $k \equiv 3 \pmod{26}$, so under this, we have the mapping:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
-<th style="text-align:center"></th>
+<th style="text-align:right">plaintext</th>
+<th style="text-align:center">a</th>
+<th style="text-align:center">b</th>
+<th style="text-align:center">c</th>
+<th style="text-align:center">$\cdots$</th>
+<th style="text-align:center">w</th>
+<th style="text-align:center">x</th>
+<th style="text-align:center">y</th>
+<th style="text-align:center">z</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">plaintext</td>
-<td style="text-align:center">a</td>
-<td style="text-align:center">b</td>
-<td style="text-align:center">c</td>
-<td style="text-align:center">…</td>
-<td style="text-align:center">x</td>
-<td style="text-align:center">y</td>
-<td style="text-align:center">z</td>
-</tr>
-<tr>
-<td style="text-align:left">ciphertext</td>
+<td style="text-align:right">ciphertext</td>
 <td style="text-align:center">D</td>
 <td style="text-align:center">E</td>
 <td style="text-align:center">F</td>
-<td style="text-align:center">…</td>
+<td style="text-align:center">$\cdots$</td>
+<td style="text-align:center">Z</td>
 <td style="text-align:center">A</td>
 <td style="text-align:center">B</td>
 <td style="text-align:center">C</td>
@@ -7328,80 +7381,467 @@ window.MathJax = {
 </div>
 </div>
 </div>
-</div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-04">
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>There are only 26 possible keys, so use brute force.</p>
+<p>There are only 26 possible keys, so a brute force attack is the way forward.</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-shift-cipher">The shift cipher<a class="anchor-link" href="#The-shift-cipher">¶</a></h2><div class="box thm">
-<p>$$e_k(x) = x + k \pmod{26} \qquad d_k(y) = y - k \pmod{26}$$</p>
+<h2 id="The-Shift-Cipher">The Shift Cipher<a class="anchor-link" href="#The-Shift-Cipher">¶</a></h2>
 </div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>More generally, we have the Shift Cipher.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>With $k = 17$:</p>
-<p>$$\texttt{attack} = 0, 19, 19, 0, 2, 10 \;\longmapsto\; 17, 10, 10, 17, 19, 1 = \texttt{RKKRTB}$$</p>
+<p><strong>Defn.</strong> For $x, y$, and $k \in \mathbb{Z}_{26}$:</p>
+<p>$$
+\text{Encryption: } e_k(x) := x + k \pmod{26}.
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\text{Decryption: } d_k(y) := y - k \pmod{26}.
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="The-affine-cipher">The affine cipher<a class="anchor-link" href="#The-affine-cipher">¶</a></h2><p>The key is a pair $k = (a, b)$ with $\gcd(a, 26) = 1$.</p>
-<div class="box thm">
-<p>$$e_k(x) = ax + b \pmod{26} \qquad d_k(y) = a^{-1}(y - b) \pmod{26}$$</p>
+<h2 id="Example:-Shift-Cipher">Example: Shift Cipher<a class="anchor-link" href="#Example:-Shift-Cipher">¶</a></h2>
 </div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-015">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Example.</strong> Let $k = 17$, and consider the following plaintext:</p>
+<p>$$
+\texttt{attack} = (x_1, x_2, \ldots, x_6) = (0,\, 19,\, 19,\, 0,\, 2,\, 10).
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>So $a \in \{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25\}$.</p>
-<p>$a^{-1}$ is the number with $a \cdot a^{-1} \equiv 1$. For example $3 \cdot 9 = 27 \equiv 1$, so $3^{-1} \equiv 9$.</p>
+<p>The ciphertext is then:</p>
+<p>$$
+y_1,\, y_2,\, \ldots,\, y_6 := 17,\, 10,\, 10,\, 17,\, 19,\, 1 = \texttt{RKKRTB}.
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-09">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Encrypting">Encrypting<a class="anchor-link" href="#Encrypting">¶</a></h2><p>Encrypt 'howareyou' with $5x + 7 \pmod{26}$.</p>
+<h2 id="The-Affine-Cipher">The Affine Cipher<a class="anchor-link" href="#The-Affine-Cipher">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The Affine Cipher is a slightly strengthened generalisation of the shift cipher. The affine cipher encrypts by multiplying the plaintext by one part of the key followed by addition of another part of the key.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Defn.</strong> For $x, y, a, b, k \in \mathbb{Z}_{26}$:</p>
+<p>$$
+\text{Encryption: } e_k(x) := y \equiv ax + b \pmod{26}
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-020">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\text{Decryption: } d_k(y) := x \equiv a^{-1}(y - b) \pmod{26}
+$$</p>
+<p>where the key $k$ is given as the pair $k = (a, b)$ with the restriction $\gcd(a, 26) = 1$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Deriving-the-Decryption">Deriving the Decryption<a class="anchor-link" href="#Deriving-the-Decryption">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-022">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The decryption is easily derived from the encryption formula:</p>
+<p>$$
+\begin{aligned}
+    ax + b &amp;\equiv y \pmod{26} \\
+    \Rightarrow \quad ax &amp;\equiv (y - b) \pmod{26} \\
+    \Rightarrow \quad x &amp;\equiv a^{-1}(y - b) \pmod{26}
+\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-023">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$a^{-1}$ is called the multiplication by inverse (multiplicative inverse, typically) of $a \pmod{26}$, and it exists since $\gcd(a, 26) = 1$. Thus, $a$ must be in the set</p>
+<p>$$
+a \in \{1,\, 3,\, 5,\, 7,\, 9,\, 11,\, 15,\, 17,\, 19,\, 21,\, 23,\, 25\}.
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Finding-$a%5E%7B-1%7D$">Finding $a^{-1}$<a class="anchor-link" href="#Finding-$a%5E%7B-1%7D$">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Finding $a^{-1}$.</strong> For a given $a \pmod{26}$, we try all possible values $a^{-1}$ until we obtain</p>
+<p>$$
+a \cdot a^{-1} \equiv 1 \pmod{26}.
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>E.g. if $a = 3$ then $a^{-1} \equiv 9 \pmod{26}$ since $3 \cdot 9 = 27 \equiv 1 \pmod{26}$.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Note that $a^{-1}$ also fulfils the condition $\gcd(a^{-1}, 26) = 1$ since the inverse of $a^{-1}$ always exists. In fact, the inverse of $a^{-1}$ is $a$ itself. Hence, for the trial and error determination of $a^{-1}$, one only has to check the values in the set above.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Example:-Affine-Cipher">Example: Affine Cipher<a class="anchor-link" href="#Example:-Affine-Cipher">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Example.</strong> Let the key be $k = (a, b) = (9, 13)$ and let the plaintext be</p>
+<p>$$
+\texttt{attack} = x_1 x_2 \cdots x_6 = 0,\, 19,\, 19,\, 0,\, 2,\, 10.
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The inverse $a^{-1}$ of $a$ exists and is given by $a^{-1} = 3 \pmod{26}$. The ciphertext is computed as</p>
+<p>$$
+y_1 y_2 \cdots y_6 = \texttt{NCCNFZ}.
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-031">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="How-Secure-is-the-Affine-Cipher?">How Secure is the Affine Cipher?<a class="anchor-link" href="#How-Secure-is-the-Affine-Cipher?">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-032">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The key space is only a bit larger than that of the shift cipher:</p>
+<div style="font-size: 99%">
+<p>$$
+\text{key space} := (\text{number of values for } a) \times (\text{number of values for } b) = 12 \cdot 26 = \underline{312}.
+$$</p>
+</div>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Attacking-an-Affine-Cipher">Attacking an Affine Cipher<a class="anchor-link" href="#Attacking-an-Affine-Cipher">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-034">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ol>
+<li><strong>Ciphertext only.</strong> An exhaustive search required, which would obviously take longer than a shift, but easily done via programme. Frequency counts could be used in longer messages.</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ol start="2">
+<li><p><strong>Known plaintext.</strong> If we know one plaintext–ciphertext pairing, then we could obtain a relation between $a$ and $b$ values in the key, which reduces the number of possibilities to 12:</p>
+<p>$$
+e_k(x) - ax \equiv b \pmod{26}.
+$$</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Attacking-an-Affine-Cipher-(continued)">Attacking an Affine Cipher (continued)<a class="anchor-link" href="#Attacking-an-Affine-Cipher-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ol start="3">
+<li><p><strong>Chosen Plaintext.</strong> Encrypting <code>ab</code> yields:</p>
+<p>$$
+\begin{aligned}
+        a &amp;\longmapsto a \cdot 0 + b \equiv b \\
+        b &amp;\longmapsto a \cdot 1 + b \equiv a + b
+\end{aligned}
+$$</p>
+<p>So $b$ is known and $a$ is easy to determine, and so we have the key.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Attacking-an-Affine-Cipher-(continued)">Attacking an Affine Cipher (continued)<a class="anchor-link" href="#Attacking-an-Affine-Cipher-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ol start="4">
+<li><p><strong>Chosen Ciphertext.</strong> Decrypting <code>AB</code> yields:</p>
+<p>$$
+\begin{aligned}
+        A &amp;\longmapsto a^{-1}(0 - b) \equiv -a^{-1}b \qquad (1) \\
+        B &amp;\longmapsto a^{-1}(1 - b) \equiv a^{-1} - a^{-1}b \qquad (2)
+\end{aligned}
+$$</p>
+<p>Subtracting $(2) - (1)$ yields:</p>
+<p>$$
+(a^{-1} - a^{-1}b) - (-a^{-1}b) \equiv a^{-1}.
+$$</p>
+<p>So, we can calculate $a$, and then use $(1)$ to calculate $b$. However, we don’t need to as we already have the decryption function:</p>
+<p>$$
+d_k(y) = a^{-1}y - a^{-1}b \pmod{26}.
+$$</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-040">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Worked-Example:-Affine-Cipher-Encryption">Worked Example: Affine Cipher Encryption<a class="anchor-link" href="#Worked-Example:-Affine-Cipher-Encryption">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-041">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Example.</strong> Encrypt ‘howareyou’ using the affine function $5x + 7 \pmod{26}$. What is the decryption function, and check that it works.</p>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-042">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Worked-Example:-Affine-Cipher-Encryption-(continued)">Worked Example: Affine Cipher Encryption (continued)<a class="anchor-link" href="#Worked-Example:-Affine-Cipher-Encryption-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-043">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <table>
 <thead>
 <tr>
-<th style="text-align:left"></th>
+<th style="text-align:right"></th>
 <th style="text-align:center">h</th>
 <th style="text-align:center">o</th>
 <th style="text-align:center">w</th>
@@ -7415,7 +7855,7 @@ window.MathJax = {
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">$x$</td>
+<td style="text-align:right"></td>
 <td style="text-align:center">7</td>
 <td style="text-align:center">14</td>
 <td style="text-align:center">22</td>
@@ -7427,7 +7867,7 @@ window.MathJax = {
 <td style="text-align:center">20</td>
 </tr>
 <tr>
-<td style="text-align:left">$5x+7$</td>
+<td style="text-align:right">Encrypt:</td>
 <td style="text-align:center">16</td>
 <td style="text-align:center">25</td>
 <td style="text-align:center">13</td>
@@ -7439,7 +7879,7 @@ window.MathJax = {
 <td style="text-align:center">3</td>
 </tr>
 <tr>
-<td style="text-align:left">ciphertext</td>
+<td style="text-align:right">Ciphertext</td>
 <td style="text-align:center">Q</td>
 <td style="text-align:center">Z</td>
 <td style="text-align:center">N</td>
@@ -7452,84 +7892,229 @@ window.MathJax = {
 </tr>
 </tbody>
 </table>
+<p>$$
+h:\; 7 \longmapsto 5 \cdot 7 + 7 \equiv 16 \pmod{26}
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$5^{-1} \equiv 21$, so $d(y) = 21(y - 7)$. Check Q: $21(16 - 7) = 189 \equiv 7$, which is 'h'.</p>
+<p>$$
+o:\; 14 \longmapsto 5 \cdot 14 + 7 \equiv 25 \pmod{26}
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-045">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\vdots
+$$</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-11">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Decrypting">Decrypting<a class="anchor-link" href="#Decrypting">¶</a></h2><p>'CRWWZ' starts with 'ha'. Decrypt it.</p>
+<h2 id="Finding-the-Decryption-Function">Finding the Decryption Function<a class="anchor-link" href="#Finding-the-Decryption-Function">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-047">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To determine the decryption function we solve the following for $x$:</p>
+<p>$$
+\begin{aligned}
+    y &amp;\equiv 5x + 7 \pmod{26} \\
+    \Rightarrow \quad 5x &amp;\equiv y - 7 \pmod{26} \\
+    \Rightarrow \quad x &amp;\equiv 21(y - 7) \pmod{26} \qquad \left(5^{-1} \equiv 21 \pmod{26}\right)
+\end{aligned}
+$$</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-048">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>h $\mapsto$ C and a $\mapsto$ R give</p>
-<p>$$7a + b \equiv 2, \qquad 0 \cdot a + b \equiv 17 \pmod{26}$$</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-13">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>So $b = 17$ and $a \equiv 7^{-1}(2 - 17) \equiv 15 \cdot (-15) \equiv 9$.</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-14">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$d(y) = 9^{-1}(y - 17) \equiv 3(y - 17)$, so W $\mapsto$ p, Z $\mapsto$ y, and the message is <strong>happy</strong>.</p>
+<p>To check: set $Q = 16$: $21(16 - 7) \equiv 21 \cdot 9 \equiv 7 \pmod{26} \longmapsto$ ‘h’. The remaining ciphertext letters follow in a similar fashion.</p>
 </div>
 </div>
 </div>
 </div></div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-15">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Attacking-the-affine-cipher">Attacking the affine cipher<a class="anchor-link" href="#Attacking-the-affine-cipher">¶</a></h2><p>There are $12 \times 26 = 312$ keys.</p>
-<ul>
-<li><strong>Ciphertext only:</strong> try them all, or count frequencies</li>
-<li><strong>Known plaintext:</strong> one pair of letters leaves 12 keys</li>
-<li><strong>Chosen plaintext:</strong> encrypt 'ab' to get $b$ and $a + b$</li>
-<li><strong>Chosen ciphertext:</strong> decrypt 'AB' to get $-a^{-1}b$ and $a^{-1} - a^{-1}b$</li>
-</ul>
+<h2 id="Worked-Example:-Affine-Cipher-Decryption">Worked Example: Affine Cipher Decryption<a class="anchor-link" href="#Worked-Example:-Affine-Cipher-Decryption">¶</a></h2>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-16">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Example.</strong> The following ciphertext was encrypted by an affine cipher $\pmod{26}$: ‘CRWWZ’. The plaintext starts ‘ha’. Decrypt the message.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-051">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>It is known that h $(= 7)$ encrypts to C $(= 2)$ and a $(= 0)$ encrypts to R $(= 17)$. So we have the congruences:</p>
+<p>$$
+\begin{aligned}
+    7a + b &amp;\equiv 2 \pmod{26} \\
+    0 \cdot a + b &amp;\equiv 17 \pmod{26}.
+\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-052">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Worked-Example:-Affine-Cipher-Decryption-(continued)">Worked Example: Affine Cipher Decryption (continued)<a class="anchor-link" href="#Worked-Example:-Affine-Cipher-Decryption-(continued)">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-053">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So $b = 17 \pmod{26}$, and therefore solving for $a$ we have:</p>
+<p>$$
+\begin{aligned}
+    7a &amp;\equiv 2 - b \pmod{26} \\
+    \rightarrow \quad a &amp;\equiv 7^{-1}(2 - b) \pmod{26} \\
+       &amp;\equiv 15(-15) \pmod{26} \\
+       &amp;\equiv -225 \\
+       &amp;\equiv 9 \pmod{26}.
+\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-054">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>So $k = (a, b) = (9, 17)$, therefore $\mathrm{enc}(x) := 9x + 17 \pmod{26}$.</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-055">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Decrypting-the-Message">Decrypting the Message<a class="anchor-link" href="#Decrypting-the-Message">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The decryption function:</p>
+<p>$$
+\begin{aligned}
+    \mathrm{dec}(y) &amp;\equiv a^{-1}(y - b) \pmod{26} \\
+                    &amp;\equiv 9^{-1}(y - 17) \pmod{26} \\
+                    &amp;\equiv 3(y - 17) \pmod{26}.
+\end{aligned}
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-057">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+W = 22 \longmapsto 3(22 - 17) \equiv 15 \pmod{26} \ldots \text{‘p’}
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-058">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+Z = 25 \longmapsto 3(25 - 17) \equiv 24 \pmod{26} \ldots \text{‘y’}
+$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-059">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$$
+\text{plaintext: ‘happy’.}
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-060">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7539,7 +8124,7 @@ window.MathJax = {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02-17">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02-061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7580,22 +8165,6 @@ window.MathJax = {
 key (9, 17) gives happy
 </pre>
 </div>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02-18">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Review">Review<a class="anchor-link" href="#Review">¶</a></h2><ul>
-<li>Shift: $x + k$, with 26 keys</li>
-<li>Affine: $ax + b$ with $\gcd(a, 26) = 1$, with 312 keys</li>
-<li>Two known letters are usually enough to find the key</li>
-</ul>
-<p><strong>Seminar:</strong> shift and affine ciphers</p>
 </div>
 </div>
 </div>
