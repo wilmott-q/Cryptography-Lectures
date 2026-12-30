@@ -666,32 +666,32 @@ number of 2 x 2 keys: 157248
 </details></section>
 <section id="question-2">
 <h3>Question 2<a class="headerlink" href="#question-2" title="Link to this heading">#</a></h3>
-<p>The ciphertext message that begins with ‘WBVE’ has plaintext value ‘inma’. Find the decryption key (a <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix).</p>
+<p>The ciphertext message that begins with ‘WBVE’ has plaintext value ‘hill’. Find the decryption key (a <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix).</p>
 <details>
 <summary><b>Show solution</b></summary>
-<p><span class="math notranslate nohighlight">\(\mathtt{WB} \mapsto \mathtt{in}\)</span>, <span class="math notranslate nohighlight">\(\mathtt{VE} \mapsto \mathtt{ma}\)</span>. Setting up the congruences:</p>
+<p><span class="math notranslate nohighlight">\(\mathtt{WB} \mapsto \mathtt{hi}\)</span>, <span class="math notranslate nohighlight">\(\mathtt{VE} \mapsto \mathtt{ll}\)</span>. Setting up the congruences:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{pmatrix}e &amp; f \\ g &amp; h\end{pmatrix}\begin{pmatrix}22 \\ 1\end{pmatrix}
-\equiv \begin{pmatrix}8 \\ 13\end{pmatrix} \pmod{26},
+\equiv \begin{pmatrix}7 \\ 8\end{pmatrix} \pmod{26},
 \qquad
 \begin{pmatrix}e &amp; f \\ g &amp; h\end{pmatrix}\begin{pmatrix}21 \\ 4\end{pmatrix}
-\equiv \begin{pmatrix}12 \\ 0\end{pmatrix} \pmod{26}.
+\equiv \begin{pmatrix}11 \\ 11\end{pmatrix} \pmod{26}.
 \end{split}\]</div>
 <p>This gives two systems:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-22e + f &amp;\equiv 8 \\
-21e + 4f &amp;\equiv 12 \qquad (1)
+22e + f &amp;\equiv 7 \\
+21e + 4f &amp;\equiv 11 \qquad (1)
 \end{aligned}
 \end{split}\]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
-22g + h &amp;\equiv 13 \\
-21g + 4h &amp;\equiv 0 \qquad (2)
+22g + h &amp;\equiv 8 \\
+21g + 4h &amp;\equiv 11 \qquad (2)
 \end{aligned}
 \end{split}\]</div>
 <p>Solving system (1): the coefficient matrix is <span class="math notranslate nohighlight">\(\begin{pmatrix}22 &amp; 1 \\ 21 &amp; 4\end{pmatrix}\)</span> with inverse:</p>
@@ -706,17 +706,18 @@ number of 2 x 2 keys: 157248
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{pmatrix}e \\ f\end{pmatrix}
-\equiv \begin{pmatrix}28 &amp; 19 \\ 9 &amp; 24\end{pmatrix}\begin{pmatrix}8 \\ 12\end{pmatrix}
-= \begin{pmatrix}452 \\ 360\end{pmatrix}
-\equiv \begin{pmatrix}10 \\ 22\end{pmatrix} \pmod{26},
-\quad \Rightarrow e=10,\ f=22.
+\equiv \begin{pmatrix}28 &amp; 19 \\ 9 &amp; 24\end{pmatrix}\begin{pmatrix}7 \\ 11\end{pmatrix}
+= \begin{pmatrix}405 \\ 327\end{pmatrix}
+\equiv \begin{pmatrix}15 \\ 15\end{pmatrix} \pmod{26},
+\quad \Rightarrow e=15,\ f=15.
 \end{split}\]</div>
-<p>Solving system (2) in a similar fashion gives <span class="math notranslate nohighlight">\(g = 0\)</span> and <span class="math notranslate nohighlight">\(h = 13\)</span>.</p>
+<p>Solving system (2) in a similar fashion gives <span class="math notranslate nohighlight">\(g = 17\)</span> and <span class="math notranslate nohighlight">\(h = 24\)</span>.</p>
 <p>Decryption Key matrix:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-K = \begin{pmatrix}10 &amp; 22\\ 0 &amp; 13\end{pmatrix}.
+K = \begin{pmatrix}15 &amp; 15\\ 17 &amp; 24\end{pmatrix}.
 \end{split}\]</div>
+<p>Check: <span class="math notranslate nohighlight">\(\det K = 360 - 255 = 105 \equiv 1 \pmod{26}\)</span>, so <span class="math notranslate nohighlight">\(K\)</span> is invertible.</p>
 </details></section>
 <section id="question-3">
 <h3>Question 3<a class="headerlink" href="#question-3" title="Link to this heading">#</a></h3>
